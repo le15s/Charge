@@ -1,0 +1,1608 @@
+{
+ "tables": [
+  {
+   "name": "account",
+   "create": "CREATE TABLE IF NOT EXISTS `account` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`account_id` text NOT NULL,\n\t`provider_id` text NOT NULL,\n\t`user_id` text NOT NULL,\n\t`access_token` text,\n\t`refresh_token` text,\n\t`id_token` text,\n\t`access_token_expires_at` integer,\n\t`refresh_token_expires_at` integer,\n\t`scope` text,\n\t`password` text,\n\t`created_at` integer DEFAULT (unixepoch() * 1000) NOT NULL,\n\t`updated_at` integer NOT NULL,\n\tFOREIGN KEY (`user_id`) REFERENCES `user`(`id`) ON UPDATE no action ON DELETE cascade\n)",
+   "columns": [
+    {
+     "name": "id",
+     "add": null
+    },
+    {
+     "name": "account_id",
+     "add": null
+    },
+    {
+     "name": "provider_id",
+     "add": null
+    },
+    {
+     "name": "user_id",
+     "add": null
+    },
+    {
+     "name": "access_token",
+     "add": "`access_token` text"
+    },
+    {
+     "name": "refresh_token",
+     "add": "`refresh_token` text"
+    },
+    {
+     "name": "id_token",
+     "add": "`id_token` text"
+    },
+    {
+     "name": "access_token_expires_at",
+     "add": "`access_token_expires_at` integer"
+    },
+    {
+     "name": "refresh_token_expires_at",
+     "add": "`refresh_token_expires_at` integer"
+    },
+    {
+     "name": "scope",
+     "add": "`scope` text"
+    },
+    {
+     "name": "password",
+     "add": "`password` text"
+    },
+    {
+     "name": "created_at",
+     "add": "`created_at` integer DEFAULT (unixepoch() * 1000) NOT NULL"
+    },
+    {
+     "name": "updated_at",
+     "add": null
+    }
+   ]
+  },
+  {
+   "name": "body_measure",
+   "create": "CREATE TABLE IF NOT EXISTS `body_measure` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`user_id` text NOT NULL,\n\t`day` text NOT NULL,\n\t`waist` real,\n\t`chest` real,\n\t`hips` real,\n\t`neck` real,\n\t`shoulders` real,\n\t`arm` real,\n\t`thigh` real,\n\t`calf` real,\n\t`body_fat` real,\n\tFOREIGN KEY (`user_id`) REFERENCES `user`(`id`) ON UPDATE no action ON DELETE cascade\n)",
+   "columns": [
+    {
+     "name": "id",
+     "add": null
+    },
+    {
+     "name": "user_id",
+     "add": null
+    },
+    {
+     "name": "day",
+     "add": null
+    },
+    {
+     "name": "waist",
+     "add": "`waist` real"
+    },
+    {
+     "name": "chest",
+     "add": "`chest` real"
+    },
+    {
+     "name": "hips",
+     "add": "`hips` real"
+    },
+    {
+     "name": "neck",
+     "add": "`neck` real"
+    },
+    {
+     "name": "shoulders",
+     "add": "`shoulders` real"
+    },
+    {
+     "name": "arm",
+     "add": "`arm` real"
+    },
+    {
+     "name": "thigh",
+     "add": "`thigh` real"
+    },
+    {
+     "name": "calf",
+     "add": "`calf` real"
+    },
+    {
+     "name": "body_fat",
+     "add": "`body_fat` real"
+    }
+   ]
+  },
+  {
+   "name": "body_weight",
+   "create": "CREATE TABLE IF NOT EXISTS `body_weight` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`user_id` text NOT NULL,\n\t`day` text NOT NULL,\n\t`weight_kg` real NOT NULL,\n\tFOREIGN KEY (`user_id`) REFERENCES `user`(`id`) ON UPDATE no action ON DELETE cascade\n)",
+   "columns": [
+    {
+     "name": "id",
+     "add": null
+    },
+    {
+     "name": "user_id",
+     "add": null
+    },
+    {
+     "name": "day",
+     "add": null
+    },
+    {
+     "name": "weight_kg",
+     "add": null
+    }
+   ]
+  },
+  {
+   "name": "chat",
+   "create": "CREATE TABLE IF NOT EXISTS `chat` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`kind` text NOT NULL,\n\t`name` text,\n\t`created_by` text,\n\t`direct_key` text,\n\t`last_message_at` integer DEFAULT 0 NOT NULL,\n\t`last_body` text,\n\t`last_author_id` text,\n\t`last_kind` text,\n\t`created_at` integer NOT NULL,\n\tFOREIGN KEY (`created_by`) REFERENCES `user`(`id`) ON UPDATE no action ON DELETE set null\n)",
+   "columns": [
+    {
+     "name": "id",
+     "add": null
+    },
+    {
+     "name": "kind",
+     "add": null
+    },
+    {
+     "name": "name",
+     "add": "`name` text"
+    },
+    {
+     "name": "created_by",
+     "add": "`created_by` text"
+    },
+    {
+     "name": "direct_key",
+     "add": "`direct_key` text"
+    },
+    {
+     "name": "last_message_at",
+     "add": "`last_message_at` integer DEFAULT 0 NOT NULL"
+    },
+    {
+     "name": "last_body",
+     "add": "`last_body` text"
+    },
+    {
+     "name": "last_author_id",
+     "add": "`last_author_id` text"
+    },
+    {
+     "name": "last_kind",
+     "add": "`last_kind` text"
+    },
+    {
+     "name": "created_at",
+     "add": null
+    }
+   ]
+  },
+  {
+   "name": "chat_block",
+   "create": "CREATE TABLE IF NOT EXISTS `chat_block` (\n\t`user_id` text NOT NULL,\n\t`blocked_id` text NOT NULL,\n\t`created_at` integer NOT NULL,\n\tPRIMARY KEY(`user_id`, `blocked_id`),\n\tFOREIGN KEY (`user_id`) REFERENCES `user`(`id`) ON UPDATE no action ON DELETE cascade,\n\tFOREIGN KEY (`blocked_id`) REFERENCES `user`(`id`) ON UPDATE no action ON DELETE cascade\n)",
+   "columns": [
+    {
+     "name": "user_id",
+     "add": null
+    },
+    {
+     "name": "blocked_id",
+     "add": null
+    },
+    {
+     "name": "created_at",
+     "add": null
+    }
+   ]
+  },
+  {
+   "name": "chat_member",
+   "create": "CREATE TABLE IF NOT EXISTS `chat_member` (\n\t`chat_id` text NOT NULL,\n\t`user_id` text NOT NULL,\n\t`role` text DEFAULT 'member' NOT NULL,\n\t`joined_at` integer NOT NULL,\n\t`last_read_at` integer DEFAULT 0 NOT NULL,\n\t`cleared_at` integer DEFAULT 0 NOT NULL,\n\tPRIMARY KEY(`chat_id`, `user_id`),\n\tFOREIGN KEY (`chat_id`) REFERENCES `chat`(`id`) ON UPDATE no action ON DELETE cascade,\n\tFOREIGN KEY (`user_id`) REFERENCES `user`(`id`) ON UPDATE no action ON DELETE cascade\n)",
+   "columns": [
+    {
+     "name": "chat_id",
+     "add": null
+    },
+    {
+     "name": "user_id",
+     "add": null
+    },
+    {
+     "name": "role",
+     "add": "`role` text DEFAULT 'member' NOT NULL"
+    },
+    {
+     "name": "joined_at",
+     "add": null
+    },
+    {
+     "name": "last_read_at",
+     "add": "`last_read_at` integer DEFAULT 0 NOT NULL"
+    },
+    {
+     "name": "cleared_at",
+     "add": "`cleared_at` integer DEFAULT 0 NOT NULL"
+    }
+   ]
+  },
+  {
+   "name": "chat_message",
+   "create": "CREATE TABLE IF NOT EXISTS `chat_message` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`chat_id` text NOT NULL,\n\t`user_id` text,\n\t`kind` text DEFAULT 'text' NOT NULL,\n\t`body` text NOT NULL,\n\t`reply_to_id` text,\n\t`shared_id` text,\n\t`created_at` integer NOT NULL,\n\tFOREIGN KEY (`chat_id`) REFERENCES `chat`(`id`) ON UPDATE no action ON DELETE cascade,\n\tFOREIGN KEY (`user_id`) REFERENCES `user`(`id`) ON UPDATE no action ON DELETE set null\n)",
+   "columns": [
+    {
+     "name": "id",
+     "add": null
+    },
+    {
+     "name": "chat_id",
+     "add": null
+    },
+    {
+     "name": "user_id",
+     "add": "`user_id` text"
+    },
+    {
+     "name": "kind",
+     "add": "`kind` text DEFAULT 'text' NOT NULL"
+    },
+    {
+     "name": "body",
+     "add": null
+    },
+    {
+     "name": "reply_to_id",
+     "add": "`reply_to_id` text"
+    },
+    {
+     "name": "shared_id",
+     "add": "`shared_id` text"
+    },
+    {
+     "name": "created_at",
+     "add": null
+    }
+   ]
+  },
+  {
+   "name": "chat_report",
+   "create": "CREATE TABLE IF NOT EXISTS `chat_report` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`chat_id` text NOT NULL,\n\t`message_id` text NOT NULL,\n\t`author_id` text,\n\t`reporter_id` text NOT NULL,\n\t`body` text NOT NULL,\n\t`created_at` integer NOT NULL,\n\tFOREIGN KEY (`reporter_id`) REFERENCES `user`(`id`) ON UPDATE no action ON DELETE cascade\n)",
+   "columns": [
+    {
+     "name": "id",
+     "add": null
+    },
+    {
+     "name": "chat_id",
+     "add": null
+    },
+    {
+     "name": "message_id",
+     "add": null
+    },
+    {
+     "name": "author_id",
+     "add": "`author_id` text"
+    },
+    {
+     "name": "reporter_id",
+     "add": null
+    },
+    {
+     "name": "body",
+     "add": null
+    },
+    {
+     "name": "created_at",
+     "add": null
+    }
+   ]
+  },
+  {
+   "name": "community_post",
+   "create": "CREATE TABLE IF NOT EXISTS `community_post` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`room` text NOT NULL,\n\t`user_id` text NOT NULL,\n\t`author_name` text NOT NULL,\n\t`body` text NOT NULL,\n\t`reply_to_id` text,\n\t`reports` integer DEFAULT 0 NOT NULL,\n\t`created_at` integer NOT NULL,\n\tFOREIGN KEY (`user_id`) REFERENCES `user`(`id`) ON UPDATE no action ON DELETE cascade\n)",
+   "columns": [
+    {
+     "name": "id",
+     "add": null
+    },
+    {
+     "name": "room",
+     "add": null
+    },
+    {
+     "name": "user_id",
+     "add": null
+    },
+    {
+     "name": "author_name",
+     "add": null
+    },
+    {
+     "name": "body",
+     "add": null
+    },
+    {
+     "name": "reply_to_id",
+     "add": "`reply_to_id` text"
+    },
+    {
+     "name": "reports",
+     "add": "`reports` integer DEFAULT 0 NOT NULL"
+    },
+    {
+     "name": "created_at",
+     "add": null
+    }
+   ]
+  },
+  {
+   "name": "community_report",
+   "create": "CREATE TABLE IF NOT EXISTS `community_report` (\n\t`post_id` text NOT NULL,\n\t`user_id` text NOT NULL,\n\tFOREIGN KEY (`post_id`) REFERENCES `community_post`(`id`) ON UPDATE no action ON DELETE cascade,\n\tFOREIGN KEY (`user_id`) REFERENCES `user`(`id`) ON UPDATE no action ON DELETE cascade\n)",
+   "columns": [
+    {
+     "name": "post_id",
+     "add": null
+    },
+    {
+     "name": "user_id",
+     "add": null
+    }
+   ]
+  },
+  {
+   "name": "custom_food",
+   "create": "CREATE TABLE IF NOT EXISTS `custom_food` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`user_id` text NOT NULL,\n\t`name` text NOT NULL,\n\t`kcal` real NOT NULL,\n\t`protein` real NOT NULL,\n\t`carbs` real NOT NULL,\n\t`fat` real NOT NULL,\n\t`serving_grams` real,\n\t`barcode` text,\n\t`source` text,\n\t`created_at` integer DEFAULT (unixepoch() * 1000) NOT NULL,\n\tFOREIGN KEY (`user_id`) REFERENCES `user`(`id`) ON UPDATE no action ON DELETE cascade\n)",
+   "columns": [
+    {
+     "name": "id",
+     "add": null
+    },
+    {
+     "name": "user_id",
+     "add": null
+    },
+    {
+     "name": "name",
+     "add": null
+    },
+    {
+     "name": "kcal",
+     "add": null
+    },
+    {
+     "name": "protein",
+     "add": null
+    },
+    {
+     "name": "carbs",
+     "add": null
+    },
+    {
+     "name": "fat",
+     "add": null
+    },
+    {
+     "name": "serving_grams",
+     "add": "`serving_grams` real"
+    },
+    {
+     "name": "barcode",
+     "add": "`barcode` text"
+    },
+    {
+     "name": "source",
+     "add": "`source` text"
+    },
+    {
+     "name": "created_at",
+     "add": "`created_at` integer DEFAULT (unixepoch() * 1000) NOT NULL"
+    }
+   ]
+  },
+  {
+   "name": "food_log",
+   "create": "CREATE TABLE IF NOT EXISTS `food_log` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`user_id` text NOT NULL,\n\t`day` text NOT NULL,\n\t`meal` text DEFAULT 'snack' NOT NULL,\n\t`name` text NOT NULL,\n\t`grams` real NOT NULL,\n\t`kcal` real NOT NULL,\n\t`protein` real NOT NULL,\n\t`carbs` real NOT NULL,\n\t`fat` real NOT NULL,\n\t`menu_item_id` text,\n\t`created_at` integer DEFAULT (unixepoch() * 1000) NOT NULL,\n\tFOREIGN KEY (`user_id`) REFERENCES `user`(`id`) ON UPDATE no action ON DELETE cascade\n)",
+   "columns": [
+    {
+     "name": "id",
+     "add": null
+    },
+    {
+     "name": "user_id",
+     "add": null
+    },
+    {
+     "name": "day",
+     "add": null
+    },
+    {
+     "name": "meal",
+     "add": "`meal` text DEFAULT 'snack' NOT NULL"
+    },
+    {
+     "name": "name",
+     "add": null
+    },
+    {
+     "name": "grams",
+     "add": null
+    },
+    {
+     "name": "kcal",
+     "add": null
+    },
+    {
+     "name": "protein",
+     "add": null
+    },
+    {
+     "name": "carbs",
+     "add": null
+    },
+    {
+     "name": "fat",
+     "add": null
+    },
+    {
+     "name": "menu_item_id",
+     "add": "`menu_item_id` text"
+    },
+    {
+     "name": "created_at",
+     "add": "`created_at` integer DEFAULT (unixepoch() * 1000) NOT NULL"
+    }
+   ]
+  },
+  {
+   "name": "kitchen",
+   "create": "CREATE TABLE IF NOT EXISTS `kitchen` (\n\t`user_id` text PRIMARY KEY NOT NULL,\n\t`equipment` text DEFAULT 'pot,pan,oven,microwave' NOT NULL,\n\t`have_spices` text DEFAULT '' NOT NULL,\n\t`no_spices` text DEFAULT '' NOT NULL,\n\t`menu_on` integer DEFAULT 1 NOT NULL,\n\t`food_lang` text DEFAULT 'en' NOT NULL,\n\tFOREIGN KEY (`user_id`) REFERENCES `user`(`id`) ON UPDATE no action ON DELETE cascade\n)",
+   "columns": [
+    {
+     "name": "user_id",
+     "add": null
+    },
+    {
+     "name": "equipment",
+     "add": "`equipment` text DEFAULT 'pot,pan,oven,microwave' NOT NULL"
+    },
+    {
+     "name": "have_spices",
+     "add": "`have_spices` text DEFAULT '' NOT NULL"
+    },
+    {
+     "name": "no_spices",
+     "add": "`no_spices` text DEFAULT '' NOT NULL"
+    },
+    {
+     "name": "menu_on",
+     "add": "`menu_on` integer DEFAULT 1 NOT NULL"
+    },
+    {
+     "name": "food_lang",
+     "add": "`food_lang` text DEFAULT 'en' NOT NULL"
+    }
+   ]
+  },
+  {
+   "name": "meal_plan",
+   "create": "CREATE TABLE IF NOT EXISTS `meal_plan` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`user_id` text NOT NULL,\n\t`day` text NOT NULL,\n\t`meal` text NOT NULL,\n\t`recipe_id` text NOT NULL,\n\t`servings` integer DEFAULT 1 NOT NULL,\n\t`created_at` integer DEFAULT (unixepoch() * 1000) NOT NULL,\n\tFOREIGN KEY (`user_id`) REFERENCES `user`(`id`) ON UPDATE no action ON DELETE cascade\n)",
+   "columns": [
+    {
+     "name": "id",
+     "add": null
+    },
+    {
+     "name": "user_id",
+     "add": null
+    },
+    {
+     "name": "day",
+     "add": null
+    },
+    {
+     "name": "meal",
+     "add": null
+    },
+    {
+     "name": "recipe_id",
+     "add": null
+    },
+    {
+     "name": "servings",
+     "add": "`servings` integer DEFAULT 1 NOT NULL"
+    },
+    {
+     "name": "created_at",
+     "add": "`created_at` integer DEFAULT (unixepoch() * 1000) NOT NULL"
+    }
+   ]
+  },
+  {
+   "name": "menu_applied",
+   "create": "CREATE TABLE IF NOT EXISTS `menu_applied` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`user_id` text NOT NULL,\n\t`day` text NOT NULL,\n\tFOREIGN KEY (`user_id`) REFERENCES `user`(`id`) ON UPDATE no action ON DELETE cascade\n)",
+   "columns": [
+    {
+     "name": "id",
+     "add": null
+    },
+    {
+     "name": "user_id",
+     "add": null
+    },
+    {
+     "name": "day",
+     "add": null
+    }
+   ]
+  },
+  {
+   "name": "menu_item",
+   "create": "CREATE TABLE IF NOT EXISTS `menu_item` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`user_id` text NOT NULL,\n\t`meal` text DEFAULT 'snack' NOT NULL,\n\t`name` text NOT NULL,\n\t`grams` real NOT NULL,\n\t`kcal` real NOT NULL,\n\t`protein` real NOT NULL,\n\t`carbs` real NOT NULL,\n\t`fat` real NOT NULL,\n\t`days` integer DEFAULT 127 NOT NULL,\n\t`since` text NOT NULL,\n\t`created_at` integer DEFAULT (unixepoch() * 1000) NOT NULL,\n\tFOREIGN KEY (`user_id`) REFERENCES `user`(`id`) ON UPDATE no action ON DELETE cascade\n)",
+   "columns": [
+    {
+     "name": "id",
+     "add": null
+    },
+    {
+     "name": "user_id",
+     "add": null
+    },
+    {
+     "name": "meal",
+     "add": "`meal` text DEFAULT 'snack' NOT NULL"
+    },
+    {
+     "name": "name",
+     "add": null
+    },
+    {
+     "name": "grams",
+     "add": null
+    },
+    {
+     "name": "kcal",
+     "add": null
+    },
+    {
+     "name": "protein",
+     "add": null
+    },
+    {
+     "name": "carbs",
+     "add": null
+    },
+    {
+     "name": "fat",
+     "add": null
+    },
+    {
+     "name": "days",
+     "add": "`days` integer DEFAULT 127 NOT NULL"
+    },
+    {
+     "name": "since",
+     "add": null
+    },
+    {
+     "name": "created_at",
+     "add": "`created_at` integer DEFAULT (unixepoch() * 1000) NOT NULL"
+    }
+   ]
+  },
+  {
+   "name": "music_link",
+   "create": "CREATE TABLE IF NOT EXISTS `music_link` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`user_id` text NOT NULL,\n\t`title` text NOT NULL,\n\t`url` text NOT NULL,\n\t`kind` text DEFAULT 'other' NOT NULL,\n\t`position` integer DEFAULT 0 NOT NULL,\n\t`created_at` integer DEFAULT (unixepoch() * 1000) NOT NULL,\n\tFOREIGN KEY (`user_id`) REFERENCES `user`(`id`) ON UPDATE no action ON DELETE cascade\n)",
+   "columns": [
+    {
+     "name": "id",
+     "add": null
+    },
+    {
+     "name": "user_id",
+     "add": null
+    },
+    {
+     "name": "title",
+     "add": null
+    },
+    {
+     "name": "url",
+     "add": null
+    },
+    {
+     "name": "kind",
+     "add": "`kind` text DEFAULT 'other' NOT NULL"
+    },
+    {
+     "name": "position",
+     "add": "`position` integer DEFAULT 0 NOT NULL"
+    },
+    {
+     "name": "created_at",
+     "add": "`created_at` integer DEFAULT (unixepoch() * 1000) NOT NULL"
+    }
+   ]
+  },
+  {
+   "name": "profile",
+   "create": "CREATE TABLE IF NOT EXISTS `profile` (\n\t`user_id` text PRIMARY KEY NOT NULL,\n\t`onboarded` integer DEFAULT false NOT NULL,\n\t`onboarding_step` integer DEFAULT 0 NOT NULL,\n\t`display_name` text,\n\t`gender` text,\n\t`birth_year` integer,\n\t`height_cm` real,\n\t`weight_kg` real,\n\t`goal_weight_kg` real,\n\t`goal` text,\n\t`experience` text,\n\t`training_since` integer,\n\t`training_time` text,\n\t`level_notice` text,\n\t`height_unit` text DEFAULT 'cm' NOT NULL,\n\t`location` text,\n\t`equipment` text,\n\t`days_per_week` integer,\n\t`session_minutes` integer,\n\t`activity` real,\n\t`diet` text,\n\t`injuries` text,\n\t`limits` text,\n\t`units` text DEFAULT 'kg' NOT NULL,\n\t`rest_seconds` integer DEFAULT 90 NOT NULL,\n\t`sleep_goal_hours` real DEFAULT 8 NOT NULL,\n\t`tour_dismissed` integer DEFAULT false NOT NULL,\n\t`sound_enabled` integer DEFAULT true NOT NULL,\n\t`vibration_enabled` integer DEFAULT true NOT NULL,\n\t`sound_volume` integer DEFAULT 70 NOT NULL,\n\t`keep_awake` integer DEFAULT true NOT NULL,\n\t`rotation` text,\n\t`rotation_pos` integer DEFAULT 0 NOT NULL,\n\t`created_at` integer DEFAULT (unixepoch() * 1000) NOT NULL,\n\t`updated_at` integer DEFAULT (unixepoch() * 1000) NOT NULL,\n\tFOREIGN KEY (`user_id`) REFERENCES `user`(`id`) ON UPDATE no action ON DELETE cascade\n)",
+   "columns": [
+    {
+     "name": "user_id",
+     "add": null
+    },
+    {
+     "name": "onboarded",
+     "add": "`onboarded` integer DEFAULT false NOT NULL"
+    },
+    {
+     "name": "onboarding_step",
+     "add": "`onboarding_step` integer DEFAULT 0 NOT NULL"
+    },
+    {
+     "name": "display_name",
+     "add": "`display_name` text"
+    },
+    {
+     "name": "gender",
+     "add": "`gender` text"
+    },
+    {
+     "name": "birth_year",
+     "add": "`birth_year` integer"
+    },
+    {
+     "name": "height_cm",
+     "add": "`height_cm` real"
+    },
+    {
+     "name": "weight_kg",
+     "add": "`weight_kg` real"
+    },
+    {
+     "name": "goal_weight_kg",
+     "add": "`goal_weight_kg` real"
+    },
+    {
+     "name": "goal",
+     "add": "`goal` text"
+    },
+    {
+     "name": "experience",
+     "add": "`experience` text"
+    },
+    {
+     "name": "training_since",
+     "add": "`training_since` integer"
+    },
+    {
+     "name": "training_time",
+     "add": "`training_time` text"
+    },
+    {
+     "name": "level_notice",
+     "add": "`level_notice` text"
+    },
+    {
+     "name": "height_unit",
+     "add": "`height_unit` text DEFAULT 'cm' NOT NULL"
+    },
+    {
+     "name": "location",
+     "add": "`location` text"
+    },
+    {
+     "name": "equipment",
+     "add": "`equipment` text"
+    },
+    {
+     "name": "days_per_week",
+     "add": "`days_per_week` integer"
+    },
+    {
+     "name": "session_minutes",
+     "add": "`session_minutes` integer"
+    },
+    {
+     "name": "activity",
+     "add": "`activity` real"
+    },
+    {
+     "name": "diet",
+     "add": "`diet` text"
+    },
+    {
+     "name": "injuries",
+     "add": "`injuries` text"
+    },
+    {
+     "name": "limits",
+     "add": "`limits` text"
+    },
+    {
+     "name": "units",
+     "add": "`units` text DEFAULT 'kg' NOT NULL"
+    },
+    {
+     "name": "rest_seconds",
+     "add": "`rest_seconds` integer DEFAULT 90 NOT NULL"
+    },
+    {
+     "name": "sleep_goal_hours",
+     "add": "`sleep_goal_hours` real DEFAULT 8 NOT NULL"
+    },
+    {
+     "name": "tour_dismissed",
+     "add": "`tour_dismissed` integer DEFAULT false NOT NULL"
+    },
+    {
+     "name": "sound_enabled",
+     "add": "`sound_enabled` integer DEFAULT true NOT NULL"
+    },
+    {
+     "name": "vibration_enabled",
+     "add": "`vibration_enabled` integer DEFAULT true NOT NULL"
+    },
+    {
+     "name": "sound_volume",
+     "add": "`sound_volume` integer DEFAULT 70 NOT NULL"
+    },
+    {
+     "name": "keep_awake",
+     "add": "`keep_awake` integer DEFAULT true NOT NULL"
+    },
+    {
+     "name": "rotation",
+     "add": "`rotation` text"
+    },
+    {
+     "name": "rotation_pos",
+     "add": "`rotation_pos` integer DEFAULT 0 NOT NULL"
+    },
+    {
+     "name": "created_at",
+     "add": "`created_at` integer DEFAULT (unixepoch() * 1000) NOT NULL"
+    },
+    {
+     "name": "updated_at",
+     "add": "`updated_at` integer DEFAULT (unixepoch() * 1000) NOT NULL"
+    }
+   ]
+  },
+  {
+   "name": "progress_photo",
+   "create": "CREATE TABLE IF NOT EXISTS `progress_photo` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`user_id` text NOT NULL,\n\t`day` text NOT NULL,\n\t`pose` text DEFAULT 'front' NOT NULL,\n\t`note` text,\n\t`thumb` text NOT NULL,\n\t`full` text NOT NULL,\n\t`created_at` integer DEFAULT (unixepoch() * 1000) NOT NULL,\n\tFOREIGN KEY (`user_id`) REFERENCES `user`(`id`) ON UPDATE no action ON DELETE cascade\n)",
+   "columns": [
+    {
+     "name": "id",
+     "add": null
+    },
+    {
+     "name": "user_id",
+     "add": null
+    },
+    {
+     "name": "day",
+     "add": null
+    },
+    {
+     "name": "pose",
+     "add": "`pose` text DEFAULT 'front' NOT NULL"
+    },
+    {
+     "name": "note",
+     "add": "`note` text"
+    },
+    {
+     "name": "thumb",
+     "add": null
+    },
+    {
+     "name": "full",
+     "add": null
+    },
+    {
+     "name": "created_at",
+     "add": "`created_at` integer DEFAULT (unixepoch() * 1000) NOT NULL"
+    }
+   ]
+  },
+  {
+   "name": "rate_limit",
+   "create": "CREATE TABLE IF NOT EXISTS `rate_limit` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`key` text NOT NULL,\n\t`count` integer NOT NULL,\n\t`last_request` integer NOT NULL\n)",
+   "columns": [
+    {
+     "name": "id",
+     "add": null
+    },
+    {
+     "name": "key",
+     "add": null
+    },
+    {
+     "name": "count",
+     "add": null
+    },
+    {
+     "name": "last_request",
+     "add": null
+    }
+   ]
+  },
+  {
+   "name": "routine",
+   "create": "CREATE TABLE IF NOT EXISTS `routine` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`user_id` text NOT NULL,\n\t`name` text NOT NULL,\n\t`source` text DEFAULT 'manual' NOT NULL,\n\t`position` integer DEFAULT 0 NOT NULL,\n\t`plate_color` integer,\n\t`created_at` integer DEFAULT (unixepoch() * 1000) NOT NULL,\n\tFOREIGN KEY (`user_id`) REFERENCES `user`(`id`) ON UPDATE no action ON DELETE cascade\n)",
+   "columns": [
+    {
+     "name": "id",
+     "add": null
+    },
+    {
+     "name": "user_id",
+     "add": null
+    },
+    {
+     "name": "name",
+     "add": null
+    },
+    {
+     "name": "source",
+     "add": "`source` text DEFAULT 'manual' NOT NULL"
+    },
+    {
+     "name": "position",
+     "add": "`position` integer DEFAULT 0 NOT NULL"
+    },
+    {
+     "name": "plate_color",
+     "add": "`plate_color` integer"
+    },
+    {
+     "name": "created_at",
+     "add": "`created_at` integer DEFAULT (unixepoch() * 1000) NOT NULL"
+    }
+   ]
+  },
+  {
+   "name": "routine_exercise",
+   "create": "CREATE TABLE IF NOT EXISTS `routine_exercise` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`routine_id` text NOT NULL,\n\t`exercise_id` text NOT NULL,\n\t`position` integer NOT NULL,\n\t`sets` integer DEFAULT 3 NOT NULL,\n\t`reps_min` integer DEFAULT 8 NOT NULL,\n\t`reps_max` integer DEFAULT 12 NOT NULL,\n\t`rest_seconds` integer,\n\t`link_next` integer DEFAULT false NOT NULL,\n\t`per_side` integer DEFAULT false NOT NULL,\n\tFOREIGN KEY (`routine_id`) REFERENCES `routine`(`id`) ON UPDATE no action ON DELETE cascade\n)",
+   "columns": [
+    {
+     "name": "id",
+     "add": null
+    },
+    {
+     "name": "routine_id",
+     "add": null
+    },
+    {
+     "name": "exercise_id",
+     "add": null
+    },
+    {
+     "name": "position",
+     "add": null
+    },
+    {
+     "name": "sets",
+     "add": "`sets` integer DEFAULT 3 NOT NULL"
+    },
+    {
+     "name": "reps_min",
+     "add": "`reps_min` integer DEFAULT 8 NOT NULL"
+    },
+    {
+     "name": "reps_max",
+     "add": "`reps_max` integer DEFAULT 12 NOT NULL"
+    },
+    {
+     "name": "rest_seconds",
+     "add": "`rest_seconds` integer"
+    },
+    {
+     "name": "link_next",
+     "add": "`link_next` integer DEFAULT false NOT NULL"
+    },
+    {
+     "name": "per_side",
+     "add": "`per_side` integer DEFAULT false NOT NULL"
+    }
+   ]
+  },
+  {
+   "name": "session",
+   "create": "CREATE TABLE IF NOT EXISTS `session` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`expires_at` integer NOT NULL,\n\t`token` text NOT NULL,\n\t`created_at` integer DEFAULT (unixepoch() * 1000) NOT NULL,\n\t`updated_at` integer NOT NULL,\n\t`ip_address` text,\n\t`user_agent` text,\n\t`user_id` text NOT NULL,\n\tFOREIGN KEY (`user_id`) REFERENCES `user`(`id`) ON UPDATE no action ON DELETE cascade\n)",
+   "columns": [
+    {
+     "name": "id",
+     "add": null
+    },
+    {
+     "name": "expires_at",
+     "add": null
+    },
+    {
+     "name": "token",
+     "add": null
+    },
+    {
+     "name": "created_at",
+     "add": "`created_at` integer DEFAULT (unixepoch() * 1000) NOT NULL"
+    },
+    {
+     "name": "updated_at",
+     "add": null
+    },
+    {
+     "name": "ip_address",
+     "add": "`ip_address` text"
+    },
+    {
+     "name": "user_agent",
+     "add": "`user_agent` text"
+    },
+    {
+     "name": "user_id",
+     "add": null
+    }
+   ]
+  },
+  {
+   "name": "share_rating",
+   "create": "CREATE TABLE IF NOT EXISTS `share_rating` (\n\t`shared_id` text NOT NULL,\n\t`user_id` text NOT NULL,\n\t`stars` integer NOT NULL,\n\t`updated_at` integer NOT NULL,\n\tPRIMARY KEY(`shared_id`, `user_id`),\n\tFOREIGN KEY (`user_id`) REFERENCES `user`(`id`) ON UPDATE no action ON DELETE cascade\n)",
+   "columns": [
+    {
+     "name": "shared_id",
+     "add": null
+    },
+    {
+     "name": "user_id",
+     "add": null
+    },
+    {
+     "name": "stars",
+     "add": null
+    },
+    {
+     "name": "updated_at",
+     "add": null
+    }
+   ]
+  },
+  {
+   "name": "share_report",
+   "create": "CREATE TABLE IF NOT EXISTS `share_report` (\n\t`shared_id` text NOT NULL,\n\t`user_id` text NOT NULL,\n\t`created_at` integer NOT NULL,\n\tPRIMARY KEY(`shared_id`, `user_id`),\n\tFOREIGN KEY (`user_id`) REFERENCES `user`(`id`) ON UPDATE no action ON DELETE cascade\n)",
+   "columns": [
+    {
+     "name": "shared_id",
+     "add": null
+    },
+    {
+     "name": "user_id",
+     "add": null
+    },
+    {
+     "name": "created_at",
+     "add": null
+    }
+   ]
+  },
+  {
+   "name": "share_save",
+   "create": "CREATE TABLE IF NOT EXISTS `share_save` (\n\t`shared_id` text NOT NULL,\n\t`user_id` text NOT NULL,\n\t`created_at` integer NOT NULL,\n\tPRIMARY KEY(`shared_id`, `user_id`),\n\tFOREIGN KEY (`user_id`) REFERENCES `user`(`id`) ON UPDATE no action ON DELETE cascade\n)",
+   "columns": [
+    {
+     "name": "shared_id",
+     "add": null
+    },
+    {
+     "name": "user_id",
+     "add": null
+    },
+    {
+     "name": "created_at",
+     "add": null
+    }
+   ]
+  },
+  {
+   "name": "shared_item",
+   "create": "CREATE TABLE IF NOT EXISTS `shared_item` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`user_id` text NOT NULL,\n\t`kind` text NOT NULL,\n\t`title` text NOT NULL,\n\t`note` text DEFAULT '' NOT NULL,\n\t`payload` text NOT NULL,\n\t`published` integer DEFAULT false NOT NULL,\n\t`published_at` integer,\n\t`rating_sum` integer DEFAULT 0 NOT NULL,\n\t`rating_count` integer DEFAULT 0 NOT NULL,\n\t`saves` integer DEFAULT 0 NOT NULL,\n\t`reports` integer DEFAULT 0 NOT NULL,\n\t`created_at` integer DEFAULT (unixepoch() * 1000) NOT NULL,\n\tFOREIGN KEY (`user_id`) REFERENCES `user`(`id`) ON UPDATE no action ON DELETE cascade\n)",
+   "columns": [
+    {
+     "name": "id",
+     "add": null
+    },
+    {
+     "name": "user_id",
+     "add": null
+    },
+    {
+     "name": "kind",
+     "add": null
+    },
+    {
+     "name": "title",
+     "add": null
+    },
+    {
+     "name": "note",
+     "add": "`note` text DEFAULT '' NOT NULL"
+    },
+    {
+     "name": "payload",
+     "add": null
+    },
+    {
+     "name": "published",
+     "add": "`published` integer DEFAULT false NOT NULL"
+    },
+    {
+     "name": "published_at",
+     "add": "`published_at` integer"
+    },
+    {
+     "name": "rating_sum",
+     "add": "`rating_sum` integer DEFAULT 0 NOT NULL"
+    },
+    {
+     "name": "rating_count",
+     "add": "`rating_count` integer DEFAULT 0 NOT NULL"
+    },
+    {
+     "name": "saves",
+     "add": "`saves` integer DEFAULT 0 NOT NULL"
+    },
+    {
+     "name": "reports",
+     "add": "`reports` integer DEFAULT 0 NOT NULL"
+    },
+    {
+     "name": "created_at",
+     "add": "`created_at` integer DEFAULT (unixepoch() * 1000) NOT NULL"
+    }
+   ]
+  },
+  {
+   "name": "shopping_item",
+   "create": "CREATE TABLE IF NOT EXISTS `shopping_item` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`user_id` text NOT NULL,\n\t`ingredient_id` text,\n\t`name` text NOT NULL,\n\t`grams` real,\n\t`aisle` text DEFAULT 'Other' NOT NULL,\n\t`note` text,\n\t`checked` integer DEFAULT 0 NOT NULL,\n\t`created_at` integer DEFAULT (unixepoch() * 1000) NOT NULL,\n\tFOREIGN KEY (`user_id`) REFERENCES `user`(`id`) ON UPDATE no action ON DELETE cascade\n)",
+   "columns": [
+    {
+     "name": "id",
+     "add": null
+    },
+    {
+     "name": "user_id",
+     "add": null
+    },
+    {
+     "name": "ingredient_id",
+     "add": "`ingredient_id` text"
+    },
+    {
+     "name": "name",
+     "add": null
+    },
+    {
+     "name": "grams",
+     "add": "`grams` real"
+    },
+    {
+     "name": "aisle",
+     "add": "`aisle` text DEFAULT 'Other' NOT NULL"
+    },
+    {
+     "name": "note",
+     "add": "`note` text"
+    },
+    {
+     "name": "checked",
+     "add": "`checked` integer DEFAULT 0 NOT NULL"
+    },
+    {
+     "name": "created_at",
+     "add": "`created_at` integer DEFAULT (unixepoch() * 1000) NOT NULL"
+    }
+   ]
+  },
+  {
+   "name": "sleep_log",
+   "create": "CREATE TABLE IF NOT EXISTS `sleep_log` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`user_id` text NOT NULL,\n\t`day` text NOT NULL,\n\t`hours` real NOT NULL,\n\tFOREIGN KEY (`user_id`) REFERENCES `user`(`id`) ON UPDATE no action ON DELETE cascade\n)",
+   "columns": [
+    {
+     "name": "id",
+     "add": null
+    },
+    {
+     "name": "user_id",
+     "add": null
+    },
+    {
+     "name": "day",
+     "add": null
+    },
+    {
+     "name": "hours",
+     "add": null
+    }
+   ]
+  },
+  {
+   "name": "stock_item",
+   "create": "CREATE TABLE IF NOT EXISTS `stock_item` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`user_id` text NOT NULL,\n\t`name` text NOT NULL,\n\t`category` text DEFAULT 'other' NOT NULL,\n\t`unit` text DEFAULT 'servings' NOT NULL,\n\t`quantity` real DEFAULT 0 NOT NULL,\n\t`quantity_at` integer NOT NULL,\n\t`per_day` real DEFAULT 1 NOT NULL,\n\t`pack_size` real DEFAULT 30 NOT NULL,\n\t`retailer` text DEFAULT 'amazon' NOT NULL,\n\t`product_url` text,\n\t`remind_days_before` integer DEFAULT 7 NOT NULL,\n\t`repeat_every_days` integer,\n\t`next_order_on` text,\n\t`note` text,\n\t`created_at` integer DEFAULT (unixepoch() * 1000) NOT NULL,\n\tFOREIGN KEY (`user_id`) REFERENCES `user`(`id`) ON UPDATE no action ON DELETE cascade\n)",
+   "columns": [
+    {
+     "name": "id",
+     "add": null
+    },
+    {
+     "name": "user_id",
+     "add": null
+    },
+    {
+     "name": "name",
+     "add": null
+    },
+    {
+     "name": "category",
+     "add": "`category` text DEFAULT 'other' NOT NULL"
+    },
+    {
+     "name": "unit",
+     "add": "`unit` text DEFAULT 'servings' NOT NULL"
+    },
+    {
+     "name": "quantity",
+     "add": "`quantity` real DEFAULT 0 NOT NULL"
+    },
+    {
+     "name": "quantity_at",
+     "add": null
+    },
+    {
+     "name": "per_day",
+     "add": "`per_day` real DEFAULT 1 NOT NULL"
+    },
+    {
+     "name": "pack_size",
+     "add": "`pack_size` real DEFAULT 30 NOT NULL"
+    },
+    {
+     "name": "retailer",
+     "add": "`retailer` text DEFAULT 'amazon' NOT NULL"
+    },
+    {
+     "name": "product_url",
+     "add": "`product_url` text"
+    },
+    {
+     "name": "remind_days_before",
+     "add": "`remind_days_before` integer DEFAULT 7 NOT NULL"
+    },
+    {
+     "name": "repeat_every_days",
+     "add": "`repeat_every_days` integer"
+    },
+    {
+     "name": "next_order_on",
+     "add": "`next_order_on` text"
+    },
+    {
+     "name": "note",
+     "add": "`note` text"
+    },
+    {
+     "name": "created_at",
+     "add": "`created_at` integer DEFAULT (unixepoch() * 1000) NOT NULL"
+    }
+   ]
+  },
+  {
+   "name": "user",
+   "create": "CREATE TABLE IF NOT EXISTS `user` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`name` text NOT NULL,\n\t`email` text NOT NULL,\n\t`email_verified` integer DEFAULT false NOT NULL,\n\t`image` text,\n\t`created_at` integer DEFAULT (unixepoch() * 1000) NOT NULL,\n\t`updated_at` integer DEFAULT (unixepoch() * 1000) NOT NULL\n)",
+   "columns": [
+    {
+     "name": "id",
+     "add": null
+    },
+    {
+     "name": "name",
+     "add": null
+    },
+    {
+     "name": "email",
+     "add": null
+    },
+    {
+     "name": "email_verified",
+     "add": "`email_verified` integer DEFAULT false NOT NULL"
+    },
+    {
+     "name": "image",
+     "add": "`image` text"
+    },
+    {
+     "name": "created_at",
+     "add": "`created_at` integer DEFAULT (unixepoch() * 1000) NOT NULL"
+    },
+    {
+     "name": "updated_at",
+     "add": "`updated_at` integer DEFAULT (unixepoch() * 1000) NOT NULL"
+    }
+   ]
+  },
+  {
+   "name": "user_recipe",
+   "create": "CREATE TABLE IF NOT EXISTS `user_recipe` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`user_id` text NOT NULL,\n\t`name` text NOT NULL,\n\t`servings` integer DEFAULT 2 NOT NULL,\n\t`minutes` integer DEFAULT 30 NOT NULL,\n\t`meals` text DEFAULT 'ld' NOT NULL,\n\t`text` text NOT NULL,\n\t`source_url` text,\n\t`created_at` integer DEFAULT (unixepoch() * 1000) NOT NULL,\n\t`updated_at` integer DEFAULT (unixepoch() * 1000) NOT NULL,\n\tFOREIGN KEY (`user_id`) REFERENCES `user`(`id`) ON UPDATE no action ON DELETE cascade\n)",
+   "columns": [
+    {
+     "name": "id",
+     "add": null
+    },
+    {
+     "name": "user_id",
+     "add": null
+    },
+    {
+     "name": "name",
+     "add": null
+    },
+    {
+     "name": "servings",
+     "add": "`servings` integer DEFAULT 2 NOT NULL"
+    },
+    {
+     "name": "minutes",
+     "add": "`minutes` integer DEFAULT 30 NOT NULL"
+    },
+    {
+     "name": "meals",
+     "add": "`meals` text DEFAULT 'ld' NOT NULL"
+    },
+    {
+     "name": "text",
+     "add": null
+    },
+    {
+     "name": "source_url",
+     "add": "`source_url` text"
+    },
+    {
+     "name": "created_at",
+     "add": "`created_at` integer DEFAULT (unixepoch() * 1000) NOT NULL"
+    },
+    {
+     "name": "updated_at",
+     "add": "`updated_at` integer DEFAULT (unixepoch() * 1000) NOT NULL"
+    }
+   ]
+  },
+  {
+   "name": "verification",
+   "create": "CREATE TABLE IF NOT EXISTS `verification` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`identifier` text NOT NULL,\n\t`value` text NOT NULL,\n\t`expires_at` integer NOT NULL,\n\t`created_at` integer DEFAULT (unixepoch() * 1000) NOT NULL,\n\t`updated_at` integer DEFAULT (unixepoch() * 1000) NOT NULL\n)",
+   "columns": [
+    {
+     "name": "id",
+     "add": null
+    },
+    {
+     "name": "identifier",
+     "add": null
+    },
+    {
+     "name": "value",
+     "add": null
+    },
+    {
+     "name": "expires_at",
+     "add": null
+    },
+    {
+     "name": "created_at",
+     "add": "`created_at` integer DEFAULT (unixepoch() * 1000) NOT NULL"
+    },
+    {
+     "name": "updated_at",
+     "add": "`updated_at` integer DEFAULT (unixepoch() * 1000) NOT NULL"
+    }
+   ]
+  },
+  {
+   "name": "wave_state",
+   "create": "CREATE TABLE IF NOT EXISTS `wave_state` (\n\t`user_id` text PRIMARY KEY NOT NULL,\n\t`squat` real,\n\t`bench` real,\n\t`deadlift` real,\n\t`press` real,\n\t`week` integer DEFAULT 1 NOT NULL,\n\t`cycle` integer DEFAULT 1 NOT NULL,\n\t`updated_at` integer DEFAULT (unixepoch() * 1000) NOT NULL,\n\tFOREIGN KEY (`user_id`) REFERENCES `user`(`id`) ON UPDATE no action ON DELETE cascade\n)",
+   "columns": [
+    {
+     "name": "user_id",
+     "add": null
+    },
+    {
+     "name": "squat",
+     "add": "`squat` real"
+    },
+    {
+     "name": "bench",
+     "add": "`bench` real"
+    },
+    {
+     "name": "deadlift",
+     "add": "`deadlift` real"
+    },
+    {
+     "name": "press",
+     "add": "`press` real"
+    },
+    {
+     "name": "week",
+     "add": "`week` integer DEFAULT 1 NOT NULL"
+    },
+    {
+     "name": "cycle",
+     "add": "`cycle` integer DEFAULT 1 NOT NULL"
+    },
+    {
+     "name": "updated_at",
+     "add": "`updated_at` integer DEFAULT (unixepoch() * 1000) NOT NULL"
+    }
+   ]
+  },
+  {
+   "name": "workout",
+   "create": "CREATE TABLE IF NOT EXISTS `workout` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`user_id` text NOT NULL,\n\t`routine_id` text,\n\t`name` text NOT NULL,\n\t`status` text DEFAULT 'active' NOT NULL,\n\t`started_at` integer NOT NULL,\n\t`finished_at` integer,\n\t`notes` text,\n\tFOREIGN KEY (`user_id`) REFERENCES `user`(`id`) ON UPDATE no action ON DELETE cascade\n)",
+   "columns": [
+    {
+     "name": "id",
+     "add": null
+    },
+    {
+     "name": "user_id",
+     "add": null
+    },
+    {
+     "name": "routine_id",
+     "add": "`routine_id` text"
+    },
+    {
+     "name": "name",
+     "add": null
+    },
+    {
+     "name": "status",
+     "add": "`status` text DEFAULT 'active' NOT NULL"
+    },
+    {
+     "name": "started_at",
+     "add": null
+    },
+    {
+     "name": "finished_at",
+     "add": "`finished_at` integer"
+    },
+    {
+     "name": "notes",
+     "add": "`notes` text"
+    }
+   ]
+  },
+  {
+   "name": "workout_exercise",
+   "create": "CREATE TABLE IF NOT EXISTS `workout_exercise` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`workout_id` text NOT NULL,\n\t`exercise_id` text NOT NULL,\n\t`position` integer NOT NULL,\n\t`rest_seconds` integer,\n\t`reps_min` integer,\n\t`reps_max` integer,\n\t`note` text,\n\t`link_next` integer DEFAULT false NOT NULL,\n\t`per_side` integer DEFAULT false NOT NULL,\n\tFOREIGN KEY (`workout_id`) REFERENCES `workout`(`id`) ON UPDATE no action ON DELETE cascade\n)",
+   "columns": [
+    {
+     "name": "id",
+     "add": null
+    },
+    {
+     "name": "workout_id",
+     "add": null
+    },
+    {
+     "name": "exercise_id",
+     "add": null
+    },
+    {
+     "name": "position",
+     "add": null
+    },
+    {
+     "name": "rest_seconds",
+     "add": "`rest_seconds` integer"
+    },
+    {
+     "name": "reps_min",
+     "add": "`reps_min` integer"
+    },
+    {
+     "name": "reps_max",
+     "add": "`reps_max` integer"
+    },
+    {
+     "name": "note",
+     "add": "`note` text"
+    },
+    {
+     "name": "link_next",
+     "add": "`link_next` integer DEFAULT false NOT NULL"
+    },
+    {
+     "name": "per_side",
+     "add": "`per_side` integer DEFAULT false NOT NULL"
+    }
+   ]
+  },
+  {
+   "name": "workout_set",
+   "create": "CREATE TABLE IF NOT EXISTS `workout_set` (\n\t`id` text PRIMARY KEY NOT NULL,\n\t`workout_exercise_id` text NOT NULL,\n\t`position` integer NOT NULL,\n\t`kind` text DEFAULT 'normal' NOT NULL,\n\t`weight_kg` real,\n\t`reps` integer,\n\t`weight_kg_r` real,\n\t`reps_r` integer,\n\t`done` integer DEFAULT false NOT NULL,\n\t`completed_at` integer,\n\tFOREIGN KEY (`workout_exercise_id`) REFERENCES `workout_exercise`(`id`) ON UPDATE no action ON DELETE cascade\n)",
+   "columns": [
+    {
+     "name": "id",
+     "add": null
+    },
+    {
+     "name": "workout_exercise_id",
+     "add": null
+    },
+    {
+     "name": "position",
+     "add": null
+    },
+    {
+     "name": "kind",
+     "add": "`kind` text DEFAULT 'normal' NOT NULL"
+    },
+    {
+     "name": "weight_kg",
+     "add": "`weight_kg` real"
+    },
+    {
+     "name": "reps",
+     "add": "`reps` integer"
+    },
+    {
+     "name": "weight_kg_r",
+     "add": "`weight_kg_r` real"
+    },
+    {
+     "name": "reps_r",
+     "add": "`reps_r` integer"
+    },
+    {
+     "name": "done",
+     "add": "`done` integer DEFAULT false NOT NULL"
+    },
+    {
+     "name": "completed_at",
+     "add": "`completed_at` integer"
+    }
+   ]
+  }
+ ],
+ "indexes": [
+  {
+   "name": "account_user_idx",
+   "create": "CREATE INDEX IF NOT EXISTS `account_user_idx` ON `account` (`user_id`)"
+  },
+  {
+   "name": "bm_user_idx",
+   "create": "CREATE INDEX IF NOT EXISTS `bm_user_idx` ON `body_measure` (`user_id`,`day`)"
+  },
+  {
+   "name": "bw_user_idx",
+   "create": "CREATE INDEX IF NOT EXISTS `bw_user_idx` ON `body_weight` (`user_id`,`day`)"
+  },
+  {
+   "name": "chat_direct_key_unique",
+   "create": "CREATE UNIQUE INDEX IF NOT EXISTS `chat_direct_key_unique` ON `chat` (`direct_key`)"
+  },
+  {
+   "name": "chat_last_idx",
+   "create": "CREATE INDEX IF NOT EXISTS `chat_last_idx` ON `chat` (`last_message_at`)"
+  },
+  {
+   "name": "chat_member_user_idx",
+   "create": "CREATE INDEX IF NOT EXISTS `chat_member_user_idx` ON `chat_member` (`user_id`)"
+  },
+  {
+   "name": "chat_msg_idx",
+   "create": "CREATE INDEX IF NOT EXISTS `chat_msg_idx` ON `chat_message` (`chat_id`,`created_at`)"
+  },
+  {
+   "name": "chat_report_msg_idx",
+   "create": "CREATE INDEX IF NOT EXISTS `chat_report_msg_idx` ON `chat_report` (`message_id`,`reporter_id`)"
+  },
+  {
+   "name": "community_room_idx",
+   "create": "CREATE INDEX IF NOT EXISTS `community_room_idx` ON `community_post` (`room`,`created_at`)"
+  },
+  {
+   "name": "community_report_idx",
+   "create": "CREATE INDEX IF NOT EXISTS `community_report_idx` ON `community_report` (`post_id`,`user_id`)"
+  },
+  {
+   "name": "custom_food_user_idx",
+   "create": "CREATE INDEX IF NOT EXISTS `custom_food_user_idx` ON `custom_food` (`user_id`)"
+  },
+  {
+   "name": "food_user_day_idx",
+   "create": "CREATE INDEX IF NOT EXISTS `food_user_day_idx` ON `food_log` (`user_id`,`day`)"
+  },
+  {
+   "name": "meal_plan_idx",
+   "create": "CREATE INDEX IF NOT EXISTS `meal_plan_idx` ON `meal_plan` (`user_id`,`day`)"
+  },
+  {
+   "name": "menu_user_idx",
+   "create": "CREATE INDEX IF NOT EXISTS `menu_user_idx` ON `menu_item` (`user_id`)"
+  },
+  {
+   "name": "music_link_user_idx",
+   "create": "CREATE INDEX IF NOT EXISTS `music_link_user_idx` ON `music_link` (`user_id`)"
+  },
+  {
+   "name": "pp_user_idx",
+   "create": "CREATE INDEX IF NOT EXISTS `pp_user_idx` ON `progress_photo` (`user_id`,`day`)"
+  },
+  {
+   "name": "rate_limit_key_unique",
+   "create": "CREATE UNIQUE INDEX IF NOT EXISTS `rate_limit_key_unique` ON `rate_limit` (`key`)"
+  },
+  {
+   "name": "routine_user_idx",
+   "create": "CREATE INDEX IF NOT EXISTS `routine_user_idx` ON `routine` (`user_id`)"
+  },
+  {
+   "name": "re_routine_idx",
+   "create": "CREATE INDEX IF NOT EXISTS `re_routine_idx` ON `routine_exercise` (`routine_id`)"
+  },
+  {
+   "name": "session_token_unique",
+   "create": "CREATE UNIQUE INDEX IF NOT EXISTS `session_token_unique` ON `session` (`token`)"
+  },
+  {
+   "name": "session_user_idx",
+   "create": "CREATE INDEX IF NOT EXISTS `session_user_idx` ON `session` (`user_id`)"
+  },
+  {
+   "name": "shared_item_user_idx",
+   "create": "CREATE INDEX IF NOT EXISTS `shared_item_user_idx` ON `shared_item` (`user_id`)"
+  },
+  {
+   "name": "shared_item_hub_idx",
+   "create": "CREATE INDEX IF NOT EXISTS `shared_item_hub_idx` ON `shared_item` (`published`,`published_at`)"
+  },
+  {
+   "name": "shopping_user_idx",
+   "create": "CREATE INDEX IF NOT EXISTS `shopping_user_idx` ON `shopping_item` (`user_id`)"
+  },
+  {
+   "name": "sleep_user_day_idx",
+   "create": "CREATE UNIQUE INDEX IF NOT EXISTS `sleep_user_day_idx` ON `sleep_log` (`user_id`,`day`)"
+  },
+  {
+   "name": "stock_user_idx",
+   "create": "CREATE INDEX IF NOT EXISTS `stock_user_idx` ON `stock_item` (`user_id`)"
+  },
+  {
+   "name": "user_email_unique",
+   "create": "CREATE UNIQUE INDEX IF NOT EXISTS `user_email_unique` ON `user` (`email`)"
+  },
+  {
+   "name": "user_recipe_idx",
+   "create": "CREATE INDEX IF NOT EXISTS `user_recipe_idx` ON `user_recipe` (`user_id`)"
+  },
+  {
+   "name": "workout_user_idx",
+   "create": "CREATE INDEX IF NOT EXISTS `workout_user_idx` ON `workout` (`user_id`,`started_at`)"
+  },
+  {
+   "name": "we_workout_idx",
+   "create": "CREATE INDEX IF NOT EXISTS `we_workout_idx` ON `workout_exercise` (`workout_id`)"
+  },
+  {
+   "name": "ws_we_idx",
+   "create": "CREATE INDEX IF NOT EXISTS `ws_we_idx` ON `workout_set` (`workout_exercise_id`)"
+  }
+ ]
+}

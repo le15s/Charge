@@ -1,0 +1,110 @@
+@import "tailwindcss";
+@plugin "@tailwindcss/forms";
+@plugin "@tailwindcss/typography";
+@plugin 'tailwind-bootstrap-grid';
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* Auto-generated theme from "theme.json"*/
+@import "./generated-theme.css";
+/* Every Tailwind colour name points at one grey ramp: the app is black and white only */
+@import "./mono-palette.css";
+
+@theme {
+  --color-card: #ffffff;
+  --color-darkmode-card: #0a0a0a;
+  /* The old "weight plate" colours keep their names because the code refers to them, but they are plain ink now */
+  --color-plate-red: #0a0a0a;
+  --color-plate-blue: #0a0a0a;
+  --color-plate-yellow: #0a0a0a;
+  --color-plate-green: #0a0a0a;
+  --color-plate-steel: #666666;
+  --color-darkmode-plate-red: #fafafa;
+  --color-darkmode-plate-blue: #fafafa;
+  --color-darkmode-plate-yellow: #fafafa;
+  --color-darkmode-plate-green: #fafafa;
+  --color-darkmode-plate-steel: #a3a3a3;
+  --animate-pop: pop 0.2s ease-out;
+  --animate-flash: flash 0.8s ease-out;
+  --animate-rise: rise 0.2s ease-out both;
+  /* One typeface for everything */
+  --font-marker: "Instrument Sans", system-ui, sans-serif;
+  --font-atlas: "Instrument Sans", system-ui, sans-serif;
+  --font-menu: "Instrument Sans", system-ui, sans-serif;
+  --font-stencil: "Instrument Sans", system-ui, sans-serif;
+  --font-typewriter: "Instrument Sans", system-ui, sans-serif;
+  --font-grotesk: "Instrument Sans", system-ui, sans-serif;
+  --font-brand: "Instrument Sans", system-ui, sans-serif;
+}
+@keyframes pop { 0% { transform: scale(0.85); } 100% { transform: scale(1); } }
+@keyframes flash { 0% { background-color: color-mix(in srgb, currentColor 16%, transparent); } 100% { background-color: transparent; } }
+@keyframes rise { from { opacity: 0; } to { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+@import "./safe.css";
+@import "./utilities.css";
+@import "./sections.css";
+@import "./motion.css";
+
+@layer base {
+  @import "./base.css";
+}
+
+@layer components {
+  @import "./components.css";
+  @import "./navigation.css";
+  @import "./buttons.css";
+}
+
+@keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-3px); } 75% { transform: translateX(3px); } }
+.animate-shake { animation: shake 0.24s ease-in-out; }
+
+/* ---------- Plain page, plain motion ---------- */
+
+/* Page content fades in once while the page is first arriving */
+@keyframes settle { from { opacity: 0; } to { opacity: 1; } }
+
+/* Sheets, dialogs and their dim backdrop */
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes sheet-up { from { transform: translateY(24px); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes dialog-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.anim-backdrop { animation: fade-in 0.15s ease-out; }
+.anim-sheet { animation: sheet-up 0.2s ease-out; }
+.anim-dialog { animation: dialog-in 0.18s ease-out; }
+@media (min-width: 640px) { .anim-sheet { animation: dialog-in 0.18s ease-out; } }
+
+/* Progress bars fill from empty when they appear */
+@keyframes bar-grow { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+.anim-bar { transform-origin: left center; animation: bar-grow 0.4s ease-out backwards; }
+
+/* Switching light/dark is instant */
+.theme-fade, .theme-fade *, .theme-fade *::before, .theme-fade *::after { transition: none !important; }
+
+/* Loading placeholders: a flat grey block that gently fades */
+@keyframes skeleton-fade { 0%, 100% { opacity: 1; } 50% { opacity: 0.55; } }
+.skeleton { background: color-mix(in srgb, currentColor 10%, transparent); animation: skeleton-fade 1.4s ease-in-out infinite; }
+
+/* Global polish */
+html { scroll-behavior: smooth; -webkit-tap-highlight-color: transparent; }
+::selection { background: #0a0a0a; color: #fff; }
+.dark ::selection { background: #fafafa; color: #0a0a0a; }
+* { scrollbar-width: thin; scrollbar-color: #a3a3a3 transparent; }
+:focus-visible { outline: 2px solid var(--sk-accent, #0a0a0a); outline-offset: 2px; }
+
+/* One ink per workout used to be one colour per workout (see lib/plates.ts). Now they are all the same ink. */
+:root {
+  --pc-0: #0a0a0a; --pc-1: #0a0a0a; --pc-2: #0a0a0a; --pc-3: #0a0a0a; --pc-4: #0a0a0a; --pc-5: #0a0a0a; --pc-6: #0a0a0a; --pc-7: #0a0a0a;
+  --pc-8: #0a0a0a; --pc-9: #0a0a0a; --pc-10: #0a0a0a; --pc-11: #0a0a0a; --pc-12: #0a0a0a; --pc-13: #0a0a0a; --pc-14: #0a0a0a; --pc-15: #0a0a0a;
+  --pc-steel: #666666;
+}
+.dark {
+  --pc-0: #fafafa; --pc-1: #fafafa; --pc-2: #fafafa; --pc-3: #fafafa; --pc-4: #fafafa; --pc-5: #fafafa; --pc-6: #fafafa; --pc-7: #fafafa;
+  --pc-8: #fafafa; --pc-9: #fafafa; --pc-10: #fafafa; --pc-11: #fafafa; --pc-12: #fafafa; --pc-13: #fafafa; --pc-14: #fafafa; --pc-15: #fafafa;
+  --pc-steel: #a3a3a3;
+}
+
+/* Secondary text stays readable in dark mode wherever a component forgot its dark: pair. */
+.dark .text-text-light { color: var(--color-darkmode-text-light); }
+
+@import "./minimal.css";

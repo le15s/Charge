@@ -1,0 +1,771 @@
+[
+ {
+  "id": "Band_Assisted_Pull-Up",
+  "name": "Band Assisted Pull-Up",
+  "result": "convention",
+  "note": "NASM also lists middle back as a main mover; the library lists it as a helper. Charge keeps the library's tag, so it counts as a helper (a fifth of a set).",
+  "nasm": {
+   "title": "Band Assisted Pull-Up",
+   "url": "https://www.nasm.org/resource-center/exercise-library/band-assisted-pull-up",
+   "primary": [
+    "Latissimus Dorsi",
+    "Rhomboid Major and Minor"
+   ],
+   "secondary": [
+    "Biceps Brachii",
+    "Middle Trapezius",
+    "Posterior Deltoid",
+    "Grip Muscles"
+   ]
+  }
+ },
+ {
+  "id": "Bench_Press_-_With_Bands",
+  "name": "Bench Press - With Bands",
+  "result": "convention",
+  "note": "NASM also lists triceps as a main mover; the library lists it as a helper. Charge keeps the library's tag, so it counts as a helper (a fifth of a set).",
+  "nasm": {
+   "title": "Barbell Bench Press With Bands",
+   "url": "https://www.nasm.org/resource-center/exercise-library/barbell-bench-press-with-bands",
+   "primary": [
+    "Pectoralis Major",
+    "Triceps Brachii"
+   ],
+   "secondary": [
+    "Anterior Deltoid",
+    "Pectoralis Minor",
+    "Serratus Anterior"
+   ]
+  }
+ },
+ {
+  "id": "Barbell_Bench_Press_with_Chains",
+  "name": "Barbell Bench Press with Chains",
+  "result": "consistent",
+  "note": "Same main muscle(s) as the library.",
+  "nasm": {
+   "title": "Barbell Bench Press With Chains",
+   "url": "https://www.nasm.org/resource-center/exercise-library/barbell-bench-press-with-chains",
+   "primary": [
+    "Pectoralis Major",
+    "Triceps Brachii"
+   ],
+   "secondary": [
+    "Anterior Deltoid",
+    "Pectoralis Minor",
+    "Serratus Anterior"
+   ]
+  }
+ },
+ {
+  "id": "Barbell_Bench_Press",
+  "name": "Barbell Bench Press",
+  "result": "convention",
+  "note": "NASM also lists triceps as a main mover; the library lists it as a helper. Charge keeps the library's tag, so it counts as a helper (a fifth of a set).",
+  "nasm": {
+   "title": "Barbell Bench Press",
+   "url": "https://www.nasm.org/resource-center/exercise-library/barbell-bench-press",
+   "primary": [
+    "Pectoralis Major",
+    "Triceps Brachii"
+   ],
+   "secondary": [
+    "Anterior Deltoid",
+    "Pectoralis Minor",
+    "Serratus Anterior",
+    "Core Stabilizers"
+   ]
+  }
+ },
+ {
+  "id": "Barbell_Curl",
+  "name": "Barbell Curl",
+  "result": "consistent",
+  "note": "Same main muscle(s) as the library.",
+  "nasm": {
+   "title": "Barbell Bicep Curl",
+   "url": "https://www.nasm.org/resource-center/exercise-library/barbell-bicep-curl",
+   "primary": [
+    "Biceps Brachii"
+   ],
+   "secondary": [
+    "Brachialis",
+    "Brachioradialis",
+    "Forearm Muscles"
+   ]
+  }
+ },
+ {
+  "id": "Barbell_Deadlift",
+  "name": "Barbell Deadlift",
+  "result": "adjusted",
+  "note": "NASM's Barbell Deadlift page lists the glutes, quadriceps and hamstrings as the main movers and the erector spinae (lower back) as a helper. The library had only the lower back as the main muscle, which hid the legs and hips from the muscle count.",
+  "nasm": {
+   "title": "Barbell Deadlift",
+   "url": "https://www.nasm.org/resource-center/exercise-library/barbell-deadlift",
+   "primary": [
+    "Glutes",
+    "Quadriceps",
+    "Hamstrings"
+   ],
+   "secondary": [
+    "Erector Spinae",
+    "Trapezius",
+    "Lats",
+    "Grip Muscles"
+   ]
+  }
+ },
+ {
+  "id": "Box_Jump_Multiple_Response",
+  "name": "Box Jump (Multiple Response)",
+  "result": "adjusted",
+  "note": "NASM's Box Jumps and Tuck Jump pages list the quadriceps, glutes and calves (gastrocnemius and soleus) as the main movers. The library had the hamstrings as the main muscle, which NASM does not list for these jumps.",
+  "nasm": {
+   "title": "Box Jumps",
+   "url": "https://www.nasm.org/resource-center/exercise-library/box-jumps",
+   "primary": [
+    "Quadriceps",
+    "Glutes",
+    "Gastrocnemius and Soleus"
+   ],
+   "secondary": [
+    "Hip Flexors",
+    "Core Stabilizers",
+    "Upper Body Stabilizers"
+   ]
+  }
+ },
+ {
+  "id": "Cable_Crossover",
+  "name": "Cable Crossover",
+  "result": "convention",
+  "note": "NASM also lists shoulders as a main mover; the library lists it as a helper. Charge keeps the library's tag, so it counts as a helper (a fifth of a set).",
+  "nasm": {
+   "title": "Cable Crossover",
+   "url": "https://www.nasm.org/resource-center/exercise-library/cable-crossover",
+   "primary": [
+    "Pectoralis Major",
+    "Anterior Deltoid"
+   ],
+   "secondary": [
+    "Pectoralis Minor",
+    "Serratus Anterior",
+    "Biceps"
+   ]
+  }
+ },
+ {
+  "id": "Childs_Pose",
+  "name": "Child's Pose",
+  "result": "adjusted",
+  "note": "NASM's Child's Pose page lists the lats and the erector spinae (lower back) as the muscles worked most. The library did not list the lats.",
+  "nasm": {
+   "title": "Child's Pose",
+   "url": "https://www.nasm.org/resource-center/exercise-library/childs-pose",
+   "primary": [
+    "Latissimus Dorsi",
+    "Erector Spinae"
+   ],
+   "secondary": [
+    "Hip Flexors",
+    "Thoracic Spine",
+    "Shoulders"
+   ]
+  }
+ },
+ {
+  "id": "Close-Grip_Barbell_Bench_Press",
+  "name": "Close-Grip Barbell Bench Press",
+  "result": "convention",
+  "note": "NASM also lists chest as a main mover; the library lists it as a helper. Charge keeps the library's tag, so it counts as a helper (a fifth of a set).",
+  "nasm": {
+   "title": "Close Grip Bench Press",
+   "url": "https://www.nasm.org/resource-center/exercise-library/close-grip-bench-press",
+   "primary": [
+    "Triceps Brachii",
+    "Pectoralis Major"
+   ],
+   "secondary": [
+    "Anterior Deltoid",
+    "Pectoralis Minor",
+    "Serratus Anterior"
+   ]
+  }
+ },
+ {
+  "id": "Dead_Bug",
+  "name": "Dead Bug",
+  "result": "consistent",
+  "note": "Same main muscle(s) as the library.",
+  "nasm": {
+   "title": "Dead Bug",
+   "url": "https://www.nasm.org/resource-center/exercise-library/dead-bug",
+   "primary": [
+    "Rectus Abdominis",
+    "Transverse Abdominis"
+   ],
+   "secondary": [
+    "Obliques",
+    "Core Stabilizers"
+   ]
+  }
+ },
+ {
+  "id": "Decline_Push-Up",
+  "name": "Decline Push-Up",
+  "result": "convention",
+  "note": "NASM also lists shoulders as a main mover; the library lists it as a helper. Charge keeps the library's tag, so it counts as a helper (a fifth of a set).",
+  "nasm": {
+   "title": "Decline Push-Up",
+   "url": "https://www.nasm.org/resource-center/exercise-library/decline-push-up",
+   "primary": [
+    "Pectoralis Major",
+    "Anterior Deltoid"
+   ],
+   "secondary": [
+    "Triceps Brachii",
+    "Pectoralis Minor",
+    "Serratus Anterior"
+   ]
+  }
+ },
+ {
+  "id": "Face_Pull",
+  "name": "Face Pull",
+  "result": "convention",
+  "note": "NASM also lists middle back as a main mover; the library lists it as a helper. Charge keeps the library's tag, so it counts as a helper (a fifth of a set).",
+  "nasm": {
+   "title": "Face Pull",
+   "url": "https://www.nasm.org/resource-center/exercise-library/face-pull",
+   "primary": [
+    "Posterior Deltoid",
+    "Rhomboid Major and Minor"
+   ],
+   "secondary": [
+    "Middle Trapezius",
+    "Infraspinatus",
+    "Biceps Brachii"
+   ]
+  }
+ },
+ {
+  "id": "Goblet_Squat",
+  "name": "Goblet Squat",
+  "result": "convention",
+  "note": "NASM also lists glutes as a main mover; the library lists it as a helper. Charge keeps the library's tag, so it counts as a helper (a fifth of a set).",
+  "nasm": {
+   "title": "Goblet Squat",
+   "url": "https://www.nasm.org/resource-center/exercise-library/goblet-squat",
+   "primary": [
+    "Quadriceps",
+    "Glutes"
+   ],
+   "secondary": [
+    "Hip Stabilizers",
+    "Core Stabilizers",
+    "Hamstrings",
+    "Adductors"
+   ]
+  }
+ },
+ {
+  "id": "Good_Morning",
+  "name": "Good Morning",
+  "result": "convention",
+  "note": "NASM also lists glutes as a main mover; the library lists it as a helper. Charge keeps the library's tag, so it counts as a helper (a fifth of a set).",
+  "nasm": {
+   "title": "Good Mornings",
+   "url": "https://www.nasm.org/resource-center/exercise-library/good-mornings",
+   "primary": [
+    "Hamstring Group",
+    "Glutes"
+   ],
+   "secondary": [
+    "Erector Spinae",
+    "Adductors",
+    "Trapezius"
+   ]
+  }
+ },
+ {
+  "id": "Barbell_Incline_Bench_Press",
+  "name": "Barbell Incline Bench Press",
+  "result": "convention",
+  "note": "NASM also lists triceps as a main mover; the library lists it as a helper. Charge keeps the library's tag, so it counts as a helper (a fifth of a set).",
+  "nasm": {
+   "title": "Incline Barbell Bench Press",
+   "url": "https://www.nasm.org/resource-center/exercise-library/incline-barbell-bench-press",
+   "primary": [
+    "Pectoralis Major (Clavicular Head)",
+    "Triceps Brachii"
+   ],
+   "secondary": [
+    "Anterior Deltoid",
+    "Pectoralis Minor",
+    "Serratus Anterior",
+    "Core Stabilizers"
+   ]
+  }
+ },
+ {
+  "id": "Leg_Press",
+  "name": "Leg Press",
+  "result": "convention",
+  "note": "NASM also lists glutes as a main mover; the library lists it as a helper. Charge keeps the library's tag, so it counts as a helper (a fifth of a set).",
+  "nasm": {
+   "title": "Leg Press",
+   "url": "https://www.nasm.org/resource-center/exercise-library/leg-press",
+   "primary": [
+    "Quadriceps",
+    "Glutes"
+   ],
+   "secondary": [
+    "Hamstrings",
+    "Hip Adductors",
+    "Core Stabilizers"
+   ]
+  }
+ },
+ {
+  "id": "Lying_Leg_Curls",
+  "name": "Lying Leg Curls",
+  "result": "consistent",
+  "note": "Same main muscle(s) as the library.",
+  "nasm": {
+   "title": "Lying Leg Curl",
+   "url": "https://www.nasm.org/resource-center/exercise-library/lying-leg-curl",
+   "primary": [
+    "Biceps Femoris",
+    "Semitendinosus",
+    "Semimembranosus"
+   ],
+   "secondary": [
+    "Gastrocnemius",
+    "Calf Muscles"
+   ]
+  }
+ },
+ {
+  "id": "Plank",
+  "name": "Plank",
+  "result": "consistent",
+  "note": "Same main muscle(s) as the library.",
+  "nasm": {
+   "title": "Plank",
+   "url": "https://www.nasm.org/resource-center/exercise-library/plank",
+   "primary": [
+    "Rectus Abdominis",
+    "Transverse Abdominis"
+   ],
+   "secondary": [
+    "Obliques",
+    "Erector Spinae",
+    "Serratus Anterior",
+    "Shoulder Stabilizers"
+   ]
+  }
+ },
+ {
+  "id": "Pullups",
+  "name": "Pullups",
+  "result": "convention",
+  "note": "NASM also lists middle back as a main mover; the library lists it as a helper. Charge keeps the library's tag, so it counts as a helper (a fifth of a set).",
+  "nasm": {
+   "title": "Pull-Up",
+   "url": "https://www.nasm.org/resource-center/exercise-library/pull-up",
+   "primary": [
+    "Latissimus Dorsi",
+    "Rhomboid Major and Minor"
+   ],
+   "secondary": [
+    "Biceps Brachii",
+    "Middle Trapezius",
+    "Posterior Deltoid",
+    "Core Stabilizers"
+   ]
+  }
+ },
+ {
+  "id": "Pushups",
+  "name": "Pushups",
+  "result": "convention",
+  "note": "NASM also lists triceps as a main mover; the library lists it as a helper. Charge keeps the library's tag, so it counts as a helper (a fifth of a set).",
+  "nasm": {
+   "title": "Push-Up",
+   "url": "https://www.nasm.org/resource-center/exercise-library/push-up",
+   "primary": [
+    "Pectoralis Major",
+    "Triceps Brachii"
+   ],
+   "secondary": [
+    "Anterior Deltoid",
+    "Pectoralis Minor",
+    "Serratus Anterior",
+    "Core Stabilizers"
+   ]
+  }
+ },
+ {
+  "id": "Romanian_Deadlift",
+  "name": "Romanian Deadlift",
+  "result": "convention",
+  "note": "NASM also lists glutes as a main mover; the library lists it as a helper. Charge keeps the library's tag, so it counts as a helper (a fifth of a set).",
+  "nasm": {
+   "title": "Romanian Deadlift Barbell",
+   "url": "https://www.nasm.org/resource-center/exercise-library/romanian-deadlift-barbell",
+   "primary": [
+    "Hamstring Group",
+    "Glutes"
+   ],
+   "secondary": [
+    "Erector Spinae",
+    "Adductors",
+    "Trapezius"
+   ]
+  }
+ },
+ {
+  "id": "Seated_Leg_Curl",
+  "name": "Seated Leg Curl",
+  "result": "consistent",
+  "note": "Same main muscle(s) as the library.",
+  "nasm": {
+   "title": "Seated Leg Curl",
+   "url": "https://www.nasm.org/resource-center/exercise-library/seated-leg-curl",
+   "primary": [
+    "Hamstring Group",
+    "Biceps Femoris",
+    "Semitendinosus",
+    "Semimembranosus"
+   ],
+   "secondary": [
+    "Gastrocnemius",
+    "Calf Muscles"
+   ]
+  }
+ },
+ {
+  "id": "Russian_Twist",
+  "name": "Russian Twist",
+  "result": "consistent",
+  "note": "Same main muscle(s) as the library.",
+  "nasm": {
+   "title": "Russian Twist",
+   "url": "https://www.nasm.org/resource-center/exercise-library/russian-twist",
+   "primary": [
+    "Obliquus Externus Abdominis",
+    "Obliquus Internus Abdominis"
+   ],
+   "secondary": [
+    "Rectus Abdominis",
+    "Transverse Abdominis",
+    "Core Stabilizers"
+   ]
+  }
+ },
+ {
+  "id": "Calf_Press_On_The_Leg_Press_Machine",
+  "name": "Calf Press On The Leg Press Machine",
+  "result": "consistent",
+  "note": "Same main muscle(s) as the library.",
+  "nasm": {
+   "title": "Leg Press Calf Raise",
+   "url": "https://www.nasm.org/resource-center/exercise-library/leg-press-calf-raise",
+   "primary": [
+    "Gastrocnemius",
+    "Soleus"
+   ],
+   "secondary": [
+    "Plantaris"
+   ]
+  }
+ },
+ {
+  "id": "Iron_Cross",
+  "name": "Iron Cross",
+  "result": "convention",
+  "note": "NASM also lists chest as a main mover; the library lists it as a helper. Charge keeps the library's tag, so it counts as a helper (a fifth of a set).",
+  "nasm": {
+   "title": "Iron Cross",
+   "url": "https://www.nasm.org/resource-center/exercise-library/iron-cross",
+   "primary": [
+    "Pectoralis Major",
+    "Anterior Deltoid"
+   ],
+   "secondary": [
+    "Triceps",
+    "Serratus Anterior",
+    "Core Stabilizers",
+    "Trapezius"
+   ]
+  }
+ },
+ {
+  "id": "Knee_Tuck_Jump",
+  "name": "Knee Tuck Jump",
+  "result": "adjusted",
+  "note": "NASM's Box Jumps and Tuck Jump pages list the quadriceps, glutes and calves (gastrocnemius and soleus) as the main movers. The library had the hamstrings as the main muscle, which NASM does not list for these jumps. Applied to this variant of the same jump.",
+  "nasm": {
+   "title": "Tuck Jump",
+   "url": "https://www.nasm.org/resource-center/exercise-library/tuck-jump",
+   "primary": [
+    "Quadriceps",
+    "Glutes",
+    "Gastrocnemius",
+    "Soleus"
+   ],
+   "secondary": [
+    "Hip Flexors",
+    "Core Stabilizers",
+    "Upper Body Stabilizers"
+   ]
+  }
+ },
+ {
+  "id": "Side_Bridge",
+  "name": "Side Bridge",
+  "result": "adjusted",
+  "note": "NASM's Side Plank page lists the obliques and the quadratus lumborum (a deep low-back muscle) as main movers. The library has no such muscle, so it is added as a helper under lower back.",
+  "nasm": {
+   "title": "Side Plank",
+   "url": "https://www.nasm.org/resource-center/exercise-library/side-plank",
+   "primary": [
+    "Obliquus Externus Abdominis",
+    "Quadratus Lumborum"
+   ],
+   "secondary": [
+    "Rectus Abdominis",
+    "Transverse Abdominis",
+    "Lateral Hip Stabilizers"
+   ]
+  }
+ },
+ {
+  "id": "Seated_Calf_Stretch",
+  "name": "Seated Calf Stretch",
+  "result": "consistent",
+  "note": "Same main muscle(s) as the library.",
+  "nasm": {
+   "title": "Static Seated Calf Stretch",
+   "url": "https://www.nasm.org/resource-center/exercise-library/static-seated-calf-stretch",
+   "primary": [
+    "Gastrocnemius",
+    "Soleus"
+   ],
+   "secondary": [
+    "Plantaris",
+    "Anterior Tibialis"
+   ]
+  }
+ },
+ {
+  "id": "Butt_Lift_Bridge",
+  "name": "Butt Lift (Bridge)",
+  "result": "adjusted",
+  "note": "NASM's Floor Bridge page lists the glutes and the erector spinae (lower back) as main movers. The library did not list the lower back.",
+  "nasm": {
+   "title": "Floor Bridge",
+   "url": "https://www.nasm.org/resource-center/exercise-library/floor-bridge",
+   "primary": [
+    "Glutes",
+    "Erector Spinae"
+   ],
+   "secondary": [
+    "Hamstrings",
+    "Core Stabilizers",
+    "Adductors"
+   ]
+  }
+ },
+ {
+  "id": "Plyo_Push-up",
+  "name": "Plyo Push-up",
+  "result": "convention",
+  "note": "NASM also lists triceps as a main mover; the library lists it as a helper. Charge keeps the library's tag, so it counts as a helper (a fifth of a set).",
+  "nasm": {
+   "title": "Plyometric Push-Up",
+   "url": "https://www.nasm.org/resource-center/exercise-library/plyometric-push-up",
+   "primary": [
+    "Pectoralis Major",
+    "Triceps Brachii"
+   ],
+   "secondary": [
+    "Anterior Deltoid",
+    "Serratus Anterior",
+    "Core Stabilizers"
+   ]
+  }
+ },
+ {
+  "id": "Incline_Push-Up",
+  "name": "Incline Push-Up",
+  "result": "convention",
+  "note": "NASM also lists triceps as a main mover; the library lists it as a helper. Charge keeps the library's tag, so it counts as a helper (a fifth of a set).",
+  "nasm": {
+   "title": "Incline Push-Up",
+   "url": "https://www.nasm.org/resource-center/exercise-library/incline-push-up",
+   "primary": [
+    "Pectoralis Major",
+    "Triceps Brachii"
+   ],
+   "secondary": [
+    "Anterior Deltoid",
+    "Pectoralis Minor",
+    "Serratus Anterior",
+    "Core Stabilizers"
+   ]
+  }
+ },
+ {
+  "id": "Incline_Dumbbell_Press",
+  "name": "Incline Dumbbell Press",
+  "result": "convention",
+  "note": "NASM also lists triceps as a main mover; the library lists it as a helper. Charge keeps the library's tag, so it counts as a helper (a fifth of a set).",
+  "nasm": {
+   "title": "Two-Arm Incline Dumbbell Chest Press",
+   "url": "https://www.nasm.org/resource-center/exercise-library/two-arm-incline-dumbbell-chest-press",
+   "primary": [
+    "Pectoralis Major (Clavicular Head)",
+    "Triceps Brachii"
+   ],
+   "secondary": [
+    "Anterior Deltoid",
+    "Pectoralis Minor",
+    "Serratus Anterior",
+    "Core Stabilizers"
+   ]
+  }
+ },
+ {
+  "id": "Axle_Deadlift",
+  "name": "Axle Deadlift",
+  "result": "adjusted",
+  "note": "NASM's Barbell Deadlift page lists the glutes, quadriceps and hamstrings as the main movers and the erector spinae (lower back) as a helper. The library had only the lower back as the main muscle, which hid the legs and hips from the muscle count. Applied to this variant of the same lift.",
+  "nasm": {
+   "title": "Barbell Deadlift",
+   "url": "https://www.nasm.org/resource-center/exercise-library/barbell-deadlift",
+   "primary": [
+    "Glutes",
+    "Quadriceps",
+    "Hamstrings"
+   ],
+   "secondary": [
+    "Erector Spinae",
+    "Trapezius",
+    "Lats",
+    "Grip Muscles"
+   ]
+  },
+  "viaVariant": true
+ },
+ {
+  "id": "Deadlift_with_Bands",
+  "name": "Deadlift with Bands",
+  "result": "adjusted",
+  "note": "NASM's Barbell Deadlift page lists the glutes, quadriceps and hamstrings as the main movers and the erector spinae (lower back) as a helper. The library had only the lower back as the main muscle, which hid the legs and hips from the muscle count. Applied to this variant of the same lift.",
+  "nasm": {
+   "title": "Barbell Deadlift",
+   "url": "https://www.nasm.org/resource-center/exercise-library/barbell-deadlift",
+   "primary": [
+    "Glutes",
+    "Quadriceps",
+    "Hamstrings"
+   ],
+   "secondary": [
+    "Erector Spinae",
+    "Trapezius",
+    "Lats",
+    "Grip Muscles"
+   ]
+  },
+  "viaVariant": true
+ },
+ {
+  "id": "Deadlift_with_Chains",
+  "name": "Deadlift with Chains",
+  "result": "adjusted",
+  "note": "NASM's Barbell Deadlift page lists the glutes, quadriceps and hamstrings as the main movers and the erector spinae (lower back) as a helper. The library had only the lower back as the main muscle, which hid the legs and hips from the muscle count. Applied to this variant of the same lift.",
+  "nasm": {
+   "title": "Barbell Deadlift",
+   "url": "https://www.nasm.org/resource-center/exercise-library/barbell-deadlift",
+   "primary": [
+    "Glutes",
+    "Quadriceps",
+    "Hamstrings"
+   ],
+   "secondary": [
+    "Erector Spinae",
+    "Trapezius",
+    "Lats",
+    "Grip Muscles"
+   ]
+  },
+  "viaVariant": true
+ },
+ {
+  "id": "Deficit_Deadlift",
+  "name": "Deficit Deadlift",
+  "result": "adjusted",
+  "note": "NASM's Barbell Deadlift page lists the glutes, quadriceps and hamstrings as the main movers and the erector spinae (lower back) as a helper. The library had only the lower back as the main muscle, which hid the legs and hips from the muscle count. Applied to this variant of the same lift.",
+  "nasm": {
+   "title": "Barbell Deadlift",
+   "url": "https://www.nasm.org/resource-center/exercise-library/barbell-deadlift",
+   "primary": [
+    "Glutes",
+    "Quadriceps",
+    "Hamstrings"
+   ],
+   "secondary": [
+    "Erector Spinae",
+    "Trapezius",
+    "Lats",
+    "Grip Muscles"
+   ]
+  },
+  "viaVariant": true
+ },
+ {
+  "id": "Reverse_Band_Deadlift",
+  "name": "Reverse Band Deadlift",
+  "result": "adjusted",
+  "note": "NASM's Barbell Deadlift page lists the glutes, quadriceps and hamstrings as the main movers and the erector spinae (lower back) as a helper. The library had only the lower back as the main muscle, which hid the legs and hips from the muscle count. Applied to this variant of the same lift.",
+  "nasm": {
+   "title": "Barbell Deadlift",
+   "url": "https://www.nasm.org/resource-center/exercise-library/barbell-deadlift",
+   "primary": [
+    "Glutes",
+    "Quadriceps",
+    "Hamstrings"
+   ],
+   "secondary": [
+    "Erector Spinae",
+    "Trapezius",
+    "Lats",
+    "Grip Muscles"
+   ]
+  },
+  "viaVariant": true
+ },
+ {
+  "id": "Front_Box_Jump",
+  "name": "Front Box Jump",
+  "result": "adjusted",
+  "note": "NASM's Box Jumps and Tuck Jump pages list the quadriceps, glutes and calves (gastrocnemius and soleus) as the main movers. The library had the hamstrings as the main muscle, which NASM does not list for these jumps. Applied to this variant of the same jump.",
+  "nasm": {
+   "title": "Box Jumps",
+   "url": "https://www.nasm.org/resource-center/exercise-library/box-jumps",
+   "primary": [
+    "Quadriceps",
+    "Glutes",
+    "Gastrocnemius and Soleus"
+   ],
+   "secondary": [
+    "Hip Flexors",
+    "Core Stabilizers",
+    "Upper Body Stabilizers"
+   ]
+  },
+  "viaVariant": true
+ }
+]

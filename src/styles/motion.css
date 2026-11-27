@@ -1,0 +1,63 @@
+/* ===== Motion: very little. Unlayered so it wins over utilities.
+   Pages fade in, sheets slide a short way, bars fill. Everything is switched off by the
+   prefers-reduced-motion rule in main.css. ===== */
+
+:root {
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-spring: cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+/* --- Inputs: the edge gets darker, nothing glows --- */
+.form-input, .form-select, textarea.form-input { transition: border-color 0.15s ease, background-color 0.15s ease; }
+.form-input:focus, .form-select:focus { box-shadow: none; outline: 2px solid var(--sk-accent); outline-offset: 1px; }
+
+/* --- Text links: a plain underline --- */
+.prose a, .link-draw { text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+
+/* --- Check marks draw themselves --- */
+@keyframes tick-draw { from { stroke-dashoffset: 24; } to { stroke-dashoffset: 0; } }
+.tick-draw path, .tick-draw polyline { stroke-dasharray: 24; animation: tick-draw 0.25s var(--ease-out) backwards; }
+@keyframes ring-burst { 0% { transform: scale(0.8); opacity: 0.6; } 100% { transform: scale(1.5); opacity: 0; } }
+.ring-burst::after { content: ""; position: absolute; inset: 0; border: 1px solid currentColor; animation: ring-burst 0.4s var(--ease-out) both; pointer-events: none; }
+
+/* --- Smooth height changes for details/summary --- */
+:root { interpolate-size: allow-keywords; }
+details::details-content { transition: block-size 0.2s var(--ease-out), content-visibility 0.2s allow-discrete; block-size: 0; overflow: clip; }
+details[open]::details-content { block-size: auto; }
+
+button, a, input, textarea, select { transition-timing-function: var(--ease-out); }
+
+/* --- Pain and injuries tiles: the state is a word, a bar and a line weight, never a colour ---
+   none: thin edge, empty box.  careful: dark edge, half-filled box.  avoid: thick edge, filled box and a grey wash. */
+.limit-legend { display: flex; flex-wrap: wrap; gap: 0.4rem 1rem; margin: 0; padding: 0; list-style: none; font-size: 0.8rem; color: var(--sk-mute); }
+.limit-legend li::before, .limit-state i { content: ""; display: inline-block; width: 0.6rem; height: 0.6rem; margin-right: 0.4rem; border: 1px solid currentColor; background: linear-gradient(90deg, currentColor var(--lf, 0%), transparent var(--lf, 0%)); }
+.limit-legend li[data-c="careful"], .limit-tile[data-c="careful"] { --lf: 50%; }
+.limit-legend li[data-c="avoid"], .limit-tile[data-c="avoid"] { --lf: 100%; }
+.limit-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
+@media (min-width: 640px) { .limit-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.limit-tile {
+  --lf: 0%; position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; min-height: 4.25rem; padding: 0.8rem 0.9rem; text-align: left; cursor: pointer;
+  border: 1px solid var(--color-border); background: var(--color-body); color: var(--color-text-dark);
+  transition: border-color 0.15s var(--ease-out), background-color 0.15s var(--ease-out);
+}
+.dark .limit-tile { border-color: var(--color-darkmode-border); background: var(--color-darkmode-body); color: var(--color-darkmode-text-dark); }
+.limit-tile[data-c="careful"] { border-color: var(--sk-accent); }
+.limit-tile[data-c="avoid"] { border: 2px solid var(--sk-accent); padding: calc(0.8rem - 1px) calc(0.9rem - 1px); background: var(--sk-light); }
+.limit-name { font-weight: 600; font-size: 0.95rem; line-height: 1.2; }
+.limit-state { display: inline-flex; align-items: center; font-size: 0.8rem; font-weight: 600; color: var(--color-text); }
+.dark .limit-state { color: var(--color-darkmode-text); }
+@media (hover: hover) { .limit-tile:hover { border-color: var(--sk-accent); } }
+.limit-tile:focus-visible { outline: 2px solid var(--sk-accent); outline-offset: 2px; }
+.limit-grid > .limit-tile:last-child:nth-child(odd) { grid-column: 1 / -1; }
+@media (min-width: 640px) { .limit-grid > .limit-tile:last-child:nth-child(odd) { grid-column: auto; } }
+
+/* --- Exercise demo: the two photos of a move fade into each other (opacity only). The pause button sets data-paused. --- */
+.demo-frame { position: relative; aspect-ratio: 850 / 567; overflow: hidden; background: var(--color-light); }
+.dark .demo-frame { background: var(--color-darkmode-light); }
+.demo-frame img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.demo-b { opacity: 0; }
+.demo[data-view="two"] .demo-b { opacity: 1; }
+.demo[data-view="loop"] .demo-b { animation: demo-swap 3s ease-in-out infinite; }
+.demo[data-view="loop"][data-paused="true"] .demo-b { animation-play-state: paused; }
+/* each fade lasts 0.27 s (9% of 3 s); each position holds for about a second */
+@keyframes demo-swap { 0%, 30% { opacity: 0; } 39%, 80% { opacity: 1; } 89%, 100% { opacity: 0; } }

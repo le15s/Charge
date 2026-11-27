@@ -1,0 +1,359 @@
+{
+ "Barbell_Deadlift": {
+  "primary": [
+   "glutes",
+   "hamstrings",
+   "quadriceps"
+  ],
+  "secondary": [
+   "calves",
+   "forearms",
+   "lats",
+   "lower back",
+   "middle back",
+   "traps"
+  ],
+  "was": {
+   "primary": [
+    "lower back"
+   ],
+   "secondary": [
+    "calves",
+    "forearms",
+    "glutes",
+    "hamstrings",
+    "lats",
+    "middle back",
+    "quadriceps",
+    "traps"
+   ]
+  },
+  "why": "NASM's Barbell Deadlift page lists the glutes, quadriceps and hamstrings as the main movers and the erector spinae (lower back) as a helper. The library had only the lower back as the main muscle, which hid the legs and hips from the muscle count.",
+  "source": {
+   "name": "NASM exercise library",
+   "title": "Barbell Deadlift",
+   "url": "https://www.nasm.org/resource-center/exercise-library/barbell-deadlift"
+  }
+ },
+ "Axle_Deadlift": {
+  "primary": [
+   "glutes",
+   "hamstrings",
+   "quadriceps"
+  ],
+  "secondary": [
+   "forearms",
+   "lower back",
+   "middle back",
+   "traps"
+  ],
+  "was": {
+   "primary": [
+    "lower back"
+   ],
+   "secondary": [
+    "forearms",
+    "glutes",
+    "hamstrings",
+    "middle back",
+    "quadriceps",
+    "traps"
+   ]
+  },
+  "why": "NASM's Barbell Deadlift page lists the glutes, quadriceps and hamstrings as the main movers and the erector spinae (lower back) as a helper. The library had only the lower back as the main muscle, which hid the legs and hips from the muscle count. Applied to this variant of the same lift.",
+  "source": {
+   "name": "NASM exercise library",
+   "title": "Barbell Deadlift",
+   "url": "https://www.nasm.org/resource-center/exercise-library/barbell-deadlift"
+  }
+ },
+ "Deadlift_with_Bands": {
+  "primary": [
+   "glutes",
+   "hamstrings",
+   "quadriceps"
+  ],
+  "secondary": [
+   "forearms",
+   "lower back",
+   "middle back",
+   "traps"
+  ],
+  "was": {
+   "primary": [
+    "lower back"
+   ],
+   "secondary": [
+    "forearms",
+    "glutes",
+    "hamstrings",
+    "middle back",
+    "quadriceps",
+    "traps"
+   ]
+  },
+  "why": "NASM's Barbell Deadlift page lists the glutes, quadriceps and hamstrings as the main movers and the erector spinae (lower back) as a helper. The library had only the lower back as the main muscle, which hid the legs and hips from the muscle count. Applied to this variant of the same lift.",
+  "source": {
+   "name": "NASM exercise library",
+   "title": "Barbell Deadlift",
+   "url": "https://www.nasm.org/resource-center/exercise-library/barbell-deadlift"
+  }
+ },
+ "Deadlift_with_Chains": {
+  "primary": [
+   "glutes",
+   "hamstrings",
+   "quadriceps"
+  ],
+  "secondary": [
+   "forearms",
+   "lower back",
+   "middle back",
+   "traps"
+  ],
+  "was": {
+   "primary": [
+    "lower back"
+   ],
+   "secondary": [
+    "forearms",
+    "glutes",
+    "hamstrings",
+    "middle back",
+    "quadriceps",
+    "traps"
+   ]
+  },
+  "why": "NASM's Barbell Deadlift page lists the glutes, quadriceps and hamstrings as the main movers and the erector spinae (lower back) as a helper. The library had only the lower back as the main muscle, which hid the legs and hips from the muscle count. Applied to this variant of the same lift.",
+  "source": {
+   "name": "NASM exercise library",
+   "title": "Barbell Deadlift",
+   "url": "https://www.nasm.org/resource-center/exercise-library/barbell-deadlift"
+  }
+ },
+ "Deficit_Deadlift": {
+  "primary": [
+   "glutes",
+   "hamstrings",
+   "quadriceps"
+  ],
+  "secondary": [
+   "forearms",
+   "lower back",
+   "middle back",
+   "traps"
+  ],
+  "was": {
+   "primary": [
+    "lower back"
+   ],
+   "secondary": [
+    "forearms",
+    "glutes",
+    "hamstrings",
+    "middle back",
+    "quadriceps",
+    "traps"
+   ]
+  },
+  "why": "NASM's Barbell Deadlift page lists the glutes, quadriceps and hamstrings as the main movers and the erector spinae (lower back) as a helper. The library had only the lower back as the main muscle, which hid the legs and hips from the muscle count. Applied to this variant of the same lift.",
+  "source": {
+   "name": "NASM exercise library",
+   "title": "Barbell Deadlift",
+   "url": "https://www.nasm.org/resource-center/exercise-library/barbell-deadlift"
+  }
+ },
+ "Reverse_Band_Deadlift": {
+  "primary": [
+   "glutes",
+   "hamstrings",
+   "quadriceps"
+  ],
+  "secondary": [
+   "abductors",
+   "adductors",
+   "calves",
+   "lower back"
+  ],
+  "was": {
+   "primary": [
+    "lower back"
+   ],
+   "secondary": [
+    "abductors",
+    "adductors",
+    "calves",
+    "glutes",
+    "hamstrings",
+    "quadriceps"
+   ]
+  },
+  "why": "NASM's Barbell Deadlift page lists the glutes, quadriceps and hamstrings as the main movers and the erector spinae (lower back) as a helper. The library had only the lower back as the main muscle, which hid the legs and hips from the muscle count. Applied to this variant of the same lift.",
+  "source": {
+   "name": "NASM exercise library",
+   "title": "Barbell Deadlift",
+   "url": "https://www.nasm.org/resource-center/exercise-library/barbell-deadlift"
+  }
+ },
+ "Box_Jump_Multiple_Response": {
+  "primary": [
+   "calves",
+   "glutes",
+   "quadriceps"
+  ],
+  "secondary": [
+   "abductors",
+   "adductors",
+   "hamstrings"
+  ],
+  "was": {
+   "primary": [
+    "hamstrings"
+   ],
+   "secondary": [
+    "abductors",
+    "adductors",
+    "calves",
+    "glutes",
+    "quadriceps"
+   ]
+  },
+  "why": "NASM's Box Jumps and Tuck Jump pages list the quadriceps, glutes and calves (gastrocnemius and soleus) as the main movers. The library had the hamstrings as the main muscle, which NASM does not list for these jumps.",
+  "source": {
+   "name": "NASM exercise library",
+   "title": "Box Jumps",
+   "url": "https://www.nasm.org/resource-center/exercise-library/box-jumps"
+  }
+ },
+ "Front_Box_Jump": {
+  "primary": [
+   "calves",
+   "glutes",
+   "quadriceps"
+  ],
+  "secondary": [
+   "abductors",
+   "adductors",
+   "hamstrings"
+  ],
+  "was": {
+   "primary": [
+    "hamstrings"
+   ],
+   "secondary": [
+    "abductors",
+    "adductors",
+    "calves",
+    "glutes",
+    "quadriceps"
+   ]
+  },
+  "why": "NASM's Box Jumps and Tuck Jump pages list the quadriceps, glutes and calves (gastrocnemius and soleus) as the main movers. The library had the hamstrings as the main muscle, which NASM does not list for these jumps. Applied to this variant of the same jump.",
+  "source": {
+   "name": "NASM exercise library",
+   "title": "Box Jumps",
+   "url": "https://www.nasm.org/resource-center/exercise-library/box-jumps"
+  }
+ },
+ "Knee_Tuck_Jump": {
+  "primary": [
+   "calves",
+   "glutes",
+   "quadriceps"
+  ],
+  "secondary": [
+   "abductors",
+   "adductors",
+   "hamstrings"
+  ],
+  "was": {
+   "primary": [
+    "hamstrings"
+   ],
+   "secondary": [
+    "abductors",
+    "adductors",
+    "calves",
+    "glutes",
+    "quadriceps"
+   ]
+  },
+  "why": "NASM's Box Jumps and Tuck Jump pages list the quadriceps, glutes and calves (gastrocnemius and soleus) as the main movers. The library had the hamstrings as the main muscle, which NASM does not list for these jumps. Applied to this variant of the same jump.",
+  "source": {
+   "name": "NASM exercise library",
+   "title": "Tuck Jump",
+   "url": "https://www.nasm.org/resource-center/exercise-library/tuck-jump"
+  }
+ },
+ "Childs_Pose": {
+  "primary": [
+   "lats",
+   "lower back"
+  ],
+  "secondary": [
+   "glutes",
+   "middle back"
+  ],
+  "was": {
+   "primary": [
+    "lower back"
+   ],
+   "secondary": [
+    "glutes",
+    "middle back"
+   ]
+  },
+  "why": "NASM's Child's Pose page lists the lats and the erector spinae (lower back) as the muscles worked most. The library did not list the lats.",
+  "source": {
+   "name": "NASM exercise library",
+   "title": "Child's Pose",
+   "url": "https://www.nasm.org/resource-center/exercise-library/childs-pose"
+  }
+ },
+ "Side_Bridge": {
+  "primary": [
+   "abdominals"
+  ],
+  "secondary": [
+   "lower back",
+   "shoulders"
+  ],
+  "was": {
+   "primary": [
+    "abdominals"
+   ],
+   "secondary": [
+    "shoulders"
+   ]
+  },
+  "why": "NASM's Side Plank page lists the obliques and the quadratus lumborum (a deep low-back muscle) as main movers. The library has no such muscle, so it is added as a helper under lower back.",
+  "source": {
+   "name": "NASM exercise library",
+   "title": "Side Plank",
+   "url": "https://www.nasm.org/resource-center/exercise-library/side-plank"
+  }
+ },
+ "Butt_Lift_Bridge": {
+  "primary": [
+   "glutes"
+  ],
+  "secondary": [
+   "hamstrings",
+   "lower back"
+  ],
+  "was": {
+   "primary": [
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings"
+   ]
+  },
+  "why": "NASM's Floor Bridge page lists the glutes and the erector spinae (lower back) as main movers. The library did not list the lower back.",
+  "source": {
+   "name": "NASM exercise library",
+   "title": "Floor Bridge",
+   "url": "https://www.nasm.org/resource-center/exercise-library/floor-bridge"
+  }
+ }
+}
