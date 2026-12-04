@@ -1,4 +1,4 @@
-import { prepareDatabase } from "@/db/prepare";
+import { databaseIdentity, prepareDatabase } from "@/db/prepare";
 import { configuredOrigin } from "@/lib/origins";
 import { NextResponse } from "next/server";
 
@@ -13,9 +13,10 @@ export async function GET(req: Request) {
   const here = new URL(req.url).origin;
   const warnings: string[] = [];
   const set = configuredOrigin();
-  if (!db.ok) warnings.push("The database could not be set up. Open the Vercel logs and look for lines starting with [db]. Check DATABASE_URL and DATABASE_AUTH_TOKEN.");
+  if (!db.ok) warnings.push(db.why || "The database could not be set up. Open the Vercel logs and look for lines starting with [db].");
   if (!set) warnings.push("NEXT_PUBLIC_APP_URL and BETTER_AUTH_URL are not set. Add your site address to both, for example https://your-site.vercel.app");
   else if (set !== here && process.env.NODE_ENV === "production") warnings.push(`NEXT_PUBLIC_APP_URL / BETTER_AUTH_URL say ${set} but you opened ${here}. Links to share will use ${set}.`);
   const ok = db.ok && warnings.length === 0;
-  return NextResponse.json({ ok, database: db.ok ? "ready" : "problem", warnings }, { status: db.ok ? 200 : 503, headers: { "cache-control": "no-store" } });
+  const who = databaseIdentity();
+  return NextResponse.json({ ok, database: db.ok ? "ready" : "problem", ...(who ? { databaseId: who.id, databaseFirstSeen: who.since } : {}), warnings }, { status: db.ok ? 200 : 503, headers: { "cache-control": "no-store" } });
 }

@@ -1,12 +1,13 @@
 import { requireOnboarded } from "@/lib/session";
 import { PageHeader } from "@/components/SectionHeaders";
 import Link from "next/link";
-import { FiActivity, FiBookOpen, FiChevronRight, FiClock, FiLayers, FiMapPin, FiSettings } from "react-icons/fi";
+import { FiActivity, FiBookOpen, FiCalendar, FiChevronRight, FiClock, FiLayers, FiMapPin, FiSettings } from "react-icons/fi";
 
 export const metadata = { title: "More" };
 
 const ITEMS = [
   { href: "/body", label: "Body", text: "Weight, measurements and progress photos.", icon: FiActivity },
+  { href: "/plan", label: "Plan", text: "Put workouts on a calendar and see what you did.", icon: FiCalendar },
   { href: "/history", label: "History", text: "Every finished workout, with weights and reps.", icon: FiClock },
   { href: "/exercises", label: "Exercise library", text: "870+ exercises with photos and instructions.", icon: FiBookOpen },
   { href: "/exercises/methods", label: "Training methods", text: "Supersets, drop sets, rep ranges and what the research says.", icon: FiLayers },

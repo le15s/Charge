@@ -2,7 +2,10 @@
 
 import { getProfile, requireUser } from "@/lib/session";
 import { EXERCISE_BY_ID, toLite, type ExerciseLite } from "@/lib/exercises";
-import { buildCtx, generatePlan, inferSessionSize, slotOf, SPLITS, type SplitId } from "@/lib/program";
+import { buildCtx, generatePlan, inferSessionSize, planForGroups, slotOf, SPLITS, type SplitId } from "@/lib/program";
+import { GROUPS, GROUP_LABEL, type Group } from "@/lib/recovery";
+import { HEADS, type HeadKey } from "@/lib/heads";
+import { MAP_MAX_GROUPS } from "@/lib/body-map";
 import { db } from "@/db";
 import { workout } from "@/db/schema";
 import { and, desc, eq } from "drizzle-orm";
@@ -43,4 +46,20 @@ export async function proposePlan(input: { split: SplitId; rotationId: string; s
   const size = inferSessionSize({ experience: p.experience, goal: p.goal, recentMinutes: await recentMinutes(user.id) });
   const plan = generatePlan({ split: opt.id, rotationId: input.rotationId, size, goal: p.goal ?? "muscle", seed: mixSeed(user.id, input.seed), ctx, minutes: (input.minutes ?? []).slice(0, 14).map((m) => (typeof m === "number" && m >= 20 && m <= 150 ? Math.round(m) : null)) });
   return plan.map((w) => ({ name: w.name, exercises: w.exercises.map((e) => ({ ...e, lite: toLite(e.exerciseId) })) }));
+}
+
+/** One workout for the muscles (and parts of muscles) the person tapped on the body map in the assistant. */
+export async function proposeFromMuscles(input: { groups: string[]; heads?: string[]; seed: number; where?: Where; avoid?: string[] }): Promise<{ workout: Proposal | null; missing: string[] }> {
+  const { user, p, ctx } = await ctxFor(input.where);
+  const groups = [...new Set(input.groups.filter((g): g is Group => (GROUPS as string[]).includes(g)))].slice(0, MAP_MAX_GROUPS);
+  if (!groups.length) return { workout: null, missing: [] };
+  const heads = (input.heads ?? []).filter((h): h is HeadKey => h in HEADS).slice(0, 12);
+  const size = inferSessionSize({ experience: p.experience, goal: p.goal, recentMinutes: await recentMinutes(user.id) });
+  const r = planForGroups({ groups, heads, goal: p.goal ?? "muscle", level: ctx.level, size, seed: mixSeed(user.id, input.seed), ctx, avoid: (input.avoid ?? []).slice(0, 40) });
+  const names = GROUPS.filter((g) => groups.includes(g)).map((g) => GROUP_LABEL[g]);
+  const name = names.length <= 3 ? (names.length === 1 ? names[0] : names.slice(0, -1).join(", ") + " & " + names[names.length - 1]) : "Custom workout";
+  return {
+    workout: r.exercises.length ? { name, exercises: r.exercises.map((e) => ({ ...e, lite: toLite(e.exerciseId) })) } : null,
+    missing: r.missing.map((g) => GROUP_LABEL[g]),
+  };
 }

@@ -68,6 +68,18 @@ export function clashes(name: string, limits: Limits | null | undefined): { area
   }
   return out.sort((x, y) => (y.severity === "avoid" ? 1 : 0) - (x.severity === "avoid" ? 1 : 0) || y.stress - x.stress);
 }
+/** Words in the free-text injury note that point at one of the body areas above. Used only to SUGGEST marking an area; nothing is changed without a tap. */
+const MENTIONS: [AreaId, RegExp][] = [
+  ["neck", /\b(neck|cervical|whiplash)\b/i],
+  ["shoulder", /\b(shoulders?|rotator|labrum|labral|impingement|ac joint|collarbone|clavicle)\b/i],
+  ["elbow_wrist", /\b(elbows?|wrists?|tennis elbow|golfer'?s|carpal|forearms?)\b/i],
+  ["lower_back", /\b(lower back|lumbar|sciatica|sciatic|slipped disc|herniated|herniation|spine|spinal|back pain|bad back|my back)\b/i],
+  ["hip", /\b(hips?|groin|pelvis|pelvic|si joint)\b/i],
+  ["knee", /\b(knees?|acl|mcl|pcl|meniscus|menisci|patella|patellar|kneecap)\b/i],
+  ["ankle", /\b(ankles?|feet|foot|achilles|plantar|heel)\b/i],
+];
+export const areasMentioned = (text: string): AreaId[] => MENTIONS.filter(([, re]) => re.test(text)).map(([id]) => id);
+
 export const hasLimits = (l: Limits | null | undefined) => !!l && Object.keys(l).length > 0;
 export const cleanLimits = (raw: unknown): Limits => {
   const out: Limits = {};

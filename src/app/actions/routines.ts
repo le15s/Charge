@@ -138,7 +138,7 @@ export async function replaceRoutineExercise(reId: string, exerciseId: string, r
   }
   // "each side separately" stays only when the new exercise is one arm or one leg at a time too
   const perSide = !!cur?.perSide && looksOneSided(EXERCISE_BY_ID[exerciseId].name);
-  await db.update(routineExercise).set({ exerciseId, ...extra, perSide }).where(eq(routineExercise.id, reId));
+  await db.update(routineExercise).set({ exerciseId, ...extra, perSide, altIds: null }).where(eq(routineExercise.id, reId));
   const [row] = await db.select().from(routineExercise).where(eq(routineExercise.id, reId));
   revalidatePath(`/workouts/${rid}`);
   return row ? { id: row.id, exerciseId, sets: row.sets, repsMin: row.repsMin, repsMax: row.repsMax, restSeconds: row.restSeconds, perSide: row.perSide, lite: toLite(exerciseId) } : null;
@@ -172,5 +172,5 @@ export async function searchForPicker(q: string, muscle: string, equipment: stri
   const { searchExercises } = await import("@/lib/exercises");
   // the lifts a workout is built from: strength and powerlifting (hip thrust, sumo deadlift, good morning...). Stretches, cardio and jumps are not.
   const r = searchExercises({ q, muscle: muscle || undefined, equipment: equipment || undefined, categories: ["strength", "powerlifting"] }, 30, offset);
-  return { total: r.total, items: r.items.map((e) => toLite(e.id)) };
+  return { total: r.total, exact: r.exact, items: r.items.map((e) => toLite(e.id)) };
 }

@@ -94,6 +94,13 @@ export const profile = sqliteTable("profile", {
   // Rolling workout rotation: routine ids in order (may repeat, e.g. push, pull, legs, push). rotationPos = index of the next one.
   rotation: text("rotation", { mode: "json" }).$type<string[]>(),
   rotationPos: integer("rotation_pos").notNull().default(sql`0`),
+  // Weight and food: a calorie change the person accepted from the weight trend (added to the daily target), and the day they accepted it
+  calorieAdjust: integer("calorie_adjust").notNull().default(sql`0`),
+  calorieAdjustDay: text("calorie_adjust_day"),
+  weighinPrompt: integer("weighin_prompt", { mode: "boolean" }).notNull().default(true), // ask for a weigh-in each morning
+  // Look of the app (see lib/appearance.ts): a theme id, and whether exercise photos are shown in black and white (off = colour)
+  theme: text("theme").notNull().default("minimal"),
+  photosMono: integer("photos_mono", { mode: "boolean" }).notNull().default(false),
   createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull().default(sql`(unixepoch() * 1000)`),
   updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull().default(sql`(unixepoch() * 1000)`),
 });
@@ -103,6 +110,7 @@ export const bodyWeight = sqliteTable("body_weight", {
   userId: text("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
   day: text("day").notNull(), // YYYY-MM-DD
   weightKg: real("weight_kg").notNull(),
+  morning: integer("morning", { mode: "boolean" }), // true or empty: first thing in the morning (counted in the trend); false: weighed later in the day (shown, but left out of the trend)
 }, (t) => [index("bw_user_idx").on(t.userId, t.day)]);
 
 /* One row per person per morning: hours slept the night before. */
@@ -179,6 +187,26 @@ export const routine = sqliteTable("routine", {
   createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull().default(sql`(unixepoch() * 1000)`),
 }, (t) => [index("routine_user_idx").on(t.userId)]);
 
+/* The Plan tab: a workout (or a rest day) planned for a day. Days are plain YYYY-MM-DD strings in the person's own time zone.
+   Whether it was done is worked out from the workouts that were actually trained that day (see lib/plan.ts), so nothing here needs updating when you train. */
+export const planItem = sqliteTable("plan_item", {
+  id: text("id").primaryKey(),
+  userId: text("user_id").notNull().references(() => user.id, { onDelete: "cascade" }),
+  day: text("day").notNull(), // YYYY-MM-DD
+  kind: text("kind").notNull().default("workout"), // workout | rest
+  routineId: text("routine_id"), // the routine to train; kept as plain text so deleting a routine leaves the plan (it then shows the label)
+  label: text("label").notNull(), // the routine's name when it was planned, or "Rest day"
+  seriesId: text("series_id"), // items created together by "repeat every week" share this, so they can be removed together
+  createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull().default(sql`(unixepoch() * 1000)`),
+}, (t) => [index("plan_user_day_idx").on(t.userId, t.day)]);
+
+/* A few facts about the database itself. "database_id" is made once, the first time the site sees an empty database, and never changes:
+   /api/health shows it, so after an update you can tell it is still the same database (a different id means the site is now talking to another one). */
+export const appMeta = sqliteTable("app_meta", {
+  key: text("key").primaryKey(),
+  value: text("value").notNull(),
+});
+
 export const routineExercise = sqliteTable("routine_exercise", {
   id: text("id").primaryKey(),
   routineId: text("routine_id").notNull().references(() => routine.id, { onDelete: "cascade" }),
@@ -190,6 +218,7 @@ export const routineExercise = sqliteTable("routine_exercise", {
   restSeconds: integer("rest_seconds"),
   linkNext: integer("link_next", { mode: "boolean" }).notNull().default(false), // true = done back to back with the next exercise (superset)
   perSide: integer("per_side", { mode: "boolean" }).notNull().default(false), // true = one arm or one leg at a time: each side gets its own weight and reps
+  altIds: text("alt_ids", { mode: "json" }).$type<string[]>(), // other versions of this exercise to switch to during the workout (a dumbbell version of a barbell press...), at most 3; null = none
 }, (t) => [index("re_routine_idx").on(t.routineId)]);
 
 export const workout = sqliteTable("workout", {
@@ -214,6 +243,8 @@ export const workoutExercise = sqliteTable("workout_exercise", {
   note: text("note"),
   linkNext: integer("link_next", { mode: "boolean" }).notNull().default(false), // true = done back to back with the next exercise (superset)
   perSide: integer("per_side", { mode: "boolean" }).notNull().default(false), // true = each side has its own weight and reps (weight_kg / reps = left, weight_kg_r / reps_r = right)
+  altIds: text("alt_ids", { mode: "json" }).$type<string[]>(), // the other versions the person can switch to (copied from the routine, or added during the workout); only on the first row of a group
+  versionOf: text("version_of"), // set on a row that holds the sets done with another version of an exercise: the id of the row it belongs to. null = an exercise of its own
 }, (t) => [index("we_workout_idx").on(t.workoutId)]);
 
 export const workoutSet = sqliteTable("workout_set", {

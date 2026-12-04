@@ -3,6 +3,7 @@ import { clashes, cleanLimits, type Limits } from "./limits";
 import { HEADS, headsOf, mainHeads, type HeadKey } from "./heads";
 import { GROUP_MUSCLES, type Group } from "./recovery";
 import { restFor } from "./rest";
+import { MAP_MAX_GROUPS } from "./body-map";
 
 /* ---------- Equipment ---------- */
 export const EQUIPMENT_OPTIONS = [
@@ -315,4 +316,56 @@ export function suggestForHead(head: HeadKey, ctx: Ctx, exclude: string[], n = 2
     }
   }
   return out;
+}
+
+/* ---------- A workout from muscles picked on the body map ---------- */
+
+/** Big muscles first: they get the first (and the heaviest) exercises of the workout. */
+const GROUP_ORDER: Group[] = ["quads", "hamstrings", "glutes", "back", "chest", "shoulders", "lower back", "triceps", "biceps", "abs", "calves", "forearms"];
+const SMALL: Group[] = ["biceps", "triceps", "calves", "abs", "forearms"];
+
+/**
+ * One workout for the muscles the person picked (and, if they zoomed in, the parts of them): big muscles first, compound lifts before single-joint work,
+ * sets and reps from the goal like any other plan. `avoid` = exercises of the previous try, skipped when there are others, so "another one" differs.
+ * `missing` lists muscles nothing could be found for with this person's equipment and limits (forearms have no movement of their own here).
+ */
+export function planForGroups(input: { groups: Group[]; heads?: HeadKey[]; goal: string; level: string; size: number; seed?: number; ctx: Ctx; avoid?: string[] }): { exercises: Proposed[]; missing: Group[] } {
+  const groups = GROUP_ORDER.filter((g) => input.groups.includes(g)).slice(0, MAP_MAX_GROUPS);
+  if (!groups.length) return { exercises: [], missing: [] };
+  const total = Math.max(groups.length, Math.min(8, Math.max(4, input.size)));
+  const base = Math.floor(total / groups.length);
+  let extra = total - base * groups.length;
+  const rand = rng(((input.seed ?? 1) * 104729 + groups.length) | 0);
+  const used = new Set<string>();
+  const avoid = input.avoid ?? [];
+  const picked: { e: Exercise; slot: string; kind: "c" | "a" }[] = [];
+  const missing: Group[] = [];
+  for (const g of groups) {
+    let want = base + (extra > 0 ? 1 : 0); if (extra > 0) extra--;
+    const kind: "c" | "a" = SMALL.includes(g) ? "a" : "c";
+    const got: { exercise: Exercise; slot: string }[] = [];
+    const take = (list: { exercise: Exercise; slot: string }[]) => { for (const x of list) if (got.length < want && !used.has(x.exercise.id) && !got.some((y) => y.exercise.id === x.exercise.id)) got.push(x); };
+    // the parts the person zoomed in on come first
+    for (const h of input.heads ?? []) if (HEADS[h].group === g) take(suggestForHead(h, input.ctx, [...used, ...avoid], 2));
+    // a few more than needed, so the seed can choose among them
+    take(shuffled(suggestFor(g, input.ctx, [...used, ...avoid], { kind, n: want + 2 }), rand));
+    if (got.length < want) take(suggestFor(g, input.ctx, [...used, ...got.map((x) => x.exercise.id)], { kind, n: want }));
+    if (!got.length) { missing.push(g); continue; }
+    for (const x of got) { used.add(x.exercise.id); picked.push({ e: x.exercise, slot: x.slot, kind: SLOTS[x.slot]?.kind ?? kind }); }
+  }
+  // compound lifts first (the first of them is the main lift), then single-joint work; stable otherwise, so big muscles stay first
+  const ordered = [...picked.filter((p) => p.kind === "c"), ...picked.filter((p) => p.kind === "a")];
+  let rank = 0;
+  const exercises = ordered.map((p) => {
+    const sc = scheme(input.goal, input.level, p.kind, p.slot, rank, rand);
+    if (p.kind === "c") rank++;
+    const timed = isTimed(p.e);
+    return { exerciseId: p.e.id, slot: p.slot, sets: sc.sets, repsMin: timed ? 30 : sc.lo, repsMax: timed ? 60 : sc.hi, restSeconds: restFor(p.e, input.goal).seconds };
+  });
+  return { exercises, missing };
+}
+function shuffled<T>(list: T[], rand: () => number): T[] {
+  const a = [...list];
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rand() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
 }

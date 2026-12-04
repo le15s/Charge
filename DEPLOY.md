@@ -70,6 +70,23 @@ In Google Cloud Console create an OAuth client (Web application) and add this re
 `https://YOUR-DOMAIN/api/auth/callback/google`
 Then add `GOOGLE_CLIENT_ID` and `GOOGLE_CLIENT_SECRET` to the Vercel environment variables and redeploy.
 
+## 6. Email: password reset and email confirmation (1.5, 1.5.1)
+
+"Forgot your password?" sends a link by email, and since 1.5.1 the same mail setup sends the "confirm your email" link after sign-up and the link for changing an email. Without a mail setup, sign-up and everything else still work: no confirmation is sent, no "confirm your email" bar is shown, and Settings says email is not set up. The site can only send it once it has a way to send mail; until then the Forgot page says so honestly, and nothing else changes. Pick ONE of these and add its variables to Vercel (Settings, Environment Variables), then redeploy:
+
+**A. Gmail (free, easiest to start).** Your Google account needs 2-step verification. Then open https://myaccount.google.com/apppasswords, create an app password (16 letters) and add:
+`SMTP_HOST=smtp.gmail.com`, `SMTP_PORT=465`, `SMTP_USER=your.address@gmail.com`, `SMTP_PASS=the 16-letter app password`, `EMAIL_FROM=Charge <your.address@gmail.com>`.
+Gmail limits sending to a few hundred emails a day, which is plenty for resets. Mail from a Gmail address can land in spam for some people; a real domain (B) is better once the site has many users.
+
+**B. Resend (free tier, needs your own domain).** Create an account at resend.com, add and verify your domain (they show the DNS records to copy), create an API key and add:
+`RESEND_API_KEY=re_...` and `EMAIL_FROM=Charge <no-reply@your-domain>`.
+
+**C. Any other mail account (Brevo, Outlook, your host).** Use its SMTP details: `SMTP_HOST`, `SMTP_PORT` (587 or 465), `SMTP_USER`, `SMTP_PASS`, `EMAIL_FROM`.
+
+To test: sign up with a spare email on the live site (a confirmation link should arrive), then open `/forgot-password`, enter the same email, and check the inbox (and spam). The link works once and for 1 hour. After a reset, the account is signed out on every other device. If the email does not arrive, open Vercel, then Logs, and look for a line starting with `[mail]`: it names the reason (wrong password, blocked sender, unverified domain).
+
+Never write these values into the code or into GitHub; only into Vercel.
+
 ## If something goes wrong
 
 Open the project in Vercel, then **Logs**, and read the newest red line.
@@ -87,3 +104,12 @@ Open the project in Vercel, then **Logs**, and read the newest red line.
 - Everyone who signs up shares the same database, so the Community rooms start to be real.
 - Back up the Turso database now and then (their dashboard has options for it).
 - Updating later: change the code, run `git add . && git commit -m "update" && git push`. Vercel redeploys on its own.
+
+## Before an update (1.3)
+Open `/api/health` and note the `databaseId`. Optional safety copy: `npm run db:backup:prod` (needs `.env.production`), which saves the online database into `backups/`. After the update open `/api/health` again: the `databaseId` must be the same. If it changed, the site is looking at a different database; check `DATABASE_URL` and `DATABASE_AUTH_TOKEN` on Vercel. Never delete and replace the whole project folder on your computer: copy the zip's contents over it.
+
+## After the 1.4 update (offline)
+No database change. On a phone, open the site (signed in) once, then open it again: the second visit has the offline helper active. To check, switch on airplane mode and open Workouts: it should open. On iPhone, use "Add to Home Screen" so Safari does not clear the stored copies after a week without use. Offline help for developers: `public/sw.js` has a `VERSION` constant; change it when the caching rules change, so phones drop the old copies.
+
+## After the 1.5 update
+No database change. Accounts, workouts, food and every other record stay as they are. New: password reset by email (section 6 above; add the mail variables to Vercel to switch it on), a Devices card in Settings (see where you are logged in, sign out one device or all others), stricter sign-up rules, and the body map moved into the assistant. A security policy header is now sent with every page; if something that used to load (a picture, a map) is missing after the update, tell me which page.

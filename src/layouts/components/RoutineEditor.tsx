@@ -16,9 +16,12 @@ import ExerciseImage from "./ExerciseImage";
 import ExercisePicker, { type PickerTab } from "./ExercisePicker";
 import ExerciseSheet from "./ExerciseSheet";
 import GoalFit from "./GoalFit";
+import RoutineVersions from "./RoutineVersions";
+import { setRoutineVersions } from "@/app/actions/versions";
+import { MAX_VERSIONS } from "@/lib/version-labels";
 import SwapTray from "./SwapTray";
 
-export type EditorExercise = { id: string; exerciseId: string; sets: number; repsMin: number; repsMax: number; restSeconds: number | null; linkNext: boolean; /** log the left and the right side with their own weight and reps */ perSide: boolean; lite: ExerciseLite };
+export type EditorExercise = { id: string; exerciseId: string; sets: number; repsMin: number; repsMax: number; restSeconds: number | null; linkNext: boolean; /** log the left and the right side with their own weight and reps */ perSide: boolean; lite: ExerciseLite; /** other equipment the workout offers for this exercise */ alts?: ExerciseLite[] };
 
 /** Slides: the old exercise leaves to the left, the new one comes in from the right. Rows that are added or removed slide too, the rest move smoothly out of the way. */
 const SLIDE = { initial: { opacity: 0, x: 44 }, animate: { opacity: 1, x: 0 }, exit: { opacity: 0, x: -44 }, transition: { duration: 0.26, ease: "easeOut" as const } };
@@ -27,7 +30,7 @@ export default function RoutineEditor({ routineId, initialName, initialExercises
   const router = useRouter();
   const [name, setName] = useState(initialName);
   const [rows, setRows] = useState(initialExercises);
-  const [picker, setPicker] = useState<null | { mode: "add"; tab?: PickerTab } | { mode: "replace"; id: string }>(null);
+  const [picker, setPicker] = useState<null | { mode: "add"; tab?: PickerTab } | { mode: "replace"; id: string } | { mode: "version"; id: string }>(null);
   /** exercises added from the open picker are saved one after the other, so their places in the list never clash */
   const adding = useRef<Promise<unknown>>(Promise.resolve());
   const [tray, setTray] = useState<string | null>(null);
@@ -66,7 +69,7 @@ export default function RoutineEditor({ routineId, initialName, initialExercises
     const fix = rx ?? (e.timed !== row.lite.timed ? { sets: row.sets, repsMin: e.timed ? 30 : 8, repsMax: e.timed ? 60 : 12, restSeconds: row.restSeconds } : undefined);
     const res = await replaceRoutineExercise(rowId, e.id, fix);
     if (!res) return;
-    setRows((cur) => cur.map((r) => (r.id === rowId ? { ...r, exerciseId: e.id, lite: res.lite, sets: res.sets, repsMin: res.repsMin, repsMax: res.repsMax, restSeconds: res.restSeconds, perSide: res.perSide } : r)));
+    setRows((cur) => cur.map((r) => (r.id === rowId ? { ...r, exerciseId: e.id, lite: res.lite, sets: res.sets, repsMin: res.repsMin, repsMax: res.repsMax, restSeconds: res.restSeconds, perSide: res.perSide, alts: [] } : r)));
   }
 
   /** Adding keeps the picker open (so several exercises can be added in a row) and says whether it saved; swapping closes it. */
@@ -83,6 +86,16 @@ export default function RoutineEditor({ routineId, initialName, initialExercises
       adding.current = run;
       return run;
     }
+    if (p.mode === "version") {
+      setPicker(null);
+      const row = rows.find((r) => r.id === p.id);
+      if (row && !(row.alts ?? []).some((a) => a.id === e.id) && e.id !== row.exerciseId && (row.alts ?? []).length < MAX_VERSIONS) {
+        const next = [...(row.alts ?? []), e];
+        setRows((cur) => cur.map((r) => (r.id === p.id ? { ...r, alts: next } : r)));
+        void setRoutineVersions(p.id, next.map((x) => x.id)).then((saved) => { if (!saved) setRows((cur) => cur.map((r) => (r.id === p.id ? { ...r, alts: row.alts ?? [] } : r))); });
+      }
+      return;
+    }
     setPicker(null);
     setTray(null);
     void swapRow(p.id, e);
@@ -95,7 +108,7 @@ export default function RoutineEditor({ routineId, initialName, initialExercises
     const [a, b] = o.items;
     const res = await replaceRoutineExercise(rowId, a.exerciseId, { sets: a.sets, repsMin: a.repsMin, repsMax: a.repsMax, restSeconds: o.kind === "superset" ? null : a.restSeconds });
     if (!res) return;
-    setRows((cur) => cur.map((r) => (r.id === rowId ? { ...r, exerciseId: a.exerciseId, lite: res.lite, sets: res.sets, repsMin: res.repsMin, repsMax: res.repsMax, restSeconds: res.restSeconds, perSide: res.perSide } : r)));
+    setRows((cur) => cur.map((r) => (r.id === rowId ? { ...r, exerciseId: a.exerciseId, lite: res.lite, sets: res.sets, repsMin: res.repsMin, repsMax: res.repsMax, restSeconds: res.restSeconds, perSide: res.perSide, alts: [] } : r)));
     if (o.kind === "superset" && b) {
       const added = await addRoutineExercise(routineId, b.exerciseId, { sets: b.sets, repsMin: b.repsMin, repsMax: b.repsMax, restSeconds: b.restSeconds }, i + 1);
       if (added) {
@@ -118,7 +131,7 @@ export default function RoutineEditor({ routineId, initialName, initialExercises
       if (!row) throw new Error("gone");
       const res = await replaceRoutineExercise(row.id, p.exerciseId, rx);
       if (!res) throw new Error("failed");
-      setRows((cur) => cur.map((r) => (r.id === row.id ? { ...r, exerciseId: p.exerciseId, lite: res.lite, sets: res.sets, repsMin: res.repsMin, repsMax: res.repsMax, restSeconds: res.restSeconds, perSide: res.perSide } : r)));
+      setRows((cur) => cur.map((r) => (r.id === row.id ? { ...r, exerciseId: p.exerciseId, lite: res.lite, sets: res.sets, repsMin: res.repsMin, repsMax: res.repsMax, restSeconds: res.restSeconds, perSide: res.perSide, alts: [] } : r)));
       return;
     }
     const added = await addRoutineExercise(routineId, p.exerciseId, rx, p.at);
@@ -217,6 +230,7 @@ export default function RoutineEditor({ routineId, initialName, initialExercises
                 Each side separately
               </label>
             </div>
+            <RoutineVersions rowId={r.id} exerciseId={r.exerciseId} name={r.lite.name} alts={r.alts ?? []} onSet={(list) => setRows((cur) => cur.map((x) => (x.id === r.id ? { ...x, alts: list } : x)))} onBrowse={() => setPicker({ mode: "version", id: r.id })} />
           </motion.li>
         ); })}
         </AnimatePresence>
@@ -244,7 +258,7 @@ export default function RoutineEditor({ routineId, initialName, initialExercises
       <p className="mt-4 text-sm text-text-light dark:text-darkmode-text-light" aria-live="polite">{pending ? "Saving…" : "All changes are saved automatically."}</p>
 
       <ExerciseSheet exerciseId={sheetId} onClose={() => setSheetId(null)} onOpen={setSheetId} />
-      {picker && <ExercisePicker title={picker.mode === "add" ? "Add exercises" : "Swap exercise"} onPick={pick} multi={picker.mode === "add"} have={rows.map((r) => r.exerciseId)} startTab={picker.mode === "add" ? picker.tab : undefined} onClose={() => setPicker(null)} />}
+      {picker && <ExercisePicker title={picker.mode === "add" ? "Add exercises" : picker.mode === "version" ? "Other equipment for this exercise" : "Swap exercise"} onPick={pick} multi={picker.mode === "add"} have={rows.map((r) => r.exerciseId)} startTab={picker.mode === "add" ? picker.tab : undefined} onClose={() => setPicker(null)} />}
     </div>
     </MotionConfig>
   );

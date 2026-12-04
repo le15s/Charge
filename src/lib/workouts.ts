@@ -43,6 +43,20 @@ export async function lastPerformance(userId: string, exerciseIds: string[]) {
   return out;
 }
 
+/** When each exercise was last done (start of that workout, ms), for the exercises that have been done before. Used to spot a return from a break. */
+export async function lastDates(userId: string, exerciseIds: string[]) {
+  const out: Record<string, number> = {};
+  if (!exerciseIds.length) return out;
+  const rows = await db
+    .select({ exerciseId: workoutExercise.exerciseId, startedAt: workout.startedAt })
+    .from(workoutExercise)
+    .innerJoin(workout, eq(workout.id, workoutExercise.workoutId))
+    .where(and(eq(workout.userId, userId), eq(workout.status, "finished"), inArray(workoutExercise.exerciseId, exerciseIds), hasFinishedSet))
+    .orderBy(desc(workout.startedAt));
+  for (const r of rows) if (!(r.exerciseId in out)) out[r.exerciseId] = r.startedAt instanceof Date ? r.startedAt.getTime() : Number(r.startedAt);
+  return out;
+}
+
 /** The two finished sessions before the latest one, per exercise (newest first). Used to spot a stall. */
 export async function earlierPerformances(userId: string, exerciseIds: string[]) {
   const out: Record<string, PastSet[][]> = {};
@@ -65,7 +79,7 @@ export async function earlierPerformances(userId: string, exerciseIds: string[])
 export async function getWorkout(userId: string, id: string) {
   const [w] = await db.select().from(workout).where(and(eq(workout.id, id), eq(workout.userId, userId)));
   if (!w) return null;
-  const exs = await db.select().from(workoutExercise).where(eq(workoutExercise.workoutId, id)).orderBy(asc(workoutExercise.position));
+  const exs = await db.select().from(workoutExercise).where(eq(workoutExercise.workoutId, id)).orderBy(asc(workoutExercise.position), asc(workoutExercise.versionOf));
   const sets = exs.length ? await db.select().from(workoutSet).where(inArray(workoutSet.workoutExerciseId, exs.map((e) => e.id))).orderBy(asc(workoutSet.position)) : [];
   return { ...w, exercises: exs.map((e) => ({ ...e, sets: sets.filter((s) => s.workoutExerciseId === e.id) })) };
 }

@@ -4,14 +4,22 @@ import InstallApp from "./InstallApp";
 import { MusicManager } from "./MusicLinks";
 import type { MusicItem } from "@/lib/music";
 import { canVibrate, soundRestOver, soundSetDone, unlockAudio, vibrate, VIBRATE_REST_OVER } from "@/lib/feedback";
-import { logBodyWeight, updateFeedbackSettings, updateProfileDetails, updateSettings, updateUsername } from "@/app/actions/profile";
+import { logBodyWeight, updateAppearance, updateFeedbackSettings, updateProfileDetails, updateSettings, updateUsername } from "@/app/actions/profile";
+import { applyAppearance, themeOf, THEMES, type ThemeId } from "@/lib/appearance";
 import { levelFor, levelTitle, nextLevel, sinceFor, TRAINING_TIME, type TrainingTimeId } from "@/lib/level";
 import { ACTIVITY, DIETS, GOALS } from "@/lib/onboarding";
 import { authClient } from "@/lib/auth-client";
 import { cmToFtIn, fromDisplay, ftInToCm, toDisplay, type Units } from "@/lib/units";
 import Link from "next/link";
 import LimitsPicker from "./LimitsPicker";
+import NoteHints from "./NoteHints";
 import type { Limits } from "@/lib/limits";
+import EarbudRemote from "@/components/EarbudRemote";
+import SessionsCard from "@/components/SessionsCard";
+import EmailCard from "@/components/EmailCard";
+import { GoalExplainBody } from "@/components/GoalMore";
+import { passwordProblem } from "@/lib/credentials";
+import { prepareLogout } from "@/lib/offline-queue";
 import { useTheme } from "next-themes";
 import { useRouter } from "next/navigation";
 import { useEffect, useState, useTransition } from "react";
@@ -20,11 +28,13 @@ type Props = {
   music?: MusicItem[];
   email: string;
   hasPassword: boolean;
+  emailVerified: boolean;
+  mailReady: boolean;
   initialTab?: "personal" | "app";
   equipmentOptions: { id: string; label: string }[];
   p: {
     displayName: string; gender: string; birthYear: number | null; heightCm: number | null; weightKg: number | null; goal: string; experience: string; trainingTime: string; trainingSince: number | null; heightUnit: string; goalWeightKg: number | null; injuries: string; limits: Limits;
-    location: string; equipment: string[]; activity: number; diet: string; units: string; restSeconds: number; soundEnabled: boolean; vibrationEnabled: boolean; soundVolume: number; keepAwake: boolean;
+    location: string; equipment: string[]; activity: number; diet: string; units: string; restSeconds: number; soundEnabled: boolean; vibrationEnabled: boolean; soundVolume: number; keepAwake: boolean; weighinPrompt: boolean; theme: string; photosMono: boolean;
   };
 };
 
@@ -60,7 +70,7 @@ function Toggle({ on, onChange, label, text }: { on: boolean; onChange: (v: bool
 }
 const Label = ({ children, htmlFor }: { children: React.ReactNode; htmlFor?: string }) => <label htmlFor={htmlFor} className="mb-2 block text-sm font-semibold text-text-dark dark:text-darkmode-text-dark">{children}</label>;
 
-export default function SettingsPanel({ email, hasPassword, initialTab = "personal", equipmentOptions, p, music = [] }: Props) {
+export default function SettingsPanel({ email, hasPassword, emailVerified, mailReady, initialTab = "personal", equipmentOptions, p, music = [] }: Props) {
   const router = useRouter();
   const { theme, setTheme } = useTheme();
   const [mounted, setMounted] = useState(false);
@@ -90,9 +100,18 @@ export default function SettingsPanel({ email, hasPassword, initialTab = "person
   const [vib, setVib] = useState(p.vibrationEnabled);
   const [vol, setVol] = useState(p.soundVolume);
   const [awake, setAwake] = useState(p.keepAwake);
+  const [askWeigh, setAskWeigh] = useState(p.weighinPrompt);
   const [vibOk, setVibOk] = useState(true);
   useEffect(() => setVibOk(canVibrate()), []);
   const saveFeedback = (patch: Parameters<typeof updateFeedbackSettings>[0]) => { start(async () => { await updateFeedbackSettings(patch); }); };
+
+  /* look: theme + exercise photo colour (saved on the account, applied at once) */
+  const [themeId, setThemeId] = useState<ThemeId>(themeOf(p.theme));
+  const [photosMono, setPhotosMono] = useState(p.photosMono);
+  const saveLook = (next: { theme?: ThemeId; photosMono?: boolean }) => {
+    applyAppearance(next.theme ?? themeId, next.photosMono ?? photosMono);
+    start(async () => { await updateAppearance(next); });
+  };
 
   /* body weight */
   const [bw, setBw] = useState(p.weightKg ? String(toDisplay(p.weightKg, units)) : "");
@@ -156,7 +175,8 @@ export default function SettingsPanel({ email, hasPassword, initialTab = "person
   const [pwMsg, setPwMsg] = useState<{ ok: boolean; text: string } | null>(null);
   async function changePassword(e: React.FormEvent) {
     e.preventDefault(); setPwMsg(null);
-    if (newPw.length < 8) return setPwMsg({ ok: false, text: "The new password needs at least 8 characters." });
+    const pp = passwordProblem(newPw, { email, username });
+    if (pp) return setPwMsg({ ok: false, text: pp });
     const res = await authClient.changePassword({ currentPassword: curPw, newPassword: newPw, revokeOtherSessions: true });
     if (res.error) return setPwMsg({ ok: false, text: res.error.message ?? "Could not change the password. Check your current one." });
     setCurPw(""); setNewPw(""); setPwMsg({ ok: true, text: "Password changed. Other devices were signed out." });
@@ -164,7 +184,7 @@ export default function SettingsPanel({ email, hasPassword, initialTab = "person
   const [pw, setPw] = useState("");
   const [typed, setTyped] = useState("");
   const [delMsg, setDelMsg] = useState("");
-  async function logout() { await authClient.signOut({ fetchOptions: { onSuccess: () => { window.location.href = "/"; } } }); }
+  async function logout() { if (!(await prepareLogout())) return; await authClient.signOut({ fetchOptions: { onSuccess: () => { window.location.href = "/"; } } }); }
   async function deleteAccount() {
     setDelMsg("");
     const res = await authClient.deleteUser(hasPassword ? { password: pw } : {});
@@ -194,6 +214,7 @@ export default function SettingsPanel({ email, hasPassword, initialTab = "person
               <button className="btn btn-primary shrink-0" disabled={pending} onClick={saveWeight}>Log</button>
             </div>
             {bwMsg && <p role="status" className="mt-3 text-sm">{bwMsg}</p>}
+            <div className="mt-5"><Toggle on={askWeigh} label="Ask me to weigh in each morning" text="A small reminder at the top of the app until you log today's weight. The most comparable weight is the first one of the day: after the toilet, before eating or drinking." onChange={(v) => { setAskWeigh(v); saveFeedback({ weighinPrompt: v }); }} /></div>
             <p className="mt-3 text-sm"><Link href="/body" className="underline">See your weight chart, measurements and photos</Link></p>
           </Card>
 
@@ -216,7 +237,7 @@ export default function SettingsPanel({ email, hasPassword, initialTab = "person
 
             <Card title="Goal and experience" text="This shapes the workouts the assistant builds for you.">
               <div className="space-y-5">
-                <div><Label htmlFor="pgoal">Goal</Label><select id="pgoal" className="form-input !py-3" value={goal} onChange={(e) => setGoal(e.target.value)}>{GOALS.map((g) => <option key={g.id} value={g.id}>{g.title}</option>)}</select></div>
+                <div><Label htmlFor="pgoal">Goal</Label><select id="pgoal" className="form-input !py-3" value={goal} onChange={(e) => setGoal(e.target.value)}>{GOALS.map((g) => <option key={g.id} value={g.id}>{g.title}</option>)}</select><p className="mt-1 text-sm"><Link href="/exercises/goals" className="underline decoration-2 underline-offset-4">Not sure? See every kind of goal, with types and pictures</Link></p><details className="mt-2 border border-border p-3 dark:border-darkmode-border" data-testid="goal-details"><summary className="cursor-pointer text-sm font-semibold">What does this goal mean?</summary><div className="mt-3"><GoalExplainBody id={goal} /></div></details></div>
                 <div>
                   <Label htmlFor="ptime">How long have you been training?</Label>
                   <select id="ptime" className="form-input !py-3" value={trainingTime} onChange={(e) => setTrainingTime(e.target.value)}>{TRAINING_TIME.map((t) => <option key={t.id} value={t.id}>{t.title}</option>)}</select>
@@ -237,7 +258,7 @@ export default function SettingsPanel({ email, hasPassword, initialTab = "person
                   <div><Label htmlFor="pdiet">Diet</Label><select id="pdiet" className="form-input !py-3" value={diet} onChange={(e) => setDiet(e.target.value)}>{DIETS.map((d) => <option key={d.id} value={d.id}>{d.title}</option>)}</select></div>
                 </div>
                 <div><Label htmlFor="plim">Pain and injuries</Label><LimitsPicker value={limits} onChange={setLimits} /></div>
-                <div><Label htmlFor="pinj">Anything else about injuries <span className="font-normal text-text-light dark:text-darkmode-text-light">optional</span></Label><textarea id="pinj" rows={2} className="form-input" value={injuries} onChange={(e) => setInjuries(e.target.value)} /></div>
+                <div><Label htmlFor="pinj">Anything else about injuries <span className="font-normal text-text-light dark:text-darkmode-text-light">optional</span></Label><textarea id="pinj" rows={2} className="form-input" value={injuries} onChange={(e) => setInjuries(e.target.value)} /><NoteHints text={injuries} limits={limits} onChange={setLimits} /></div>
               </div>
             </Card>
 
@@ -255,6 +276,7 @@ export default function SettingsPanel({ email, hasPassword, initialTab = "person
                 <div className="flex gap-3"><input id="pname" className="form-input !py-3" value={username} onChange={(e) => setUsername(e.target.value)} autoComplete="username" /><button className="btn btn-primary shrink-0" disabled={pending || username === p.displayName}>Save</button></div>
                 {userMsg && <p role="status" className="mt-2 text-sm">{userMsg}</p>}
               </form>
+              <EmailCard email={email} verified={emailVerified} mailReady={mailReady} hasPassword={hasPassword} />
               {hasPassword && (
                 <form onSubmit={changePassword} className="grid max-w-sm gap-3">
                   <h3 className="h6">Change password</h3>
@@ -268,8 +290,40 @@ export default function SettingsPanel({ email, hasPassword, initialTab = "person
             </div>
           </Card>
 
-          <Card title="Appearance" text="Light, dark, or follow your device.">
-            {mounted && <Seg label="Theme" value={theme ?? "system"} onChange={setTheme} options={[{ id: "light", label: "Light" }, { id: "dark", label: "Dark" }, { id: "system", label: "System" }]} />}
+          <Card title="Devices" text="You can be logged in on as many devices as you like at the same time (phone, laptop, tablet). Here are the ones that are logged in right now.">
+            <SessionsCard />
+          </Card>
+
+          <Card title="Appearance" text="Pick a theme, then light or dark. Your choice is saved on your account, so it follows you to your other devices.">
+            <div className="space-y-6">
+              <fieldset>
+                <legend className="mb-2 text-sm font-semibold text-text-dark dark:text-darkmode-text-dark">Theme</legend>
+                <div className="grid gap-3 sm:grid-cols-2" data-testid="theme-picker">
+                  {THEMES.map((t) => {
+                    const on = themeId === t.id;
+                    return (
+                      <label key={t.id} className={`relative flex cursor-pointer gap-3 border p-3 ${on ? "border-2 border-primary dark:border-darkmode-primary" : "border-border dark:border-darkmode-border"} has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2`}>
+                        <input type="radio" name="theme" value={t.id} checked={on} onChange={() => { setThemeId(t.id); saveLook({ theme: t.id }); }} className="sr-only" data-testid={`theme-${t.id}`} />
+                        <span aria-hidden className="flex h-12 w-16 shrink-0 overflow-hidden border border-border dark:border-darkmode-border">
+                          <span className="flex w-1/2 flex-col justify-end p-1" style={{ background: t.swatch.lightBg }}><span className="block h-2" style={{ background: t.swatch.lightAccent }} /></span>
+                          <span className="flex w-1/2 flex-col justify-end p-1" style={{ background: t.swatch.darkBg }}><span className="block h-2" style={{ background: t.swatch.darkAccent }} /></span>
+                        </span>
+                        <span className="min-w-0">
+                          <span className="block font-semibold text-text-dark dark:text-darkmode-text-dark">{t.name}{on && <span className="ml-2 text-xs font-semibold uppercase tracking-wide text-primary dark:text-darkmode-primary">In use</span>}</span>
+                          <span className="block text-sm text-text-light dark:text-darkmode-text-light">{t.blurb}</span>
+                        </span>
+                      </label>
+                    );
+                  })}
+                </div>
+                <p className="mt-2 text-sm text-text-light dark:text-darkmode-text-light">More themes are planned. For now Minimal and the colour themes share the same flat shapes; Classic is the earlier look.</p>
+              </fieldset>
+              <div>
+                <p className="mb-2 text-sm font-semibold text-text-dark dark:text-darkmode-text-dark">Light or dark</p>
+                {mounted && <Seg label="Light or dark" value={theme ?? "system"} onChange={setTheme} options={[{ id: "light", label: "Light" }, { id: "dark", label: "Dark" }, { id: "system", label: "System" }]} />}
+              </div>
+              <Toggle on={photosMono} label="Black and white exercise photos" text="Off by default: exercise photos show in their original colours. Your own progress photos are never changed." onChange={(v) => { setPhotosMono(v); saveLook({ photosMono: v }); }} />
+            </div>
           </Card>
 
           <Card title="Units and rest timer" text="Weights are stored in kilograms and heights in centimetres, so you can switch at any time without losing anything.">
@@ -295,6 +349,10 @@ export default function SettingsPanel({ email, hasPassword, initialTab = "person
               {vib && vibOk && <div><button type="button" className="btn btn-outline-primary btn-sm" onClick={() => vibrate(VIBRATE_REST_OVER)}>Test vibration</button></div>}
               <Toggle on={awake} label="Keep the screen on during a workout" text="So the rest timer and its alarm keep running while your phone is on the bench." onChange={(v) => { setAwake(v); saveFeedback({ keepAwake: v }); }} />
             </div>
+          </Card>
+
+          <Card title="Earbuds (experimental)" text="Use the buttons on your earbuds during a workout, for example to mark a set done without touching the phone.">
+            <EarbudRemote />
           </Card>
 
           <Card title="Music" text="Save your playlists once, then open them in your music app with one tap from the workout screen.">

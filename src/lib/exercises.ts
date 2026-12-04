@@ -4,6 +4,7 @@ import added from "@/data/variation-exercises.json";
 import variations from "@/data/variations.json";
 import muscleFixes from "@/data/muscle-fixes.json";
 import { restClass, type RestClass } from "./rest";
+import { createSearch } from "./smart-search";
 import mechanicFixes from "@/data/mechanic-fixes.json";
 
 export type Exercise = {
@@ -76,27 +77,27 @@ export function toLite(id: string): ExerciseLite {
 }
 
 export type SearchFilters = { q?: string; muscle?: string; equipment?: string; level?: string; category?: string; /** any of these categories (instead of one) */ categories?: string[] };
-const norm = (s: string) => s.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
-
 /** What a search matches against: the name, other names, a plain description of the grip or stance (src/data/variations.json "words"), the muscles and the equipment. */
 const ALIAS = (id: string) => [...((extras as Record<string, { aliases?: string[] }>)[id]?.aliases ?? []), ...((added.extras as Record<string, { aliases?: string[] }>)[id]?.aliases ?? [])].join(" ");
 const WORDS = (variations as { words: Record<string, string> }).words;
-const HAYSTACK = new Map<string, string>();
-const haystack = (e: Exercise) => {
-  let h = HAYSTACK.get(e.id);
-  if (h === undefined) { h = norm(`${e.name} ${ALIAS(e.id)} ${WORDS[e.id] ?? ""} ${e.primaryMuscles.map((m) => `${m} ${MUSCLE[m] ?? ""}`).join(" ")} ${EQUIP[equipmentKey(e)] ?? ""}`); HAYSTACK.set(e.id, h); }
-  return h;
-};
+/** Smart search (src/lib/smart-search.ts): every word must be found, in any order, with plurals, abbreviations and typos understood; if nothing has all the words, the ones with some of them are shown. */
+const SEARCH = createSearch(EXERCISES, (e) => ({
+  name: e.name,
+  more: `${ALIAS(e.id)} ${WORDS[e.id] ?? ""}`,
+  tags: `${e.primaryMuscles.map((m) => `${m} ${MUSCLE[m] ?? ""}`).join(" ")} ${EQUIP[equipmentKey(e)] ?? ""}`,
+}));
 
+/** `exact` is how many of the results contain every word of the search; the rest (shown only when there are few exact ones) contain some of them. */
 export function searchExercises(f: SearchFilters, limit = 30, offset = 0) {
-  const words = norm(f.q ?? "").split(/\s+/).filter(Boolean);
-  const hits = EXERCISES.filter((e) =>
+  const pool = EXERCISES.filter((e) =>
     (!f.category || e.category === f.category) &&
     (!f.categories || f.categories.includes(e.category)) &&
     (!f.muscle || e.primaryMuscles.includes(f.muscle) || e.secondaryMuscles.includes(f.muscle)) &&
     (!f.equipment || equipmentKey(e) === f.equipment) &&
-    (!f.level || e.level === f.level) &&
-    words.every((w) => haystack(e).includes(w)),
+    (!f.level || e.level === f.level),
   );
-  return { total: hits.length, items: hits.slice(offset, offset + limit) };
+  if (!(f.q ?? "").trim()) return { total: pool.length, exact: pool.length, items: pool.slice(offset, offset + limit) };
+  const r = SEARCH(f.q!, pool);
+  const hits = r.exact.length >= 6 ? r.exact : [...r.exact, ...r.close];
+  return { total: hits.length, exact: r.exact.length, items: hits.slice(offset, offset + limit) };
 }

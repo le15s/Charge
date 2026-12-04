@@ -1,9 +1,10 @@
 "use server";
 
 import { extrasFor } from "@/lib/exercise-extras";
+import { sideLinks } from "@/lib/one-sided";
 import { EXERCISE_BY_ID, isTimed, searchExercises, toLite } from "@/lib/exercises";
 import { db } from "@/db";
-import { workout, workoutExercise, workoutSet } from "@/db/schema";
+import { bodyWeight, workout, workoutExercise, workoutSet } from "@/db/schema";
 import { EQUIPMENT_LABEL, LEVEL_LABEL, MUSCLE_LABEL } from "@/lib/labels";
 import { PROFILES, aimFor, goalOf, isBigLift } from "@/lib/goals";
 import { CONF_LABEL, HEADS, headsOf } from "@/lib/heads";
@@ -12,16 +13,18 @@ import { muscleTiers } from "@/lib/muscles";
 import { muscleSource } from "@/lib/muscle-source";
 import { GROUP_LABEL } from "@/lib/recovery";
 import { restFor } from "@/lib/rest";
+import { bestOf } from "@/lib/records";
 import { variationsFor } from "@/lib/variations";
 import { getProfile, requireUser } from "@/lib/session";
 import { sidesOf } from "@/lib/sides";
 import { e1rm } from "@/lib/units";
+import { LIFT_FOR, standingFor } from "@/lib/strength-standards";
 import { and, desc, eq } from "drizzle-orm";
 
 export async function searchLibrary(f: { q: string; muscle: string; equipment: string; level: string; category: string }, offset: number) {
   await requireUser();
   const r = searchExercises({ q: f.q, muscle: f.muscle || undefined, equipment: f.equipment || undefined, level: f.level || undefined, category: f.category || undefined }, 30, offset);
-  return { total: r.total, items: r.items.map((e) => toLite(e.id)) };
+  return { total: r.total, exact: r.exact, items: r.items.map((e) => toLite(e.id)) };
 }
 
 /** weightKgR and repsR are the right side when the set was logged per side (weightKg and reps are then the left side). */
@@ -57,6 +60,16 @@ export async function getExerciseSheet(id: string) {
     byWorkout.set(r.workoutId, s);
   }
   const sessions = [...byWorkout.values()].sort((a, b) => a.at - b.at).slice(-20);
+  // all-time bests over every finished set of this exercise (the graph above only shows the last 20 workouts), by the rules in src/lib/records.ts
+  const best = bestOf(rows.map((r) => ({ weightKg: r.weightKg, reps: r.reps, weightKgR: r.weightKgR, repsR: r.repsR, kind: r.kind })), isTimed(e));
+
+  // Where the best estimated 1RM stands against other people who train (src/lib/strength-standards.ts), for the four plain barbell lifts only.
+  // Bodyweight: the latest weigh-in, else the weight from sign-up.
+  let standing: ReturnType<typeof standingFor> = null;
+  if (best.e1rm && LIFT_FOR[id]) {
+    const [w] = await db.select({ kg: bodyWeight.weightKg }).from(bodyWeight).where(eq(bodyWeight.userId, user.id)).orderBy(desc(bodyWeight.day)).limit(1);
+    standing = standingFor(id, best.e1rm, w?.kg ?? p.weightKg, p.gender);
+  }
 
   // What the assistant aims for on this kind of exercise, and which training methods suit it. Only for lifting exercises:
   // stretches, cardio and the like have no sets-and-reps target here.
@@ -92,6 +105,7 @@ export async function getExerciseSheet(id: string) {
     summary,
     instructions: e.instructions,
     extras: extrasFor(id),
+    sides: sideLinks(id),
     tiers,
     source: muscleSource(id),
     goal,
@@ -103,6 +117,8 @@ export async function getExerciseSheet(id: string) {
     units: (p.units === "lb" ? "lb" : "kg") as "kg" | "lb",
     sets,
     sessions,
+    best,
+    standing,
     totalSets: rows.length,
   };
 }

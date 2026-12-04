@@ -1,67 +1,70 @@
 /* =====================================================================
-   The flat rules that apply to the whole app. Unlayered, so they beat any utility class.
-   Black and white, square edges, thin lines, no shadows, no glow.
+   The flat rules: Minimal and the four colour themes (Ocean, Forest, Ember, Violet) all use them.
+   Unlayered, so they beat any utility class. Square edges, thin lines, no shadows, no glow.
+   Every selector starts with the same prefix, so the Classic theme (see classic.css) simply does not get them.
    ===================================================================== */
 
 /* Square edges everywhere. Radio buttons stay round: a square one would look like a checkbox. */
-*, *::before, *::after { border-radius: 0 !important; }
-input[type="radio"], .keep-round { border-radius: 50% !important; }
+:root:not([data-theme="classic"]) *, :root:not([data-theme="classic"]) ::before, :root:not([data-theme="classic"]) ::after { border-radius: 0 !important; }
+:root:not([data-theme="classic"]) input[type="radio"], :root:not([data-theme="classic"]) .keep-round { border-radius: 50% !important; }
 
 /* No shadows. Tailwind's shadow utilities are switched off; rings and outlines still work. */
-*, *::before, *::after {
+:root:not([data-theme="classic"]) *, :root:not([data-theme="classic"]) ::before, :root:not([data-theme="classic"]) ::after {
   --tw-shadow: 0 0 #0000 !important;
   --tw-shadow-colored: 0 0 #0000 !important;
   --tw-inset-shadow: 0 0 #0000 !important;
 }
-[class*="backdrop-blur"] { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
+:root:not([data-theme="classic"]) [class*="backdrop-blur"] { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 
 /* Hover and press effects: lines change, nothing jumps or grows */
-[class*="hover:scale-"]:hover, [class*="active:scale-"]:active { scale: none !important; }
-[class*="hover:-translate-y"]:hover, [class*="active:translate-y"]:active { translate: none !important; }
+:root:not([data-theme="classic"]) [class*="hover:scale-"]:hover, :root:not([data-theme="classic"]) [class*="active:scale-"]:active { scale: none !important; }
+:root:not([data-theme="classic"]) [class*="hover:-translate-y"]:hover, :root:not([data-theme="classic"]) [class*="active:translate-y"]:active { translate: none !important; }
 
 /* ---------- Form controls ---------- */
-input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):focus,
-select:focus,
-textarea:focus {
+:root:not([data-theme="classic"]) input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="color"]):not([type="file"]):focus,
+:root:not([data-theme="classic"]) select:focus,
+:root:not([data-theme="classic"]) textarea:focus {
   --tw-ring-shadow: 0 0 #0000 !important;
   --tw-ring-offset-shadow: 0 0 #0000 !important;
   box-shadow: none !important;
   border-color: var(--sk-accent);
 }
-input[type="range"] { accent-color: var(--sk-accent); }
+:root:not([data-theme="classic"]) input[type="range"] { accent-color: var(--sk-accent); }
 
 /* Checkbox and radio: a thin square (or circle) that fills with ink when checked */
-input[type="checkbox"], input[type="radio"] {
+:root:not([data-theme="classic"]) input[type="checkbox"], :root:not([data-theme="classic"]) input[type="radio"] {
   -webkit-appearance: none; appearance: none; flex: none;
   width: 1.1rem; height: 1.1rem; padding: 0; margin: 0;
   border: 1px solid var(--sk-accent); background-color: transparent; background-image: none; color: var(--sk-accent);
   --tw-ring-shadow: 0 0 #0000 !important; --tw-ring-offset-shadow: 0 0 #0000 !important;
 }
-input[type="checkbox"]:checked {
+:root:not([data-theme="classic"]) input[type="checkbox"]:checked {
   border-color: var(--sk-accent); background-color: var(--sk-accent);
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%23fff' stroke-width='2'/%3E%3C/svg%3E");
   background-size: 100% 100%; background-position: center; background-repeat: no-repeat;
 }
-.dark input[type="checkbox"]:checked {
+:root:not([data-theme="classic"]).dark input[type="checkbox"]:checked {
   background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 16 16' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M3.5 8.5l3 3 6-7' fill='none' stroke='%230a0a0a' stroke-width='2'/%3E%3C/svg%3E");
 }
-input[type="radio"]:checked {
+:root:not([data-theme="classic"]) input[type="radio"]:checked {
   border-color: var(--sk-accent); background-color: transparent;
   background-image: radial-gradient(circle, var(--sk-accent) 0 42%, transparent 46%);
 }
-input[type="checkbox"]:disabled, input[type="radio"]:disabled { opacity: 0.4; }
+:root:not([data-theme="classic"]) input[type="checkbox"]:disabled, :root:not([data-theme="classic"]) input[type="radio"]:disabled { opacity: 0.4; }
 
 /* ---------- State is never a colour ----------
-   Errors and warnings are heavier text; badges, bars and dots are ink or grey with a word next to them. */
+   Errors and warnings are heavier text; badges, bars and dots are ink or grey with a word next to them.
+   (This part is for every theme: a heavier weight never hurts, Classic just adds colour on top.) */
 [role="alert"],
 [class~="text-red-600"], [class~="text-red-700"], [class~="text-red-800"],
 [class~="dark:text-red-300"], [class~="dark:text-red-400"] { font-weight: 600; }
 
-/* ---------- Marks for levels ----------
+/* ---------- Marks for levels (every theme) ----------
    good = empty square, tip = half-filled, warn = filled. The word always sits next to it. */
 .lvl { display: inline-block; flex: none; width: 0.65rem; height: 0.65rem; border: 1px solid currentColor; background: linear-gradient(90deg, currentColor var(--lf, 0%), transparent var(--lf, 0%)); }
 .lvl[data-l="tip"] { --lf: 50%; }
 .lvl[data-l="warn"] { --lf: 100%; }
 
-/* Exercise photos are drawn in black and white. The person's own progress photos are left as they are. */
-img[src*="/exercises/"], .demo-frame img { filter: grayscale(1); }
+/* Exercise photos are in colour. A person who prefers black and white turns that on in Settings (data-photos="mono" on <html>).
+   The person's own progress photos are never touched. */
+:root[data-photos="mono"] img[src*="/exercises/"], :root[data-photos="mono"] .demo-frame img { filter: grayscale(1); }

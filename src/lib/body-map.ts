@@ -46,6 +46,9 @@ export type Figure = {
 };
 
 /** Group names as the rest of the site spells them (recovery.ts has the same list; scripts/check-partsearch.ts makes sure they match). */
+/** The most muscles one workout built from the map can have. */
+export const MAP_MAX_GROUPS = 6;
+
 export const GROUP_NAME: Record<Group, string> = { chest: "Chest", back: "Back", shoulders: "Shoulders", biceps: "Biceps", triceps: "Triceps", quads: "Quads", hamstrings: "Hamstrings", glutes: "Glutes", "lower back": "Lower back", calves: "Calves", abs: "Abs", forearms: "Forearms" };
 
 // ---------- the outline (the same for the front and the back) ----------

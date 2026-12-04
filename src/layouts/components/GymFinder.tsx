@@ -4,7 +4,8 @@ import { AnimatePresence, motion } from "motion/react";
 import dynamic from "next/dynamic";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { FiCompass, FiCrosshair, FiExternalLink, FiGlobe, FiHeart, FiMapPin, FiNavigation, FiPhone, FiSearch, FiX, FiClock, FiCopy, FiCheck } from "react-icons/fi";
-import { appleMapsUrl, CAT, CATS, fmtDist, fmtRadius, googleDirectionsUrl, googlePlaceUrl, osmUrl, RADII, svgIcon, travel, type Gym, type GymCategory, type Loc } from "@/lib/gym-ui";
+import { appleMapsUrl, CAT, CATS, fmtDist, fmtRadius, googleDirectionsUrl, googleGymsNearUrl, googlePlaceUrl, osmUrl, RADII, travel, type Gym, type GymCategory, type Loc } from "@/lib/gym-ui";
+import { gymsAroundDirect, gymsInBoxDirect } from "@/lib/gym-osm";
 import type { Focus, Viewport } from "./GymMap";
 
 const GymMap = dynamic(() => import("./GymMap"), { ssr: false, loading: () => <div className="skeleton h-full w-full" /> });
@@ -35,6 +36,16 @@ function useIsDark() {
 }
 
 const WORLD_ZOOM = 12;
+const MAP_DOWN = "The free map service that lists the gyms (OpenStreetMap) did not answer, from our server or from this device. Check your connection and try again in a minute.";
+
+/** The category icon as real SVG elements (no HTML injection). */
+function GymIcon({ cat, className }: { cat: GymCategory; className: string }) {
+  return (
+    <svg aria-hidden viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" className={className}>
+      {CAT[cat].shapes.map((x, i) => (x.tag === "polyline" ? <polyline key={i} points={x.value} /> : <path key={i} d={x.value} />))}
+    </svg>
+  );
+}
 
 export default function GymFinder({ imperial }: { imperial: boolean }) {
   const dark = useIsDark();
@@ -94,9 +105,12 @@ export default function GymFinder({ imperial }: { imperial: boolean }) {
   useEffect(() => {
     if (!loc || mode !== "near") return;
     const ac = new AbortController(); setLoading(true); setError("");
+    // our server asks the free map service first; when it gets no answer, this device asks it directly
     api<{ gyms: Gym[] }>(`/api/gyms?lat=${loc.lat}&lon=${loc.lon}&r=10000`, ac.signal)
-      .then((r) => { setNear(r.gyms); setLoading(false); })
-      .catch((e: Error) => { if (e.name !== "AbortError") { setError(e.message); setLoading(false); } });
+      .then((r) => r.gyms)
+      .catch((e: Error) => { if (e.name === "AbortError") throw e; return gymsAroundDirect(loc.lat, loc.lon, 10000, ac.signal); })
+      .then((g) => { setNear(g); setLoading(false); })
+      .catch((e: Error) => { if (e.name !== "AbortError") { setError(MAP_DOWN); setLoading(false); } });
     return () => ac.abort();
   }, [loc, mode]);
 
@@ -108,8 +122,9 @@ export default function GymFinder({ imperial }: { imperial: boolean }) {
     setZoomHint(false); worldAbort.current?.abort(); const ac = (worldAbort.current = new AbortController());
     setLoading(true); setError("");
     api<{ gyms: Gym[]; tooBig: boolean }>(`/api/gyms?s=${v.s}&w=${v.w}&n=${v.n}&e=${v.e}&lat=${v.lat}&lon=${v.lon}`, ac.signal)
+      .catch((e: Error) => { if (e.name === "AbortError") throw e; if (v.n - v.s > 0.3 || v.e - v.w > 0.48) return { gyms: [] as Gym[], tooBig: true }; return gymsInBoxDirect(v, v.lat, v.lon, ac.signal).then((gyms) => ({ gyms, tooBig: false })); })
       .then((r) => { if (r.tooBig) setZoomHint(true); else setWorldGyms(r.gyms); setLoading(false); })
-      .catch((e: Error) => { if (e.name !== "AbortError") { setError(e.message); setLoading(false); } });
+      .catch((e: Error) => { if (e.name !== "AbortError") { setError(MAP_DOWN); setLoading(false); } });
   }, [mode]);
   useEffect(() => { if (mode === "near") { worldAbort.current?.abort(); setZoomHint(false); } else { setSelectedId(null); setFocus(loc ? { lat: loc.lat, lon: loc.lon, zoom: 13, key: ++focusKey.current } : { lat: 25, lon: 10, zoom: 2, key: ++focusKey.current }); } }, [mode]); // eslint-disable-line react-hooks/exhaustive-deps
 
@@ -152,7 +167,7 @@ export default function GymFinder({ imperial }: { imperial: boolean }) {
           </div>
           <AnimatePresence initial={false}>
             {mode === "near" && (
-              <motion.div key="radii" initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -10 }} className="flex items-center gap-2" role="group" aria-label="Search radius">
+              <motion.div key="radii" initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -10 }} className="flex flex-wrap items-center gap-2" role="group" aria-label="Search radius">
                 {RADII.map((r) => <button key={r} type="button" className="gm-chip" aria-pressed={radius === r} onClick={() => setRadius(r)}>{fmtRadius(r, imperial)}</button>)}
               </motion.div>
             )}
@@ -220,7 +235,7 @@ export default function GymFinder({ imperial }: { imperial: boolean }) {
         <div className="mb-3 flex gap-2 overflow-x-auto pb-1 [scrollbar-width:none]" role="group" aria-label="Filter by type">
           {CATS.map((c) => (
             <button key={c.id} type="button" aria-pressed={cats.has(c.id)} onClick={() => toggleCat(c.id)} className="gm-chip" data-cat={c.id}>
-              <span aria-hidden className="inline-block h-3.5 w-3.5" dangerouslySetInnerHTML={{ __html: svgIcon(c.id) }} />{c.plural}<small>{counts[c.id] ?? 0}</small>
+              <GymIcon cat={c.id} className="inline-block h-3.5 w-3.5" />{c.plural}<small>{counts[c.id] ?? 0}</small>
             </button>
           ))}
           <button type="button" aria-pressed={onlySaved} onClick={() => setOnlySaved((v) => !v)} className="gm-chip"><FiHeart aria-hidden />Saved<small>{fav.length}</small></button>
@@ -233,7 +248,7 @@ export default function GymFinder({ imperial }: { imperial: boolean }) {
           </div>
           {mode === "near" && loc && <p className="px-3 pb-2 text-xs text-text-light dark:text-darkmode-text-light">Within {fmtRadius(radius, imperial)} of {loc.label}</p>}
 
-          {error && <div role="alert" className="m-2 rounded-2xl bg-red-50 p-4 text-sm text-red-700 dark:bg-red-950 dark:text-red-300">{error}{" "}<button type="button" className="font-bold underline" onClick={() => { const l = loc; setLoc(null); setTimeout(() => l && setLoc({ ...l }), 0); }}>Try again</button></div>}
+          {error && <div role="alert" className="m-2 rounded-2xl bg-red-50 p-4 text-sm text-red-700 dark:bg-red-950 dark:text-red-300">{error}{" "}<button type="button" className="font-bold underline" onClick={() => { const l = loc; setLoc(null); setTimeout(() => l && setLoc({ ...l }), 0); }}>Try again</button>{loc && <>{" "}or <a className="font-bold underline" href={googleGymsNearUrl(loc.lat, loc.lon)} target="_blank" rel="noopener noreferrer">search in Google Maps</a></>}</div>}
 
           {loading && visible.length === 0 && <ul aria-label="Loading" className="space-y-2 p-2">{[0, 1, 2, 3, 4].map((i) => <li key={i} className="skeleton h-16 rounded-2xl" />)}</ul>}
 
@@ -242,7 +257,13 @@ export default function GymFinder({ imperial }: { imperial: boolean }) {
               {mode === "world" ? <p>{zoomHint ? "Zoom in on a city to list its gyms here." : "No places in this part of the map."}</p>
                 : !loc ? <p>Pick your location to see places nearby.</p>
                 : onlySaved ? <p>You haven&apos;t saved any of these yet. Tap the heart on a place to keep it.</p>
-                : <p>Nothing found within {fmtRadius(radius, imperial)}. {radius < 10000 ? "Try a wider radius, or " : "Try "}<button type="button" className="font-bold underline" onClick={() => setMode("world")}>exploring the world map</button>.</p>}
+                : (
+                  <div className="space-y-3" data-testid="gyms-empty">
+                    <p>No gyms are mapped within {fmtRadius(radius, imperial)} of {loc.label} on OpenStreetMap, the free map this finder uses.{radius < 10000 ? " Try a wider radius." : ""}</p>
+                    <p>How much is mapped depends a lot on the country and the city. If your area looks empty, look in Google Maps, or <button type="button" className="font-bold underline" onClick={() => setMode("world")}>explore the map</button> in another place.</p>
+                    <p><a className="font-bold underline" href={googleGymsNearUrl(loc.lat, loc.lon)} target="_blank" rel="noopener noreferrer">Search for gyms near here in Google Maps</a></p>
+                  </div>
+                )}
             </div>
           )}
 
@@ -250,7 +271,7 @@ export default function GymFinder({ imperial }: { imperial: boolean }) {
             {visible.slice(0, 80).map((g, i) => (
               <motion.li key={g.id} layout="position" initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: Math.min(i, 8) * 0.03, type: "spring", stiffness: 380, damping: 30 }}>
                 <button type="button" className="gm-row" aria-current={selectedId === g.id} onClick={() => choose(g)}>
-                  <span className="gm-dot" data-cat={g.cat}>{mode === "near" ? i + 1 : <span aria-hidden className="h-4 w-4" dangerouslySetInnerHTML={{ __html: svgIcon(g.cat) }} />}</span>
+                  <span className="gm-dot" data-cat={g.cat}>{mode === "near" ? i + 1 : <GymIcon cat={g.cat} className="h-4 w-4" />}</span>
                   <span className="min-w-0">
                     <span className="block truncate font-semibold text-text-dark dark:text-darkmode-text-dark">{g.name}</span>
                     <span className="block truncate text-xs">{CAT[g.cat].label}{g.addr ? ` · ${g.addr}` : ""}</span>
@@ -274,7 +295,7 @@ function Detail({ g, imperial, saved, onSave, onClose, showRank }: { g: Gym; imp
   return (
     <motion.div role="dialog" aria-label={g.name} className="gm-card absolute bottom-3 left-3 right-3 z-[1200] max-h-[72%] overflow-y-auto p-4 sm:right-auto sm:w-[26rem] sm:p-5" initial={{ opacity: 0, y: 40, scale: 0.96 }} animate={{ opacity: 1, y: 0, scale: 1 }} exit={{ opacity: 0, y: 30, scale: 0.97 }} transition={{ type: "spring", stiffness: 360, damping: 28 }} onClick={(e) => e.stopPropagation()}>
       <div className="flex items-start gap-3">
-        <span className="gm-dot shrink-0" data-cat={g.cat}>{showRank || <span aria-hidden className="h-4 w-4" dangerouslySetInnerHTML={{ __html: svgIcon(g.cat) }} />}</span>
+        <span className="gm-dot shrink-0" data-cat={g.cat}>{showRank || <GymIcon cat={g.cat} className="h-4 w-4" />}</span>
         <div className="min-w-0 grow">
           <h3 className="font-secondary text-xl font-bold leading-tight text-text-dark dark:text-darkmode-text-dark">{g.name}</h3>
           <p className="text-sm">{CAT[g.cat].label}{g.brand && g.brand !== g.name ? ` · ${g.brand}` : ""}</p>

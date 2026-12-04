@@ -3,20 +3,21 @@
 import { searchLibrary } from "@/app/actions/library";
 import type { ExerciseLite } from "@/lib/exercises";
 import { CATEGORY_LABEL, EQUIPMENT_LABEL, LEVEL_LABEL, MUSCLE_LABEL } from "@/lib/labels";
-import { useEffect, useRef, useState } from "react";
+import { Fragment, useEffect, useRef, useState } from "react";
 import ExerciseImage from "./ExerciseImage";
 import ExerciseSheet from "./ExerciseSheet";
 
 type RoutineOpt = { id: string; name: string };
 
-export default function ExerciseLibrary({ routines }: { routines: RoutineOpt[] }) {
-  const [q, setQ] = useState("");
+export default function ExerciseLibrary({ routines, initialQuery = "" }: { routines: RoutineOpt[]; initialQuery?: string }) {
+  const [q, setQ] = useState(initialQuery);
   const [muscle, setMuscle] = useState("");
   const [equipment, setEquipment] = useState("");
   const [level, setLevel] = useState("");
   const [category, setCategory] = useState("strength");
   const [items, setItems] = useState<ExerciseLite[]>([]);
   const [total, setTotal] = useState(0);
+  const [exact, setExact] = useState(0);
   const [loading, setLoading] = useState(true);
   const [openId, setOpenId] = useState<string | null>(null);
   const seq = useRef(0);
@@ -27,7 +28,7 @@ export default function ExerciseLibrary({ routines }: { routines: RoutineOpt[] }
     const t = setTimeout(async () => {
       const r = await searchLibrary({ q, muscle, equipment, level, category }, 0);
       if (my !== seq.current) return;
-      setItems(r.items); setTotal(r.total); setLoading(false);
+      setItems(r.items); setTotal(r.total); setExact(r.exact); setLoading(false);
     }, q ? 250 : 0);
     return () => clearTimeout(t);
   }, [q, muscle, equipment, level, category]);
@@ -73,8 +74,10 @@ export default function ExerciseLibrary({ routines }: { routines: RoutineOpt[] }
       </div>
       <p className="mb-4 text-sm text-text-light dark:text-darkmode-text-light" aria-live="polite">{loading ? "Searching…" : `${total} exercise${total === 1 ? "" : "s"}`}</p>
       <ul className="grid gap-4 sm:grid-cols-2">
-        {items.map((e) => (
-          <li key={e.id}>
+        {items.map((e, idx) => (
+          <Fragment key={e.id}>
+          {q.trim() && idx === exact && <li className="font-semibold text-text-dark dark:text-darkmode-text-dark sm:col-span-2" data-testid="close-heading">{exact === 0 ? "Nothing has all of those words. Closest matches:" : "Close matches (some of your words):"}</li>}
+          <li>
             <button type="button" onClick={() => setOpenId(e.id)} className="card flex w-full items-center gap-4 p-3 text-left transition-colors duration-150 hover:border-primary dark:hover:border-darkmode-primary">
               <span className="shrink-0"><ExerciseImage id={e.id} className="h-16 w-16" /></span>
               <span className="min-w-0 grow">
@@ -84,6 +87,7 @@ export default function ExerciseLibrary({ routines }: { routines: RoutineOpt[] }
               </span>
             </button>
           </li>
+          </Fragment>
         ))}
       </ul>
       {!loading && !items.length && <p className="py-12 text-center">No exercise matches. Try fewer filters.</p>}

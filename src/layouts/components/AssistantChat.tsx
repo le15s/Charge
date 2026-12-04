@@ -1,6 +1,6 @@
 "use client";
 
-import { assistantContext, proposePlan, type Proposal, type ProposalExercise } from "@/app/actions/assistant";
+import { assistantContext, proposeFromMuscles, proposePlan, type Proposal, type ProposalExercise } from "@/app/actions/assistant";
 import { saveProposal } from "@/app/actions/routines";
 import type { SwapItem, SwapOption } from "@/lib/swap";
 import { estimateMinutes, rotationLabel, SPLITS, TIME_CHOICES, type Rotation, type SplitId, type SplitOption } from "@/lib/splits";
@@ -8,12 +8,15 @@ import { AnimatePresence, motion } from "motion/react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
+import { GROUP_NAME, MAP_MAX_GROUPS, type BodySide } from "@/lib/body-map";
+import type { Group } from "@/lib/recovery";
+import { BodyFigure } from "./BodyMap";
 import ExerciseImage from "./ExerciseImage";
 import GoalFit from "./GoalFit";
 import SwapTray from "./SwapTray";
 
 type Msg = { role: "bot" | "user"; text: string };
-type Stage = "intro" | "split" | "rotation" | "where" | "time" | "times" | "loading" | "proposal" | "saved";
+type Stage = "intro" | "muscles" | "split" | "rotation" | "where" | "time" | "times" | "loading" | "proposal" | "saved";
 type Where = "gym" | "home" | "any";
 /** An exercise of the proposed plan; linkNext = done back to back with the next one (a superset). */
 type PRow = ProposalExercise & { linkNext?: boolean };
@@ -57,6 +60,11 @@ export default function AssistantChat() {
   const [plan, setPlan] = useState<Plan>([]);
   const [tray, setTray] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
+  // the "pick muscles on the body map" way in: one workout for the muscles tapped
+  const [mode, setMode] = useState<"cycle" | "muscles">("cycle");
+  const [picked, setPicked] = useState<Group[]>([]);
+  const [lit, setLit] = useState<{ id: string; side: BodySide; group: Group } | null>(null);
+  const [mapNote, setMapNote] = useState("");
   const endRef = useRef<HTMLDivElement>(null);
 
   const say = (role: Msg["role"], t: string) => setLog((l) => [...l, { role, text: t }]);
@@ -75,7 +83,45 @@ export default function AssistantChat() {
     say("user", "Build my workouts");
     say("bot", "Which style of split do you want?");
   }
+  const inOrder = (gs: Group[]) => (Object.keys(GROUP_NAME) as Group[]).filter((g) => gs.includes(g));
+  function startMap() {
+    nonce.current = 1 + Math.floor(Math.random() * 1_000_000);
+    setMode("muscles"); setStage("muscles"); setPicked([]); setLit(null); setMapNote("");
+    say("user", "Pick muscles on the body map");
+    say("bot", "Tap the muscles you want to train today (up to " + MAP_MAX_GROUPS + "). Tap one again to take it off. Then I'll build the workout.");
+  }
+  function tapMuscle(r: { id: string; group: Group }, side: BodySide) {
+    setLit({ id: r.id, side, group: r.group });
+    setMapNote("");
+    setPicked((cur) => {
+      if (cur.includes(r.group)) return cur.filter((g) => g !== r.group);
+      if (cur.length >= MAP_MAX_GROUPS) { setMapNote(`That is the most for one workout (${MAP_MAX_GROUPS}). Take one off first.`); return cur; }
+      return [...cur, r.group];
+    });
+  }
+  function buildFromMap(w: Where = "any", sd = nonce.current, avoid: string[] = []) {
+    if (!picked.length) return;
+    if (sd === nonce.current && info?.location === "both" && w === "any" && stage === "muscles") {
+      say("user", `Build it for ${inOrder(picked).map((g) => GROUP_NAME[g].toLowerCase()).join(", ")}`);
+      setStage("where"); say("bot", "You train at the gym and at home. Where will you do this one?");
+      return;
+    }
+    void generateFromMap(w, sd, avoid);
+  }
+  async function generateFromMap(w: Where, sd: number, avoid: string[]) {
+    setStage("loading"); setSeed(sd); setTray(null); setWhere(w);
+    const r = await proposeFromMuscles({ groups: picked, seed: sd, where: w, avoid });
+    if (!r.workout) {
+      setStage("muscles");
+      say("bot", `I could not find exercises for ${r.missing.join(", ") || "those muscles"} with your equipment and injury settings. Pick other muscles, or change your equipment in Settings.`);
+      return;
+    }
+    setPlan([r.workout]);
+    setStage("proposal");
+    say("bot", `Here is a workout for ${inOrder(picked).map((g) => GROUP_NAME[g].toLowerCase()).join(", ")}.${r.missing.length ? ` I found nothing for ${r.missing.join(", ")} with your equipment and injury settings, so they are not in it.` : ""} Tap Swap on any exercise to slide through better fits for you.`);
+  }
   function chooseSplit(s: SplitOption) {
+    setMode("cycle");
     setSplit(s);
     say("user", s.name);
     if (s.rotations.length === 1) return chooseRotation(s, s.rotations[0], true);
@@ -95,6 +141,7 @@ export default function AssistantChat() {
   function chooseWhere(w: Where) {
     say("user", WHERE_LABEL[w]);
     setWhere(w);
+    if (mode === "muscles") { void generateFromMap(w, nonce.current, []); return; }
     generate(split!, rotation!, nonce.current, w, []);
   }
   async function generate(s: SplitOption, r: Rotation, sd: number, w: Where, mins: (number | null)[] = minutes) {
@@ -152,11 +199,13 @@ export default function AssistantChat() {
     const keep = plan.filter((w) => w.exercises.length);
     if (!keep.length) return;
     setSaving(true);
-    const r = await saveProposal(keep.map((w) => ({ name: w.name, exercises: w.exercises.map((e, j) => ({ exerciseId: e.exerciseId, sets: e.sets, repsMin: e.repsMin, repsMax: e.repsMax, restSeconds: e.restSeconds, linkNext: !!e.linkNext && j < w.exercises.length - 1 })) })));
+    const r = await saveProposal(keep.map((w) => ({ name: w.name, exercises: w.exercises.map((e, j) => ({ exerciseId: e.exerciseId, sets: e.sets, repsMin: e.repsMin, repsMax: e.repsMax, restSeconds: e.restSeconds, linkNext: !!e.linkNext && j < w.exercises.length - 1 })) })), mode !== "muscles");
     setSaving(false);
     if (!r.ok) return say("bot", r.error);
     setStage("saved");
-    say("bot", `Saved ${keep.length} workout${keep.length > 1 ? "s" : ""} as your rotation. Start the first one from Home or My workouts. You can edit them any time.`);
+    say("bot", mode === "muscles"
+      ? `Saved "${keep[0].name}" in My workouts. It is not part of your rotation, so start it from there whenever you want. You can edit it any time.`
+      : `Saved ${keep.length} workout${keep.length > 1 ? "s" : ""} as your rotation. Start the first one from Home or My workouts. You can edit them any time.`);
     router.refresh();
   }
   function back(to: "split" | "rotation") {
@@ -178,7 +227,31 @@ export default function AssistantChat() {
           ))}
         </AnimatePresence>
 
-        {stage === "intro" && info && <Stack><Opt title="Build my workouts" desc="I'll pick the exercises, sets and reps for your goal." onClick={start} primary /></Stack>}
+        {stage === "intro" && info && (
+          <Stack>
+            <Opt title="Build my workouts" desc="I'll pick the exercises, sets and reps for your goal." onClick={start} primary />
+            <Opt title="Pick muscles on the body map" desc="No idea what to train today? Tap the muscles you want and I'll build one workout." onClick={startMap} />
+          </Stack>
+        )}
+
+        {stage === "muscles" && (
+          <div className="space-y-3" data-testid="assistant-map">
+            <div className="bm">
+              <div className="bm-row">
+                {(["front", "back"] as const).map((side) => (
+                  <BodyFigure key={side} side={side} lit={lit?.id ?? null} showTag={lit?.side === side} picked={picked} onTap={(r) => tapMuscle(r, side)} onBlank={() => setLit(null)} />
+                ))}
+              </div>
+            </div>
+            <p role="status" aria-live="polite" data-testid="map-status" className="text-center text-sm text-text-light dark:text-darkmode-text-light">
+              {mapNote || (picked.length ? `${picked.length} selected: ${picked.map((g) => GROUP_NAME[g]).join(", ")}.` : "Tap a muscle to select it.")}
+            </p>
+            <Stack>
+              <Opt title={picked.length ? `Build a workout for ${picked.length} muscle${picked.length > 1 ? "s" : ""}` : "Select at least one muscle"} onClick={() => buildFromMap()} primary disabled={!picked.length} />
+              <Opt title="Back" onClick={() => { say("user", "Back"); setStage("intro"); }} />
+            </Stack>
+          </div>
+        )}
 
         {stage === "split" && (
           <Stack>
@@ -265,7 +338,14 @@ export default function AssistantChat() {
           </motion.section>
         ))}
 
-        {stage === "proposal" && (
+        {stage === "proposal" && mode === "muscles" && (
+          <Stack>
+            <Opt title={saving ? "Saving…" : "Save this workout"} onClick={save} primary disabled={saving} />
+            <Opt title="Suggest a different workout" onClick={() => void generateFromMap(where, seed + 1, plan.flatMap((w) => w.exercises.map((e) => e.exerciseId)))} />
+            <Opt title="Change the muscles" onClick={() => { setPlan([]); say("user", "Change the muscles"); setStage("muscles"); }} />
+          </Stack>
+        )}
+        {stage === "proposal" && mode === "cycle" && (
           <Stack>
             <Opt title={saving ? "Saving…" : `Save ${plan.filter((w) => w.exercises.length).length} workouts`} onClick={save} primary disabled={saving} />
             <Opt title="Set the time for each workout" desc="Tell me how long you have and I'll fit the workouts." onClick={askTime} />
@@ -277,7 +357,10 @@ export default function AssistantChat() {
         {stage === "saved" && (
           <Stack>
             <Link href="/dashboard" onClick={() => window.dispatchEvent(new Event("close-assistant"))} className={optClass(true)}><span className="font-semibold">Go to Home</span><Chevron /></Link>
-            <Opt title="Build another plan" onClick={() => back("split")} />
+            {mode === "muscles" && <Link href="/workouts" onClick={() => window.dispatchEvent(new Event("close-assistant"))} className={optClass()}><span className="font-semibold">Open My workouts</span><Chevron /></Link>}
+            {mode === "muscles"
+              ? <Opt title="Build another from the map" onClick={() => { setPlan([]); startMap(); }} />
+              : <Opt title="Build another plan" onClick={() => back("split")} />}
           </Stack>
         )}
         <div ref={endRef} />

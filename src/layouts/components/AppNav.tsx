@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { UnreadBadge } from "./CommunityTabs";
-import { FiBookOpen, FiBox, FiActivity, FiClock, FiCoffee, FiGrid, FiHome, FiMapPin, FiMessageSquare, FiMoreHorizontal, FiSettings } from "react-icons/fi";
+import { FiBookOpen, FiBox, FiActivity, FiCalendar, FiClock, FiCoffee, FiGrid, FiHome, FiMapPin, FiMessageSquare, FiMoreHorizontal, FiSettings } from "react-icons/fi";
 
 export const APP_NAV = [
   { href: "/dashboard", label: "Home", icon: FiHome },
@@ -12,6 +12,7 @@ export const APP_NAV = [
   { href: "/stock", label: "Stock", icon: FiBox },
   { href: "/community", label: "Community", icon: FiMessageSquare },
   { href: "/body", label: "Body", icon: FiActivity },
+  { href: "/plan", label: "Plan", icon: FiCalendar },
   { href: "/history", label: "History", icon: FiClock },
   { href: "/exercises", label: "Exercises", icon: FiBookOpen },
   { href: "/gyms", label: "Gyms", icon: FiMapPin },
@@ -19,7 +20,7 @@ export const APP_NAV = [
 ];
 /** What the phone's bottom bar shows. Everything else lives under "More". */
 const MOBILE = [...APP_NAV.slice(0, 5), { href: "/more", label: "More", icon: FiMoreHorizontal }];
-const MORE_PATHS = ["/more", "/body", "/history", "/exercises", "/gyms", "/settings"];
+const MORE_PATHS = ["/more", "/body", "/plan", "/history", "/exercises", "/gyms", "/settings"];
 
 const isActive = (path: string, href: string) => path === href || path.startsWith(href + "/") || (href === "/workouts" && path.startsWith("/programs"));
 

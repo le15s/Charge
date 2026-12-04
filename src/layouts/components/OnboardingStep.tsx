@@ -1,7 +1,10 @@
 "use client";
 
+import GoalMore from "@/components/GoalMore";
 import { finishOnboarding, saveOnboardingStep, type SaveResult } from "@/app/actions/onboarding";
-import { ACTIVITY, DIETS, GOALS, LOCATION_LABEL, STEPS, STEP_TITLES, USERNAME_RE, type Step } from "@/lib/onboarding";
+import { ACTIVITY, DIETS, GOALS, LOCATION_LABEL, STEPS, STEP_TITLES, type Step } from "@/lib/onboarding";
+import { usernameProblem } from "@/lib/credentials";
+import { birthYearProblem, bodyProblem, bodyProblemTyped } from "@/lib/profile-rules";
 import { safeNext } from "@/lib/share-ui";
 import { calcTargets } from "@/lib/nutrition";
 import { EQUIPMENT_OPTIONS } from "@/lib/program";
@@ -9,6 +12,7 @@ import { cmToFtIn, fromDisplay, toDisplay, type Units } from "@/lib/units";
 import { levelFor, levelTitle, nextLevel, sinceFor, TRAINING_TIME, type TrainingTimeId } from "@/lib/level";
 import { motion } from "motion/react";
 import LimitsPicker from "./LimitsPicker";
+import NoteHints from "./NoteHints";
 import { AREA_LABEL, cleanLimits, type Limits } from "@/lib/limits";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
@@ -55,6 +59,7 @@ export default function OnboardingStep({ step, initial }: { step: Step; initial:
   const next = STEPS[idx + 1];
   const [pending, start] = useTransition();
   const [error, setError] = useState("");
+  const [seen, setSeen] = useState(false); // the person has left a field: from then on mistakes are shown while they fix them
 
   // state for every field; only the current step's fields are submitted
   const [displayName, setName] = useState(initial.displayName);
@@ -97,6 +102,28 @@ export default function OnboardingStep({ step, initial }: { step: Step; initial:
       default: return {};
     }
   }
+  /** What does not fit on this step yet, in plain words ("" when it is fine). The server checks the same rules again. */
+  const problem = (): string => {
+    if (step === "about") {
+      if (!displayName) return "Pick a username.";
+      const u = usernameProblem(displayName); if (u) return u;
+      if (!gender) return "Pick a gender.";
+      if (birthYear.length < 4) return "Enter your birth year, like 1998.";
+      return birthYearProblem(parseInt(birthYear));
+    }
+    if (step === "body") {
+      const h = heightCm(), w = parseFloat(weight.replace(",", "."));
+      if (!Number.isFinite(h) || h <= 0) return "Enter your height.";
+      if (!Number.isFinite(w)) return "Enter your weight.";
+      const g = goalWeight.trim() && numOrNull(goalWeight) == null ? "Enter a goal weight as a number, or leave it empty." : "";
+      return g || bodyProblemTyped({ heightCm: h, weight, goalWeight, goal: initial.goal, units });
+    }
+    if (step === "goal") {
+      if (!goal) return "Pick a goal to continue.";
+      if (initial.heightCm && initial.weightKg) return bodyProblem({ heightCm: initial.heightCm, weightKg: initial.weightKg, goalWeightKg: initial.goalWeightKg, goal, units });
+    }
+    return "";
+  };
   const messages: Record<string, string> = {
     about: "Pick a username (3 to 20 letters, numbers, _ or .), a gender, and a valid birth year (age 14 to 90).",
     body: "Check your height and weight values.", goal: "Pick a goal to continue.", experience: "Pick how long you have been training.",
@@ -106,6 +133,8 @@ export default function OnboardingStep({ step, initial }: { step: Step; initial:
   function submit(e: React.FormEvent) {
     e.preventDefault();
     setError("");
+    const bad = problem();
+    if (bad) { setSeen(true); return; }
     start(async () => {
       let res: SaveResult;
       if (step === "review") res = await finishOnboarding();
@@ -121,12 +150,13 @@ export default function OnboardingStep({ step, initial }: { step: Step; initial:
     });
   }
 
+  const live = (seen || step === "goal") ? problem() : "";
   const age = initial.birthYear ? new Date().getFullYear() - initial.birthYear : null;
   const targets = step === "review" && initial.weightKg && initial.heightCm && age && initial.gender && initial.activity && initial.goal
     ? calcTargets({ weightKg: initial.weightKg, heightCm: initial.heightCm, age, gender: initial.gender, activity: initial.activity, goal: initial.goal }) : null;
 
   return (
-    <motion.form onSubmit={submit} className="w-full max-w-xl" initial={{ opacity: 0, x: 28 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}>
+    <motion.form onSubmit={submit} onBlur={() => setSeen(true)} noValidate className="w-full max-w-xl" initial={{ opacity: 0, x: 28 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}>
       <div className="mb-8">
         <div className="mb-2 flex items-center justify-between text-sm text-text-light dark:text-darkmode-text-light">
           <span>Step {idx + 1} of {STEPS.length}</span><span>{STEP_TITLES[step]}</span>
@@ -139,7 +169,7 @@ export default function OnboardingStep({ step, initial }: { step: Step; initial:
       <div className="space-y-6">
         {step === "about" && (<>
           <div><h1 className="h3 mb-2">Let&apos;s get to know you</h1><p>We use this to size your plan. You can change it later in Settings.</p></div>
-          <div><label htmlFor="displayName" className="form-label">Username</label><input id="displayName" className="form-input" value={displayName} onChange={(e) => setName(e.target.value.replace(/\s/g, ""))} autoComplete="username" maxLength={20} placeholder="e.g. iron_mehdi" aria-invalid={displayName.length > 0 && !USERNAME_RE.test(displayName)} /><p className="mt-2 text-sm text-text-light dark:text-darkmode-text-light">3 to 20 letters, numbers, _ or .</p></div>
+          <div><label htmlFor="displayName" className="form-label">Username</label><input id="displayName" className="form-input" value={displayName} onChange={(e) => setName(e.target.value.replace(/\s/g, ""))} autoComplete="username" maxLength={20} aria-invalid={displayName.length > 0 && !!usernameProblem(displayName)} /><p className="mt-2 text-sm text-text-light dark:text-darkmode-text-light">3 to 20 letters, numbers, _ or .</p></div>
           <div><span className="form-label">Gender</span>
             <div className="grid gap-3 sm:grid-cols-3">{[["male", "Male"], ["female", "Female"], ["other", "Other"]].map(([id, l]) => <Choice key={id} selected={gender === id} onClick={() => setGender(id)} title={l} />)}</div>
             <p className="mt-2 text-sm text-text-light dark:text-darkmode-text-light">Used only to estimate your calorie needs.</p></div>
@@ -160,7 +190,7 @@ export default function OnboardingStep({ step, initial }: { step: Step; initial:
 
         {step === "goal" && (<>
           <div><h1 className="h3 mb-2">What&apos;s your main goal?</h1><p>This shapes your sets, reps and calorie target.</p></div>
-          <div className="space-y-3">{GOALS.map((g) => <Choice key={g.id} selected={goal === g.id} onClick={() => setGoal(g.id)} title={g.title} text={g.text} />)}</div>
+          <div className="space-y-3">{GOALS.map((g) => <div key={g.id}><Choice selected={goal === g.id} onClick={() => setGoal(g.id)} title={g.title} text={g.text} /><GoalMore id={g.id} title={g.title} /></div>)}</div>
         </>)}
 
         {step === "experience" && (<>
@@ -190,7 +220,7 @@ export default function OnboardingStep({ step, initial }: { step: Step; initial:
         {step === "limits" && (<>
           <div><h1 className="h3 mb-2">Pain and injuries</h1><p>Tell us what hurts, so we never build you a workout that makes it worse. You can change this any time in Settings.</p></div>
           <LimitsPicker value={limits} onChange={setLimits} />
-          <div><label htmlFor="inj" className="form-label">Anything else we should know? <span className="text-base font-normal text-text-light">optional</span></label><textarea id="inj" rows={3} maxLength={500} className="form-input" placeholder="e.g. torn ACL two years ago, doctor cleared me for light squats" value={injuries} onChange={(e) => setInjuries(e.target.value)} /></div>
+          <div><label htmlFor="inj" className="form-label">Anything else we should know? <span className="text-base font-normal text-text-light">optional</span></label><textarea id="inj" rows={3} maxLength={500} className="form-input" placeholder="e.g. torn ACL two years ago, doctor cleared me for light squats" value={injuries} onChange={(e) => setInjuries(e.target.value)} /><NoteHints text={injuries} limits={limits} onChange={setLimits} /></div>
         </>)}
 
         {step === "lifestyle" && (<>
@@ -212,7 +242,8 @@ export default function OnboardingStep({ step, initial }: { step: Step; initial:
           )}
         </>)}
 
-        {error && <p role="alert" className="rounded bg-red-50 px-3 py-2 text-sm text-red-700 dark:bg-red-950 dark:text-red-300">{error}</p>}
+        {live && <p role="alert" data-testid="step-problem" className="rounded bg-red-50 px-3 py-2 text-sm text-red-700 dark:bg-red-950 dark:text-red-300">{live}</p>}
+        {error && !live && <p role="alert" className="rounded bg-red-50 px-3 py-2 text-sm text-red-700 dark:bg-red-950 dark:text-red-300">{error}</p>}
 
         <div className="flex items-center justify-between pt-2">
           {prev ? <Link href={`/onboarding/${prev}`} className="btn btn-outline-primary">Back</Link> : <span />}

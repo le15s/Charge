@@ -59,5 +59,5 @@ export function startFrom(ref: SideSet | null | undefined, perSide: boolean): St
 }
 
 /** Names that look like one arm or one leg at a time. Only used to offer the option; it is never turned on by the name alone. */
-export const ONE_SIDED = /\b(one|single)[- ](arm|leg|hand)(ed)?\b|one-legged|single-legged|unilateral|\bpistol\b|concentration curl|split squat|step[- ]?ups?\b|\blunges?\b|kickback|bulgarian/i;
+export const ONE_SIDED = /\b(one|single)[- ](arm|leg|hand)(ed)?\b|one-legged|single-legged|unilateral|\bpistol\b|concentration curl|split squat|step[- ]?ups?\b|\blunges?\b|kickback|bulgarian|\bshrimp\b|cossack|suitcase|single-side|landmine press|one[- ]arm/i;
 export const looksOneSided = (name: string) => ONE_SIDED.test(name);

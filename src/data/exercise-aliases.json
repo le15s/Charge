@@ -1,0 +1,112 @@
+{
+ "Low_Cable_Crossover": [
+  "low to high cable fly",
+  "low to high cable flye",
+  "low cable fly",
+  "upward cable fly",
+  "low pulley cable fly"
+ ],
+ "Cable_Crossover": [
+  "high cable crossover",
+  "high to low cable crossover",
+  "high pulley crossover"
+ ],
+ "Single-Arm_Cable_Crossover": [
+  "single hand cable fly",
+  "one arm cable fly",
+  "one hand cable crossover",
+  "single arm cable fly"
+ ],
+ "One-Arm_Side_Laterals": [
+  "single hand lateral raise",
+  "one hand dumbbell lateral raise",
+  "single arm dumbbell lateral raise",
+  "one arm lateral raise"
+ ],
+ "Standing_Low-Pulley_Deltoid_Raise": [
+  "one arm low pulley lateral raise",
+  "cable lateral raise low pulley"
+ ],
+ "Cable_One_Arm_Tricep_Extension": [
+  "single hand overhead cable triceps extension",
+  "one arm overhead cable extension",
+  "single arm cable overhead tricep extension"
+ ],
+ "Standing_One-Arm_Cable_Curl": [
+  "single hand cable curl",
+  "one hand cable curl",
+  "single arm cable curl",
+  "one arm cable biceps curl"
+ ],
+ "One_Arm_Lat_Pulldown": [
+  "single hand lat pulldown",
+  "one hand pulldown",
+  "single arm lat pulldown",
+  "unilateral lat pulldown"
+ ],
+ "Seated_One-arm_Cable_Pulley_Rows": [
+  "single hand seated cable row",
+  "one arm seated cable row",
+  "single arm seated row",
+  "one hand cable row"
+ ],
+ "One-Arm_Dumbbell_Row": [
+  "single hand dumbbell row",
+  "single arm dumbbell row",
+  "one hand row",
+  "unilateral dumbbell row"
+ ],
+ "One_Arm_Dumbbell_Bench_Press": [
+  "single arm dumbbell bench press",
+  "one hand dumbbell press",
+  "single hand bench press",
+  "unilateral dumbbell press"
+ ],
+ "Dumbbell_One-Arm_Shoulder_Press": [
+  "single hand shoulder press",
+  "single arm dumbbell shoulder press",
+  "one hand overhead press",
+  "unilateral shoulder press"
+ ],
+ "Single-Leg_Press": [
+  "one leg leg press",
+  "single leg leg press",
+  "unilateral leg press",
+  "one legged leg press"
+ ],
+ "Single-Leg_Leg_Extension": [
+  "one leg extension",
+  "single leg extension",
+  "unilateral leg extension",
+  "one leg quad extension"
+ ],
+ "One-Arm_Flat_Bench_Dumbbell_Flye": [
+  "single arm dumbbell fly",
+  "one hand dumbbell fly",
+  "single hand dumbbell flye"
+ ],
+ "Dumbbell_Lying_One-Arm_Rear_Lateral_Raise": [
+  "single arm rear delt raise",
+  "one hand rear delt dumbbell raise"
+ ],
+ "One-Legged_Cable_Kickback": [
+  "single leg cable kickback",
+  "one leg cable glute kickback",
+  "cable glute kickback",
+  "cable kickback glutes"
+ ],
+ "Single_Leg_Glute_Bridge": [
+  "one leg glute bridge",
+  "single leg bridge",
+  "unilateral glute bridge"
+ ],
+ "Bulgarian_Split_Squat": [
+  "rear foot elevated split squat",
+  "rfess",
+  "single leg split squat"
+ ],
+ "Dumbbell_Step_Ups": [
+  "single leg step up",
+  "one leg step up dumbbell"
+ ]
+}

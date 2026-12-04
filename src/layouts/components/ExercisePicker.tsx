@@ -3,7 +3,7 @@
 import { searchForPicker } from "@/app/actions/routines";
 import type { ExerciseLite } from "@/lib/exercises";
 import { EQUIPMENT_LABEL, MUSCLE_LABEL } from "@/lib/labels";
-import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
 import BodyMapTab from "./BodyMapTab";
 import ExerciseImage from "./ExerciseImage";
 
@@ -19,6 +19,7 @@ function SearchTab({ onPick, added }: { onPick: (e: ExerciseLite) => void; added
   const [equipment, setEquipment] = useState("");
   const [items, setItems] = useState<ExerciseLite[]>([]);
   const [total, setTotal] = useState(0);
+  const [exact, setExact] = useState(0);
   const [loading, setLoading] = useState(true);
   const seq = useRef(0);
 
@@ -28,7 +29,7 @@ function SearchTab({ onPick, added }: { onPick: (e: ExerciseLite) => void; added
     const t = setTimeout(async () => {
       const r = await searchForPicker(q, muscle, equipment, 0);
       if (my !== seq.current) return;
-      setItems(r.items); setTotal(r.total); setLoading(false);
+      setItems(r.items); setTotal(r.total); setExact(r.exact); setLoading(false);
     }, q ? 250 : 0);
     return () => clearTimeout(t);
   }, [q, muscle, equipment]);
@@ -41,7 +42,7 @@ function SearchTab({ onPick, added }: { onPick: (e: ExerciseLite) => void; added
   return (
     <>
       <div className="space-y-3 border-b border-border p-4 dark:border-darkmode-border">
-        <input autoFocus type="search" className="form-input !py-3" placeholder="Search exercises (e.g. squat, chest, dumbbell)" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search exercises" />
+        <input autoFocus type="search" className="form-input !py-3" placeholder="Search exercises (e.g. incline dumbbell, cable fly)" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search exercises" />
         <div className="grid grid-cols-2 gap-3">
           <select aria-label="Muscle" className="form-input !py-2" value={muscle} onChange={(e) => setMuscle(e.target.value)}>
             <option value="">All muscles</option>{Object.entries(MUSCLE_LABEL).sort((a, b) => a[1].localeCompare(b[1])).map(([k, v]) => <option key={k} value={k}>{v}</option>)}
@@ -52,14 +53,17 @@ function SearchTab({ onPick, added }: { onPick: (e: ExerciseLite) => void; added
         </div>
       </div>
       <ul className="min-h-0 grow overflow-y-auto p-2">
-        {items.map((e) => (
-          <li key={e.id}>
+        {items.map((e, idx) => (
+          <Fragment key={e.id}>
+          {q.trim() && idx === exact && <li className="px-3 pb-1 pt-3 text-sm font-semibold text-text-dark dark:text-darkmode-text-dark" data-testid="close-heading">{exact === 0 ? "Nothing has all of those words. Closest matches:" : "Close matches (some of your words):"}</li>}
+          <li>
             <button type="button" disabled={added.has(e.id)} onClick={() => onPick(e)} className="flex w-full items-center gap-3 rounded px-3 py-2.5 text-left hover:bg-light disabled:cursor-default dark:hover:bg-darkmode-light">
               <ExerciseImage id={e.id} />
               <span className="min-w-0 grow"><span className="block truncate font-semibold text-text-dark dark:text-darkmode-text-dark">{e.name}</span><span className="block truncate text-sm text-text-light dark:text-darkmode-text-light">{e.muscles} · {e.equipment}</span></span>
               {added.has(e.id) && <span className="shrink-0 text-sm font-bold text-text-dark dark:text-darkmode-text-dark">Added ✓</span>}
             </button>
           </li>
+          </Fragment>
         ))}
         {!loading && !items.length && <li className="p-6 text-center">No exercise matches your search.</li>}
         {loading && <li className="p-6 text-center">Loading…</li>}

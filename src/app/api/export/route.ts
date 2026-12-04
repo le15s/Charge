@@ -1,5 +1,5 @@
 import { db } from "@/db";
-import { bodyMeasure, bodyWeight, customFood, foodLog, mealPlan, menuItem, profile, routine, routineExercise, shoppingItem, sleepLog, stockItem, userRecipe, workout, workoutExercise, workoutSet } from "@/db/schema";
+import { bodyMeasure, bodyWeight, customFood, foodLog, mealPlan, menuItem, planItem, profile, routine, routineExercise, shoppingItem, sleepLog, stockItem, userRecipe, workout, workoutExercise, workoutSet } from "@/db/schema";
 import { EXERCISE_BY_ID } from "@/lib/exercises";
 import { getSession } from "@/lib/session";
 import { eq, inArray } from "drizzle-orm";
@@ -17,8 +17,8 @@ export async function GET(req: Request) {
   // eslint-disable-next-line @typescript-eslint/no-explicit-any
   const mine = (t: any) => db.select().from(t).where(eq(t.userId, uid)) as unknown as Promise<Record<string, unknown>[]>;
 
-  const [prof, weights, sleep, measures, routines, workouts, foods, customFoods, recipes, plans, stock, shopping, menu] = await Promise.all([
-    mine(profile), mine(bodyWeight), mine(sleepLog), mine(bodyMeasure), mine(routine), mine(workout), mine(foodLog), mine(customFood), mine(userRecipe), mine(mealPlan), mine(stockItem), mine(shoppingItem), mine(menuItem),
+  const [prof, weights, sleep, measures, routines, workouts, foods, customFoods, recipes, plans, stock, shopping, menu, planned] = await Promise.all([
+    mine(profile), mine(bodyWeight), mine(sleepLog), mine(bodyMeasure), mine(routine), mine(workout), mine(foodLog), mine(customFood), mine(userRecipe), mine(mealPlan), mine(stockItem), mine(shoppingItem), mine(menuItem), mine(planItem),
   ]);
   const byIds = async <R,>(table: unknown, col: unknown, ids: string[]) => (await Promise.all(chunks(ids).map((c) => db.select().from(table as never).where(inArray(col as never, c)) as unknown as Promise<R[]>))).flat();
   const rEx = await byIds<Record<string, unknown>>(routineExercise, routineExercise.routineId, routines.map((r) => r.id as string));
@@ -43,7 +43,7 @@ export async function GET(req: Request) {
     email: session.user.email, profile: prof[0] ?? null, bodyWeight: weights, sleep, bodyMeasurements: measures,
     routines: routines.map((r) => ({ ...r, exercises: rEx.filter((e) => e.routineId === r.id) })),
     workouts: workouts.map((w) => ({ ...w, exercises: wEx.filter((e) => e.workoutId === w.id).map((e) => ({ ...e, name: EXERCISE_BY_ID[e.exerciseId as string]?.name ?? null, sets: sets.filter((s) => s.workoutExerciseId === e.id) })) })),
-    foodLog: foods, customFoods: customFoods, recipes, mealPlan: plans, stock, shoppingList: shopping, menu,
+    foodLog: foods, customFoods: customFoods, recipes, mealPlan: plans, stock, shoppingList: shopping, menu, plannedWorkouts: planned,
   };
   return new Response(JSON.stringify(body, null, 1), { headers: { "Content-Type": "application/json; charset=utf-8", "Content-Disposition": `attachment; filename="charge-export-${day}.json"`, "Cache-Control": "no-store", "X-Content-Type-Options": "nosniff" } });
 }

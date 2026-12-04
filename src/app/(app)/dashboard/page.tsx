@@ -3,7 +3,9 @@ import { SectionTitle } from "@/components/Decor";
 import LevelUpCard from "@/components/LevelUpCard";
 import OpenAssistantButton from "@/components/OpenAssistantButton";
 import RecentWorkouts, { type RecentRow } from "@/components/RecentWorkouts";
+import TodayPlan from "@/components/TodayPlan";
 import TourCard from "@/components/TourCard";
+import { getPlan } from "@/app/actions/plan";
 import { db } from "@/db";
 import { workout, workoutExercise, workoutSet } from "@/db/schema";
 import { EXERCISE_BY_ID } from "@/lib/exercises";
@@ -33,8 +35,9 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
   const { user, profile } = await requireOnboarded();
   const units = (profile.units === "lb" ? "lb" : "kg") as Units;
   // two independent reads: ask for them together
-  const [routines, finished] = await Promise.all([
+  const [routines, plan, finished] = await Promise.all([
     listRoutines(user.id),
+    getPlan(),
     db.select().from(workout).where(and(eq(workout.userId, user.id), eq(workout.status, "finished"))).orderBy(desc(workout.startedAt)).limit(40),
   ]);
 
@@ -74,6 +77,7 @@ export default async function Dashboard({ searchParams }: { searchParams: Promis
         <p className="mt-2 text-text-light dark:text-darkmode-text-light">
           {week.length === 0 ? "No workout logged in the last 7 days." : `${week.length} workout${week.length > 1 ? "s" : ""} in the last 7 days.`}
         </p>
+        <TodayPlan items={plan.items} done={finished.map((w) => ({ at: w.startedAt.getTime(), routineId: w.routineId, name: w.name }))} />
       </header>
 
       {profile.levelNotice && <LevelUpCard level={profile.levelNotice} />}

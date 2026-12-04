@@ -1,6 +1,8 @@
-/* Black and white only. Every Tailwind colour name now points at the same grey ramp,
-   so a class like text-red-600 or bg-green-500 stays grey. Do not add colour here. */
-@theme {
+/* Black and white only. Every Tailwind colour name points at the same grey ramp, so a class like
+   text-red-600 or bg-green-500 stays grey in Minimal and in the colour themes (Ocean, Forest, Ember, Violet).
+   The Classic theme leaves this block out, so there the same classes show their real colours.
+   Do not add colour here. */
+:root:not([data-theme="classic"]) {
   --color-slate-50: #f7f7f7;
   --color-slate-100: #ececec;
   --color-slate-200: #dedede;

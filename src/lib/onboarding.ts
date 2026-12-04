@@ -25,5 +25,5 @@ export const DIETS = [
   { id: "vegan", title: "Vegan" },
 ] as const;
 
-export const USERNAME_RE = /^[a-zA-Z0-9_.]{3,20}$/;
+export { USERNAME_RE } from "./credentials";
 export const LOCATION_LABEL: Record<string, string> = { gym: "At the gym", home: "At home", both: "Gym and home" };

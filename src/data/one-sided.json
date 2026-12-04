@@ -1,0 +1,302 @@
+{
+ "Arnold_Dumbbell_Press": [
+  "One-Arm_Arnold_Press"
+ ],
+ "Barbell_Glute_Bridge": [
+  "Single_Leg_Glute_Bridge"
+ ],
+ "Barbell_Squat": [
+  "One_Leg_Barbell_Squat"
+ ],
+ "Bent_Over_Two-Arm_Long_Bar_Row": [
+  "Bent_Over_One-Arm_Long_Bar_Row"
+ ],
+ "Bent_Over_Two-Dumbbell_Row": [
+  "One-Arm_Dumbbell_Row"
+ ],
+ "Butterfly": [
+  "Single-Arm_Pec_Deck_Fly"
+ ],
+ "Cable_Chest_Press": [
+  "Single-Arm_Cable_Chest_Press"
+ ],
+ "Cable_Crossover": [
+  "Single-Arm_Cable_Crossover"
+ ],
+ "Cable_Hammer_Curls_Rope_Attachment": [
+  "Single-Arm_Cable_Hammer_Curl"
+ ],
+ "Cable_High-to-Low_Fly": [
+  "Single-Arm_Cable_High-to-Low_Fly",
+  "Single-Arm_Cable_Low-to-High_Fly"
+ ],
+ "Cable_Lying_Triceps_Extension": [
+  "Standing_Low-Pulley_One-Arm_Triceps_Extension"
+ ],
+ "Cable_Preacher_Curl": [
+  "One-Arm_Cable_Preacher_Curl"
+ ],
+ "Cable_Rear_Delt_Fly": [
+  "Single-Arm_Cable_Rear_Delt_Fly"
+ ],
+ "Cable_Seated_Lateral_Raise": [
+  "Single-Arm_Cable_Lateral_Raise"
+ ],
+ "Cable_Shoulder_Press": [
+  "Alternating_Cable_Shoulder_Press",
+  "Single-Arm_Cable_Shoulder_Press"
+ ],
+ "Chin-Up": [
+  "One_Arm_Chin-Up"
+ ],
+ "Double_Kettlebell_Jerk": [
+  "One-Arm_Kettlebell_Jerk"
+ ],
+ "Double_Kettlebell_Push_Press": [
+  "One-Arm_Kettlebell_Push_Press"
+ ],
+ "Double_Kettlebell_Snatch": [
+  "One-Arm_Kettlebell_Snatch"
+ ],
+ "Double_Leg_Butt_Kick": [
+  "Single_Leg_Butt_Kick"
+ ],
+ "Dumbbell_Bench_Press": [
+  "One_Arm_Dumbbell_Bench_Press"
+ ],
+ "Dumbbell_Bicep_Curl": [
+  "Dumbbell_Alternate_Bicep_Curl"
+ ],
+ "Dumbbell_Floor_Press": [
+  "Alternating_Floor_Press",
+  "One_Arm_Floor_Press"
+ ],
+ "Dumbbell_Flyes": [
+  "One-Arm_Flat_Bench_Dumbbell_Flye"
+ ],
+ "Dumbbell_Incline_Row": [
+  "One-Arm_Chest-Supported_Dumbbell_Row"
+ ],
+ "Dumbbell_Lying_Rear_Lateral_Raise": [
+  "Dumbbell_Lying_One-Arm_Rear_Lateral_Raise"
+ ],
+ "Dumbbell_Preacher_Curl": [
+  "One_Arm_Dumbbell_Preacher_Curl"
+ ],
+ "Dumbbell_Raise": [
+  "Single_Dumbbell_Raise"
+ ],
+ "Dumbbell_Shoulder_Press": [
+  "Dumbbell_One-Arm_Shoulder_Press",
+  "Single-Arm_Landmine_Press"
+ ],
+ "Face_Pull": [
+  "Single-Arm_Cable_Face_Pull"
+ ],
+ "Farmers_Walk": [
+  "Single-Arm_Overhead_Carry"
+ ],
+ "Floor_Press": [
+  "Alternating_Floor_Press",
+  "One_Arm_Floor_Press"
+ ],
+ "Front_Cable_Raise": [
+  "Single-Arm_Cable_Front_Raise"
+ ],
+ "Hammer_Curl": [
+  "Alternate_Hammer_Curl"
+ ],
+ "Hammer_Curls": [
+  "Alternate_Hammer_Curl"
+ ],
+ "Hang_Clean": [
+  "Alternating_Hang_Clean"
+ ],
+ "Hanging_Leg_Raise": [
+  "Hanging_Single-Leg_Raise"
+ ],
+ "High_Cable_Curls": [
+  "Single-Arm_High_Cable_Curl"
+ ],
+ "Hyperextensions_Back_Extensions": [
+  "Single-Leg_Back_Extension"
+ ],
+ "Incline_Dumbbell_Curl": [
+  "Alternate_Incline_Dumbbell_Curl"
+ ],
+ "Incline_Dumbbell_Flyes": [
+  "One-Arm_Incline_Dumbbell_Flye"
+ ],
+ "Incline_Dumbbell_Press": [
+  "One-Arm_Incline_Dumbbell_Press"
+ ],
+ "Incline_Push-Up": [
+  "One-Arm_Incline_Push-Up"
+ ],
+ "Inverted_Row": [
+  "One-Arm_Inverted_Row"
+ ],
+ "Kettlebell_Hang_Clean": [
+  "Alternating_Hang_Clean",
+  "Double_Kettlebell_Alternating_Hang_Clean"
+ ],
+ "Kneeling_High_Pulley_Row": [
+  "Kneeling_Single-Arm_High_Pulley_Row"
+ ],
+ "Leg_Extensions": [
+  "Single-Leg_Leg_Extension"
+ ],
+ "Leg_Press": [
+  "Single-Leg_Press"
+ ],
+ "Leverage_High_Row": [
+  "Single-Arm_Machine_High_Row"
+ ],
+ "Leverage_Iso_Row": [
+  "Single-Arm_Machine_Row"
+ ],
+ "Low_Cable_Crossover": [
+  "Single-Arm_Cable_Low-to-High_Fly"
+ ],
+ "Lying_Dumbbell_Tricep_Extension": [
+  "One-Arm_Dumbbell_Skullcrusher"
+ ],
+ "Lying_Leg_Curls": [
+  "Single-Leg_Lying_Leg_Curl"
+ ],
+ "Machine_Bench_Press": [
+  "Single-Arm_Machine_Chest_Press"
+ ],
+ "Machine_Bicep_Curl": [
+  "One-Arm_Machine_Biceps_Curl"
+ ],
+ "Machine_Preacher_Curls": [
+  "One-Arm_Machine_Preacher_Curl"
+ ],
+ "Machine_Shoulder_Military_Press": [
+  "Single-Arm_Machine_Shoulder_Press"
+ ],
+ "Machine_Triceps_Extension": [
+  "One-Arm_Machine_Triceps_Extension"
+ ],
+ "Open_Palm_Kettlebell_Clean": [
+  "One-Arm_Open_Palm_Kettlebell_Clean"
+ ],
+ "Pullups": [
+  "Archer_Pull-Up"
+ ],
+ "Pushups": [
+  "Archer_Push-Up",
+  "Single-Arm_Push-Up"
+ ],
+ "Reverse_Cable_Curl": [
+  "One-Arm_Cable_Reverse_Curl"
+ ],
+ "Reverse_Grip_Triceps_Pushdown": [
+  "Single-Arm_Reverse-Grip_Cable_Pushdown"
+ ],
+ "Reverse_Machine_Flyes": [
+  "Single-Arm_Reverse_Machine_Fly"
+ ],
+ "Romanian_Deadlift": [
+  "Single-Leg_Romanian_Deadlift"
+ ],
+ "Seated_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension": [
+  "Seated_Bent-Over_One-Arm_Dumbbell_Triceps_Extension"
+ ],
+ "Seated_Cable_Rows": [
+  "Seated_One-arm_Cable_Pulley_Rows",
+  "Single-Arm_Band_Row",
+  "Single-Arm_Standing_Cable_Row"
+ ],
+ "Seated_Calf_Raise": [
+  "Single-Leg_Seated_Calf_Raise"
+ ],
+ "Seated_Dumbbell_Curl": [
+  "Dumbbell_Alternate_Bicep_Curl"
+ ],
+ "Seated_Dumbbell_Palms-Down_Wrist_Curl": [
+  "Seated_One-Arm_Dumbbell_Palms-Down_Wrist_Curl"
+ ],
+ "Seated_Dumbbell_Palms-Up_Wrist_Curl": [
+  "Seated_One-Arm_Dumbbell_Palms-Up_Wrist_Curl"
+ ],
+ "Seated_Dumbbell_Press": [
+  "Dumbbell_One-Arm_Shoulder_Press"
+ ],
+ "Seated_Leg_Curl": [
+  "Single-Leg_Seated_Leg_Curl"
+ ],
+ "Side_Lateral_Raise": [
+  "One-Arm_Side_Laterals"
+ ],
+ "Smith_Machine_Upright_Row": [
+  "Smith_Machine_One-Arm_Upright_Row"
+ ],
+ "Standing_Bent-Over_Two-Arm_Dumbbell_Triceps_Extension": [
+  "Standing_Bent-Over_One-Arm_Dumbbell_Triceps_Extension"
+ ],
+ "Standing_Biceps_Cable_Curl": [
+  "Single-Arm_Bayesian_Cable_Curl"
+ ],
+ "Standing_Cable_Chest_Press": [
+  "Single-Arm_Cable_Chest_Press"
+ ],
+ "Standing_Calf_Raises": [
+  "Single-Leg_Standing_Calf_Raise"
+ ],
+ "Standing_Dumbbell_Calf_Raise": [
+  "Single-Leg_Dumbbell_Calf_Raise"
+ ],
+ "Standing_Dumbbell_Press": [
+  "Standing_Alternating_Dumbbell_Press",
+  "Standing_Palm-In_One-Arm_Dumbbell_Press"
+ ],
+ "Standing_Dumbbell_Reverse_Curl": [
+  "One-Arm_Cable_Reverse_Curl"
+ ],
+ "Standing_Dumbbell_Triceps_Extension": [
+  "Standing_One-Arm_Dumbbell_Triceps_Extension"
+ ],
+ "Standing_Dumbbell_Upright_Row": [
+  "Dumbbell_One-Arm_Upright_Row"
+ ],
+ "Standing_Palms-In_Dumbbell_Press": [
+  "Standing_Palm-In_One-Arm_Dumbbell_Press"
+ ],
+ "Stiff-Legged_Dumbbell_Deadlift": [
+  "Single-Leg_Romanian_Deadlift"
+ ],
+ "Straight-Arm_Pulldown": [
+  "Single-Arm_Straight-Arm_Pulldown"
+ ],
+ "Supine_Two-Arm_Overhead_Throw": [
+  "Supine_One-Arm_Overhead_Throw"
+ ],
+ "Tricep_Dumbbell_Kickback": [
+  "Single-Arm_Cable_Triceps_Kickback"
+ ],
+ "Triceps_Pushdown": [
+  "Single-Arm_Cable_Triceps_Pushdown"
+ ],
+ "Two-Arm_Dumbbell_Preacher_Curl": [
+  "One_Arm_Dumbbell_Preacher_Curl"
+ ],
+ "Two-Arm_Kettlebell_Clean": [
+  "One-Arm_Kettlebell_Clean"
+ ],
+ "Two-Arm_Kettlebell_Jerk": [
+  "One-Arm_Kettlebell_Jerk"
+ ],
+ "Two-Arm_Kettlebell_Row": [
+  "Alternating_Kettlebell_Row",
+  "One-Arm_Kettlebell_Row"
+ ],
+ "Upright_Cable_Row": [
+  "Single-Arm_Cable_Upright_Row"
+ ],
+ "Wide-Grip_Lat_Pulldown": [
+  "One_Arm_Lat_Pulldown",
+  "Single-Arm_Machine_Lat_Pulldown"
+ ]
+}

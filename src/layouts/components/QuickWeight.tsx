@@ -7,6 +7,7 @@ import { AnimatePresence, motion, useDragControls } from "motion/react";
 import { useRouter } from "next/navigation";
 import { useEffect, useRef, useState, useTransition } from "react";
 import { createPortal } from "react-dom";
+import { MorningCheck, WeighTips } from "./WeighTips";
 import { LuScale } from "react-icons/lu";
 
 const OPEN = "open-weight";
@@ -36,13 +37,14 @@ export default function QuickWeight({ units, kg, lastDay }: { units: Units; kg: 
   const [val, setVal] = useState("");
   const [day, setDay] = useState(todayStr());
   const [msg, setMsg] = useState("");
+  const [morning, setMorning] = useState(true);
   const [pending, start] = useTransition();
   const drag = useDragControls();
   const input = useRef<HTMLInputElement>(null);
 
   useEffect(() => setMounted(true), []);
   useEffect(() => {
-    const show = () => { setVal(kg ? String(toDisplay(kg, units)) : ""); setDay(todayStr()); setMsg(""); setOpen(true); };
+    const show = () => { setVal(kg ? String(toDisplay(kg, units)) : ""); setDay(todayStr()); setMorning(new Date().getHours() < 11); setMsg(""); setOpen(true); };
     window.addEventListener(OPEN, show);
     return () => window.removeEventListener(OPEN, show);
   }, [kg, units]);
@@ -61,7 +63,7 @@ export default function QuickWeight({ units, kg, lastDay }: { units: Units; kg: 
     e.preventDefault();
     if (n == null) return setMsg("Type your weight first.");
     start(async () => {
-      const r = await saveWeight(day, n, units);
+      const r = await saveWeight(day, n, units, morning);
       if (!r.ok) return setMsg(r.error);
       setOpen(false); router.refresh();
     });
@@ -74,7 +76,7 @@ export default function QuickWeight({ units, kg, lastDay }: { units: Units; kg: 
         <motion.div key="qw" className="fixed inset-0 z-[70] flex items-end justify-center" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} transition={{ duration: 0.2 }}>
           <div className="absolute inset-0 bg-black/55" onClick={() => setOpen(false)} aria-hidden />
           <motion.form onSubmit={save} role="dialog" aria-modal="true" aria-label="Log your body weight"
-            className="relative w-full max-w-md rounded-t-3xl bg-body px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-2xl dark:bg-darkmode-body"
+            className="relative max-h-[92dvh] w-full max-w-md overflow-y-auto rounded-t-3xl bg-body px-5 pb-[max(1.5rem,env(safe-area-inset-bottom))] shadow-2xl dark:bg-darkmode-body"
             initial={{ y: "100%" }} animate={{ y: 0 }} exit={{ y: "100%" }} transition={{ type: "spring", damping: 32, stiffness: 320 }}
             drag="y" dragControls={drag} dragListener={false} dragConstraints={{ top: 0, bottom: 0 }} dragElastic={{ top: 0, bottom: 0.6 }}
             onDragEnd={(_, info) => { if (info.offset.y > 100 || info.velocity.y > 600) setOpen(false); }}>
@@ -85,7 +87,7 @@ export default function QuickWeight({ units, kg, lastDay }: { units: Units; kg: 
               <button type="button" className="soft-btn !px-4 text-xl" aria-label={`Minus ${step}`} onClick={() => nudge(-step)}>−</button>
               <div className="relative grow">
                 <input ref={input} aria-label={`Weight in ${units}`} inputMode="decimal" className="form-input w-full text-center font-secondary text-3xl font-bold" value={val} onChange={(e) => setVal(e.target.value.replace(/[^0-9.,]/g, ""))} />
-                <span aria-hidden className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-sm font-semibold opacity-60">{units}</span>
+                <span aria-hidden className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-sm font-semibold text-text-light dark:text-darkmode-text-light">{units}</span>
               </div>
               <button type="button" className="soft-btn !px-4 text-xl" aria-label={`Plus ${step}`} onClick={() => nudge(step)}>+</button>
             </div>
@@ -93,6 +95,8 @@ export default function QuickWeight({ units, kg, lastDay }: { units: Units; kg: 
               <label htmlFor="qw-day" className="text-sm font-semibold">Day</label>
               <input id="qw-day" type="date" max={todayStr()} className="form-input !w-auto !py-2" value={day} onChange={(e) => setDay(e.target.value)} />
             </div>
+            <MorningCheck id="qw-morning" checked={morning} onChange={setMorning} />
+            <WeighTips id="qw-tips" />
             {msg && <p role="alert" className="mt-3 text-sm text-red-600">{msg}</p>}
             <button className="btn btn-primary mt-5 w-full" disabled={pending}>{pending ? "Saving…" : "Save weight"}</button>
           </motion.form>

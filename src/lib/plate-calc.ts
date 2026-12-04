@@ -37,53 +37,11 @@ export function calcPlates(target: number, bar: number, owned: number[]): PlateR
   return { perSide, total, leftover: Math.round(Math.max(0, target - total) * 100) / 100, belowBar };
 }
 
-export type Suggestion = {
-  kind: "up" | "stay" | "down" | "deload";
-  /** Weight in the user's unit */
-  weight: number;
-  /** Rep target */
-  reps: number;
-  text: string;
-};
-/** A past set. One logged per side (an exercise done one arm or leg at a time) is judged on its weaker side. */
+export { isStalled, nextTime, type NextKind, type NextOptions, type Suggestion } from "./next-time";
+import { nextTime, type NextOptions, type Suggestion } from "./next-time";
 type Past = SideSet & { kind: string };
 
-const round = (n: number, step: number) => Math.round(n / step) * step;
-
-/** Double progression: hit the top of the rep range on every set, then add a little weight; miss badly and ease off. Uses last session only. */
-const e1 = (p: Past) => { const s = weakerSide(p); return s.weightKg && s.reps ? s.weightKg * (1 + Math.min(s.reps, 12) / 30) : 0; };
-const best = (l: Past[]) => Math.max(0, ...l.filter((x) => x.kind !== "warmup").map(e1));
-/** Three sessions in a row with no gain (the newest two are no better than the one before them), and the last one was not already a lighter week. */
-export function isStalled(latest: Past[], earlier: Past[][] | undefined) {
-  if (!earlier || earlier.length < 2) return false;
-  const [s0, s1, s2] = [best(latest), best(earlier[0]), best(earlier[1])];
-  if (!s0 || !s1 || !s2) return false;
-  if (s0 < s1 * 0.92) return false; // already took it easier last time
-  return Math.max(s0, s1) <= s2 * 1.01;
-}
-
-export function suggestNext(prev: Past[], repsMin: number, repsMax: number, units: Units, toDisplay: (kg: number | null) => number | null, equipment: string | null, earlier?: Past[][]): Suggestion | null {
-  const sets = prev.map((p) => ({ ...weakerSide(p), kind: p.kind })).filter((p) => p.kind !== "warmup" && p.weightKg && p.reps);
-  if (!sets.length || repsMax <= 0) return null;
-  const top = Math.max(...sets.map((s) => s.weightKg!));
-  const at = sets.filter((s) => s.weightKg === top);
-  const w = toDisplay(top) ?? 0;
-  const reps = at.map((s) => s.reps!);
-  const avg = reps.reduce((a, b) => a + b, 0) / reps.length;
-  const small = equipment === "dumbbell" || equipment === "kettlebells" || equipment === "e-z curl bar";
-  const step = units === "kg" ? (small ? 1 : 2.5) : (small ? 2.5 : 5);
-  const fmt = (n: number) => `${Math.round(n * 100) / 100} ${units}`;
-  if (isStalled(prev, earlier) && !reps.every((r) => r >= repsMax)) {
-    const lighter = Math.max(step, round(w * 0.9, step));
-    return { kind: "deload", weight: lighter, reps: repsMax, text: `No progress for 3 sessions at ${fmt(w)}. Take a lighter week: ${fmt(lighter)} for ${repsMax} reps, then build back up.` };
-  }
-  if (reps.every((r) => r >= repsMax)) {
-    return { kind: "up", weight: w + step, reps: repsMin, text: `You hit ${repsMax} reps on every set. Try ${fmt(w + step)} for ${repsMin}+ reps.` };
-  }
-  if (avg < repsMin - 2) {
-    const lighter = Math.max(step, round(w * 0.9, step));
-    return { kind: "down", weight: lighter, reps: repsMax, text: `That looked heavy. Ease off to ${fmt(lighter)} and build back up.` };
-  }
-  const target = Math.min(repsMax, Math.max(...reps) + 1);
-  return { kind: "stay", weight: w, reps: target, text: `Stay at ${fmt(w)} and aim for ${target} reps. Add weight once every set reaches ${repsMax}.` };
+/** What to try next time for one exercise (see next-time.ts for the rules). */
+export function suggestNext(prev: Past[], repsMin: number, repsMax: number, units: Units, toDisplay: (kg: number | null) => number | null, equipment: string | null, earlier?: Past[][], opts?: NextOptions): Suggestion | null {
+  return nextTime(prev, repsMin, repsMax, units, toDisplay, equipment, earlier, opts);
 }

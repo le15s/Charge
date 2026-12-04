@@ -1,13 +1,11 @@
 "use client";
 
-import { USERNAME_RE } from "@/lib/onboarding";
+import { emailProblem, passwordProblem, usernameProblem } from "@/lib/credentials";
 import { authClient } from "@/lib/auth-client";
 import { AnimatePresence, MotionConfig, motion } from "motion/react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useRef, useState } from "react";
-
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /** How strong a password is, 0 to 4. Length counts most; a mix of letters, digits and symbols adds a little. */
 function strength(p: string) {
@@ -49,9 +47,9 @@ export default function AuthForm({ mode, googleEnabled, next = null }: { mode: "
 
   const name = v.username.trim(), email = v.email.trim();
   const problems = {
-    username: isSignup && !USERNAME_RE.test(name) ? "Use 3 to 20 letters, numbers, _ or ." : "",
-    email: !EMAIL_RE.test(email) ? "Enter an email like name@example.com." : "",
-    password: isSignup ? (v.password.length < 8 ? `At least 8 characters (${8 - v.password.length} more).` : "") : (!v.password ? "Enter your password." : ""),
+    username: isSignup ? usernameProblem(name) : "",
+    email: emailProblem(email),
+    password: isSignup ? passwordProblem(v.password, { email, username: name }) : (!v.password ? "Enter your password." : ""),
     confirm: isSignup && v.password !== v.confirm ? "The two passwords don't match yet." : "",
   };
   const fields = (isSignup ? ["username", "email", "password", "confirm"] : ["email", "password"]) as (keyof typeof problems)[];
@@ -69,7 +67,7 @@ export default function AuthForm({ mode, googleEnabled, next = null }: { mode: "
     if (first) { setSeen({ all: true }); refs[first].current?.focus(); return; }
     setBusy(true);
     const res = isSignup
-      ? await authClient.signUp.email({ name, email, password: v.password })
+      ? await authClient.signUp.email({ name, email, password: v.password, callbackURL: "/email-verified" })
       : await authClient.signIn.email({ email, password: v.password });
     setBusy(false);
     if (res.error) return setError(res.error.message || (res.error.status >= 500 ? "Our server had a problem, so nothing was saved. Please try again in a minute." : "Something went wrong. Please try again."));
@@ -112,7 +110,7 @@ export default function AuthForm({ mode, googleEnabled, next = null }: { mode: "
             {isSignup && (
               <div>
                 <div className="flex items-center justify-between"><label htmlFor="username" className={label}>Username</label>{check("username")}</div>
-                <input ref={refs.username} id="username" name="username" value={v.username} onChange={set("username")} onBlur={blur("username")} className="form-input" autoComplete="username" placeholder="e.g. iron_mehdi" maxLength={20} aria-invalid={inv("username")} aria-describedby="username-note" required />
+                <input ref={refs.username} id="username" name="username" value={v.username} onChange={set("username")} onBlur={blur("username")} className="form-input" autoComplete="username" maxLength={20} aria-invalid={inv("username")} aria-describedby="username-note" required />
                 <p id="username-note" className={show1("username") ? bad : hint}>{show1("username") || "This is how you'll show up in the community."}</p>
               </div>
             )}
@@ -122,7 +120,7 @@ export default function AuthForm({ mode, googleEnabled, next = null }: { mode: "
               {show1("email") && <p id="email-note" className={bad}>{problems.email}</p>}
             </div>
             <div>
-              <div className="flex items-center justify-between"><label htmlFor="password" className={label}>Password</label>{check("password")}</div>
+              <div className="flex items-center justify-between"><label htmlFor="password" className={label}>Password</label>{isSignup ? check("password") : <Link href="/forgot-password" className="mb-1.5 text-sm font-medium underline" data-testid="forgot-link">Forgot your password?</Link>}</div>
               <div className="relative">
                 <input ref={refs.password} id="password" name="password" type={show ? "text" : "password"} value={v.password} onChange={set("password")} onBlur={(e) => { blur("password")(); setCaps(false); void e; }} onKeyUp={(e) => setCaps(e.getModifierState?.("CapsLock") ?? false)} className="form-input !pr-12" autoComplete={isSignup ? "new-password" : "current-password"} aria-invalid={inv("password")} aria-describedby="password-note" required />
                 <button type="button" onClick={() => setShow((s) => !s)} aria-pressed={show} aria-label={show ? "Hide password" : "Show password"} className="absolute right-1 top-1/2 grid h-10 w-10 -translate-y-1/2 place-items-center rounded-lg text-text-light hover:text-text-dark dark:text-darkmode-text-light dark:hover:text-darkmode-text-dark"><Eye off={show} /></button>
@@ -148,9 +146,11 @@ export default function AuthForm({ mode, googleEnabled, next = null }: { mode: "
               </div>
             )}
             <div aria-live="assertive">{error && <p role="alert" className="rounded-lg bg-red-50 px-3 py-2 text-sm text-red-700 dark:bg-red-950 dark:text-red-300">{error}</p>}</div>
+            {error && !isSignup && /invalid|password|email/i.test(error) && <p className={hint} data-testid="login-hint">Check the email and password. An account made on another copy of this site (for example one running on your own computer) does not exist here. <Link href="/forgot-password" className="underline">Forgot your password?</Link></p>}
             <button type="submit" className="btn btn-primary group w-full !py-3 text-lg" disabled={busy}>
               {busy ? (<span className="inline-flex items-center gap-2"><span aria-hidden className="h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent" />Please wait…</span>) : (<>{isSignup ? "Create account" : "Log in"} <span aria-hidden className="ml-1 inline-block transition-transform group-hover:translate-x-1">→</span></>)}
             </button>
+            {isSignup && <p className="text-center text-xs text-text-light dark:text-darkmode-text-light">By creating an account you agree to the <Link href="/terms" className="underline">Terms</Link> and the <Link href="/privacy-policy" className="underline">Privacy Policy</Link>. You must be 14 or older.</p>}
           </form>
 
           <p className="mt-6 text-center text-sm">

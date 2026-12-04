@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import MDXContent from "@/helpers/MDXContent";
 import { getSinglePage } from "@/lib/contentParser";
 import PageHeader from "@/partials/PageHeader";
@@ -25,6 +26,7 @@ const RegularPages = async (props: { params: Promise<{ regular: string }> }) => 
   const data = regularData.filter(
     (page: RegularPage) => page.slug === params.regular,
   )[0];
+  if (!data) notFound(); // an address that is not a page of the site is a 404, not a crash
   const { frontmatter, content } = data;
   const { title, meta_title, description, image } = frontmatter;
 

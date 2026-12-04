@@ -3,6 +3,7 @@ import { requireOnboarded } from "@/lib/session";
 import { NextResponse } from "next/server";
 
 export const dynamic = "force-dynamic";
+export const maxDuration = 30; // seconds: the map servers are tried one after another, each for at most 9 seconds
 
 const num = (v: string | null) => (v == null || v === "" ? NaN : Number(v));
 

@@ -1,36 +1,3412 @@
 {
-"exercises": [
-{"id":"Archer_Push-Up","name":"Archer Push-Up","force":"push","level":"intermediate","mechanic":"compound","equipment":"body only","primary":["chest"],"secondary":["shoulders","triceps"],"category":"strength","instructions":["Start in a high plank with your hands about twice shoulder width apart and your body in one straight line from head to heels.","Bend one elbow and lower your chest toward that hand. The other arm stays straight and slides out to the side.","Pause just above the floor, then push back up through the bent arm until both arms are straight.","Repeat to the other side. Do the same number of reps on each side."]},
-{"id":"Pike_Push-Up","name":"Pike Push-Up","force":"push","level":"intermediate","mechanic":"compound","equipment":"body only","primary":["shoulders"],"secondary":["triceps","chest"],"category":"strength","instructions":["Start on your hands and toes with your hips lifted high, so your body makes an upside-down V. Your hands are about shoulder width apart.","Bend your elbows and lower the top of your head toward the floor between your hands.","Press back up until your arms are straight and your hips are still high.","Repeat for the planned reps."]},
-{"id":"Wide-Grip_Pull-Up","name":"Wide-Grip Pull-Up","force":"pull","level":"intermediate","mechanic":"compound","equipment":"body only","primary":["lats"],"secondary":["biceps","middle back","shoulders"],"category":"strength","instructions":["Hang from a pull-up bar with your palms facing forward and your hands clearly wider than your shoulders.","Pull your shoulder blades down, then pull your chest up toward the bar by driving your elbows down and out.","Stop when your chin is over the bar. Lower yourself slowly until your arms are straight.","Repeat without swinging your legs."]},
-{"id":"Wide-Grip_Seated_Cable_Row","name":"Wide-Grip Seated Cable Row","force":"pull","level":"beginner","mechanic":"compound","equipment":"cable","primary":["middle back"],"secondary":["biceps","lats","shoulders"],"category":"strength","instructions":["Sit at a low cable row machine with a long, straight bar attached. Put your feet on the platform with your knees slightly bent.","Take the bar with your palms facing down and your hands wider than your shoulders. Sit tall with your chest up.","Pull the bar toward your lower chest, with your elbows out to the sides, and squeeze your shoulder blades together.","Let your arms straighten slowly, keeping your back flat, and repeat."]},
-{"id":"Wide-Grip_Bent-Over_Barbell_Row","name":"Wide-Grip Bent-Over Barbell Row","force":"pull","level":"intermediate","mechanic":"compound","equipment":"barbell","primary":["middle back"],"secondary":["biceps","lats","shoulders"],"category":"strength","instructions":["Stand with your feet hip width apart and a barbell over your mid-foot. Hinge forward at the hips with a flat back and take the bar with your palms down and your hands wider than your shoulders.","Lift the bar off the floor and hold it at arm's length, with your knees slightly bent and your torso leaning forward.","Row the bar toward your lower chest or upper belly with your elbows out to the sides.","Lower it under control and repeat."]},
-{"id":"Pendlay_Row","name":"Pendlay Row","force":"pull","level":"intermediate","mechanic":"compound","equipment":"barbell","primary":["middle back"],"secondary":["biceps","lats","shoulders"],"category":"strength","instructions":["Set a loaded barbell on the floor. Stand with your feet hip width apart, hinge forward until your back is flat and about parallel to the floor, and take the bar with your palms down, a little wider than your shoulders.","Pull the bar quickly to your lower chest while your torso stays still.","Lower the bar back to the floor and let it rest there for a moment.","Reset your back, then pull again."]},
-{"id":"Heel-Elevated_Goblet_Squat","name":"Heel-Elevated Goblet Squat","force":"push","level":"beginner","mechanic":"compound","equipment":"dumbbell","primary":["quadriceps"],"secondary":["calves","glutes","hamstrings"],"category":"strength","instructions":["Put two small weight plates (or a firm wedge) on the floor and stand with your heels on them and your toes on the floor. Hold a dumbbell upright against your chest.","Keep your chest up and sit down between your knees until your thighs are at least parallel to the floor.","Push through your whole foot to stand back up.","Repeat for the planned reps."]},
-{"id":"Low-Bar_Barbell_Squat","name":"Low-Bar Barbell Squat","force":"push","level":"intermediate","mechanic":"compound","equipment":"barbell","primary":["quadriceps"],"secondary":["calves","glutes","hamstrings","lower back"],"category":"strength","instructions":["Set the bar at upper-chest height in a squat rack. Step under it and rest it across your rear shoulders, below the top of your traps, with your hands as close as is comfortable.","Unrack the bar, step back and set your feet about shoulder width apart with your toes turned out slightly.","Sit back and down, leaning your torso forward a little more than in a high-bar squat, until your thighs are at least parallel to the floor.","Drive up through your whole foot and repeat. Re-rack the bar carefully."]},
-{"id":"Pause_Barbell_Squat","name":"Pause Barbell Squat","force":"push","level":"intermediate","mechanic":"compound","equipment":"barbell","primary":["quadriceps"],"secondary":["calves","glutes","hamstrings","lower back"],"category":"strength","instructions":["Set up as for a normal back squat: bar across your upper back, feet about shoulder width apart, toes turned out slightly.","Squat down under control until your thighs are at least parallel to the floor.","Hold the bottom position for a moment (such as one to three seconds) without letting your torso collapse.","Drive up through your whole foot and repeat."]},
-{"id":"Single-Leg_Press","name":"Single-Leg Press","force":"push","level":"intermediate","mechanic":"compound","equipment":"machine","primary":["quadriceps"],"secondary":["calves","glutes","hamstrings"],"category":"strength","instructions":["Sit in the leg press machine and put one foot in the middle of the platform. Keep your other foot on the floor or the side rest.","Release the safety handles and lower the platform until your knee is bent to about 90 degrees, keeping your hips and lower back on the seat.","Press through your whole foot until your leg is almost straight, without locking your knee.","Finish all the reps on one leg, then switch."]},
-{"id":"Lateral_Lunge","name":"Lateral Lunge","force":"push","level":"beginner","mechanic":"compound","equipment":"body only","primary":["quadriceps"],"secondary":["adductors","calves","glutes","hamstrings"],"category":"strength","instructions":["Stand tall with your feet together and your hands in front of your chest.","Take a big step to the side with one foot. Bend that knee and push your hips back, keeping the other leg straight and both feet flat and pointing forward.","Lower until your thigh is about parallel to the floor, if you can do that comfortably.","Push through the bent leg to return to standing. Finish all the reps on one side or alternate sides."]},
-{"id":"Curtsy_Lunge","name":"Curtsy Lunge","force":"push","level":"intermediate","mechanic":"compound","equipment":"body only","primary":["quadriceps"],"secondary":["glutes","adductors","hamstrings","calves"],"category":"strength","instructions":["Stand tall with your feet hip width apart and your hands in front of your chest, or hold a weight at your chest.","Step one foot back and across behind the other leg, as if you were curtsying, and bend both knees.","Lower until your front thigh is about parallel to the floor, keeping your hips and chest facing forward.","Push through the front foot to stand up and bring the back foot to the start. Repeat, finishing all the reps on one side or alternating."]},
-{"id":"Cossack_Squat","name":"Cossack Squat","force":"push","level":"intermediate","mechanic":"compound","equipment":"body only","primary":["quadriceps"],"secondary":["adductors","glutes","hamstrings","calves"],"category":"strength","instructions":["Stand with your feet about twice shoulder width apart and your toes turned out slightly. Hold your hands in front of your chest.","Shift your weight onto one leg, bend that knee and sit your hips back and down. Keep the other leg straight with its toes pointing up.","Lower as far as you comfortably can, keeping the heel of the bent leg on the floor.","Push back to the middle and go to the other side. Repeat, alternating."]},
-{"id":"Bulgarian_Split_Squat","name":"Bulgarian Split Squat","force":"push","level":"intermediate","mechanic":"compound","equipment":"dumbbell","primary":["quadriceps"],"secondary":["calves","glutes","hamstrings"],"category":"strength","instructions":["Stand about one long step in front of a bench, facing away from it, with a dumbbell in each hand at your sides. Rest the top of one foot on the bench behind you.","Lower your hips straight down by bending your front knee until your front thigh is about parallel to the floor. Keep your chest up.","Push through your whole front foot to stand back up.","Finish all the reps on one leg, then switch."]},
-{"id":"Neutral-Grip_Dumbbell_Shoulder_Press","name":"Neutral-Grip Dumbbell Shoulder Press","force":"push","level":"intermediate","mechanic":"compound","equipment":"dumbbell","primary":["shoulders"],"secondary":["triceps"],"category":"strength","instructions":["Sit on a bench with back support and hold a dumbbell in each hand at shoulder height, with your palms facing each other.","Press the dumbbells straight up until your arms are almost straight, without letting them touch.","Lower them slowly back to shoulder height.","Repeat for the planned reps."]}
-],
-"extras": {
-"Archer_Push-Up": {"tips":["Keep your hips level and do not twist. If it is too hard, keep a slight bend in the straight arm or put your hands on a bench."],"variationOf":["Pushups"],"desc":"Wide push-up where one arm stays straight.","aliases":["Archer pushup"]},
-"Pike_Push-Up": {"tips":["The closer your feet are to your hands, the more your shoulders work. Raise your feet on a bench to make it harder."],"variationOf":["Pushups"],"desc":"Push-up with the hips high, like an overhead press.","aliases":["Pike press"]},
-"Wide-Grip_Pull-Up": {"tips":["Pull to the front of your body, not behind your neck. A band or an assisted machine makes it easier."],"variationOf":["Pullups"],"desc":"Pull-up with the hands wider than the shoulders.","aliases":["Wide pull-up","Wide overhand pull-up"]},
-"Wide-Grip_Seated_Cable_Row": {"tips":["Keep your torso still. If you have to lean back to move the weight, use less."],"variationOf":["Seated Cable Rows"],"desc":"Seated cable row with a wide, palms-down grip.","aliases":["Wide cable row"]},
-"Wide-Grip_Bent-Over_Barbell_Row": {"tips":["Keep your back flat throughout. Use less weight than with a shoulder-width row."],"variationOf":["Bent Over Barbell Row"],"desc":"Barbell row with the hands wide and the elbows out.","aliases":["Wide barbell row","Wide overhand row"]},
-"Pendlay_Row": {"tips":["Every rep starts from a dead stop on the floor, so you cannot bounce the bar off your legs. Do not let your hips rise as you pull."],"variationOf":["Bent Over Barbell Row"],"desc":"Barbell row where each rep starts from the floor.","aliases":["Dead-stop row","Barbell row from the floor"]},
-"Heel-Elevated_Goblet_Squat": {"tips":["Raising your heels lets your knees travel further forward while you stay upright. Use a firm surface that will not slide."],"variationOf":["Goblet Squat"],"desc":"Goblet squat with the heels raised on small plates.","aliases":["Heels-up squat","Elevated-heel squat"]},
-"Low-Bar_Barbell_Squat": {"tips":["Use the safety bars in the rack. A low bar needs good shoulder and wrist flexibility. If it hurts, use a high-bar squat."],"variationOf":["Barbell Full Squat"],"desc":"Back squat with the bar low on the shoulders.","aliases":["Low-bar back squat","Powerlifting squat"]},
-"Pause_Barbell_Squat": {"tips":["Use less weight than in a normal squat. Keep your chest up during the pause."],"variationOf":["Barbell Squat"],"desc":"Back squat with a pause at the bottom.","aliases":["Paused squat","Pause squat"]},
-"Single-Leg_Press": {"tips":["Use much less weight than with two legs. Do the same number of reps on each side."],"variationOf":["Leg Press"],"desc":"Leg press with one leg at a time.","aliases":["One-leg press"]},
-"Lateral_Lunge": {"tips":["Keep your chest up and your bent knee in line with your toes. Hold a dumbbell or kettlebell at your chest to make it harder."],"variationOf":["Dumbbell Lunges"],"desc":"Lunge to the side instead of forward.","aliases":["Side lunge"]},
-"Curtsy_Lunge": {"tips":["Keep your front knee in line with your toes. Take a smaller step if your balance wobbles."],"variationOf":["Dumbbell Rear Lunge"],"desc":"Reverse lunge where the foot crosses behind the other leg.","aliases":["Curtsey lunge"]},
-"Cossack_Squat": {"tips":["This needs good hip flexibility. Hold on to something at first, or only go as deep as is comfortable."],"variationOf":["Barbell Side Split Squat"],"desc":"A deep sideways squat on one leg at a time.","aliases":["Side-to-side squat","Lateral squat"]},
-"Bulgarian_Split_Squat": {"tips":["Find your distance without weight first. If your front knee goes far past your toes, move your front foot further forward."],"variationOf":["Dumbbell Lunges"],"desc":"Split squat with the back foot raised on a bench.","aliases":["Rear-foot-elevated split squat","RFESS"]},
-"Neutral-Grip_Dumbbell_Shoulder_Press": {"tips":["Keep your ribs down and do not arch your lower back. If your shoulders feel better with your palms facing each other than facing forward, this is a useful swap."],"variationOf":["Dumbbell Shoulder Press"],"desc":"Dumbbell shoulder press with the palms facing each other.","aliases":["Hammer-grip shoulder press","Palms-facing dumbbell press"]}
-}
+ "exercises": [
+  {
+   "id": "Archer_Push-Up",
+   "name": "Archer Push-Up",
+   "force": "push",
+   "level": "intermediate",
+   "mechanic": "compound",
+   "equipment": "body only",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "shoulders",
+    "triceps"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Start in a high plank with your hands about twice shoulder width apart and your body in one straight line from head to heels.",
+    "Bend one elbow and lower your chest toward that hand. The other arm stays straight and slides out to the side.",
+    "Pause just above the floor, then push back up through the bent arm until both arms are straight.",
+    "Repeat to the other side. Do the same number of reps on each side."
+   ]
+  },
+  {
+   "id": "Pike_Push-Up",
+   "name": "Pike Push-Up",
+   "force": "push",
+   "level": "intermediate",
+   "mechanic": "compound",
+   "equipment": "body only",
+   "primary": [
+    "shoulders"
+   ],
+   "secondary": [
+    "triceps",
+    "chest"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Start on your hands and toes with your hips lifted high, so your body makes an upside-down V. Your hands are about shoulder width apart.",
+    "Bend your elbows and lower the top of your head toward the floor between your hands.",
+    "Press back up until your arms are straight and your hips are still high.",
+    "Repeat for the planned reps."
+   ]
+  },
+  {
+   "id": "Wide-Grip_Pull-Up",
+   "name": "Wide-Grip Pull-Up",
+   "force": "pull",
+   "level": "intermediate",
+   "mechanic": "compound",
+   "equipment": "body only",
+   "primary": [
+    "lats"
+   ],
+   "secondary": [
+    "biceps",
+    "middle back",
+    "shoulders"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Hang from a pull-up bar with your palms facing forward and your hands clearly wider than your shoulders.",
+    "Pull your shoulder blades down, then pull your chest up toward the bar by driving your elbows down and out.",
+    "Stop when your chin is over the bar. Lower yourself slowly until your arms are straight.",
+    "Repeat without swinging your legs."
+   ]
+  },
+  {
+   "id": "Wide-Grip_Seated_Cable_Row",
+   "name": "Wide-Grip Seated Cable Row",
+   "force": "pull",
+   "level": "beginner",
+   "mechanic": "compound",
+   "equipment": "cable",
+   "primary": [
+    "middle back"
+   ],
+   "secondary": [
+    "biceps",
+    "lats",
+    "shoulders"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Sit at a low cable row machine with a long, straight bar attached. Put your feet on the platform with your knees slightly bent.",
+    "Take the bar with your palms facing down and your hands wider than your shoulders. Sit tall with your chest up.",
+    "Pull the bar toward your lower chest, with your elbows out to the sides, and squeeze your shoulder blades together.",
+    "Let your arms straighten slowly, keeping your back flat, and repeat."
+   ]
+  },
+  {
+   "id": "Wide-Grip_Bent-Over_Barbell_Row",
+   "name": "Wide-Grip Bent-Over Barbell Row",
+   "force": "pull",
+   "level": "intermediate",
+   "mechanic": "compound",
+   "equipment": "barbell",
+   "primary": [
+    "middle back"
+   ],
+   "secondary": [
+    "biceps",
+    "lats",
+    "shoulders"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Stand with your feet hip width apart and a barbell over your mid-foot. Hinge forward at the hips with a flat back and take the bar with your palms down and your hands wider than your shoulders.",
+    "Lift the bar off the floor and hold it at arm's length, with your knees slightly bent and your torso leaning forward.",
+    "Row the bar toward your lower chest or upper belly with your elbows out to the sides.",
+    "Lower it under control and repeat."
+   ]
+  },
+  {
+   "id": "Pendlay_Row",
+   "name": "Pendlay Row",
+   "force": "pull",
+   "level": "intermediate",
+   "mechanic": "compound",
+   "equipment": "barbell",
+   "primary": [
+    "middle back"
+   ],
+   "secondary": [
+    "biceps",
+    "lats",
+    "shoulders"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Set a loaded barbell on the floor. Stand with your feet hip width apart, hinge forward until your back is flat and about parallel to the floor, and take the bar with your palms down, a little wider than your shoulders.",
+    "Pull the bar quickly to your lower chest while your torso stays still.",
+    "Lower the bar back to the floor and let it rest there for a moment.",
+    "Reset your back, then pull again."
+   ]
+  },
+  {
+   "id": "Heel-Elevated_Goblet_Squat",
+   "name": "Heel-Elevated Goblet Squat",
+   "force": "push",
+   "level": "beginner",
+   "mechanic": "compound",
+   "equipment": "dumbbell",
+   "primary": [
+    "quadriceps"
+   ],
+   "secondary": [
+    "calves",
+    "glutes",
+    "hamstrings"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Put two small weight plates (or a firm wedge) on the floor and stand with your heels on them and your toes on the floor. Hold a dumbbell upright against your chest.",
+    "Keep your chest up and sit down between your knees until your thighs are at least parallel to the floor.",
+    "Push through your whole foot to stand back up.",
+    "Repeat for the planned reps."
+   ]
+  },
+  {
+   "id": "Low-Bar_Barbell_Squat",
+   "name": "Low-Bar Barbell Squat",
+   "force": "push",
+   "level": "intermediate",
+   "mechanic": "compound",
+   "equipment": "barbell",
+   "primary": [
+    "quadriceps"
+   ],
+   "secondary": [
+    "calves",
+    "glutes",
+    "hamstrings",
+    "lower back"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Set the bar at upper-chest height in a squat rack. Step under it and rest it across your rear shoulders, below the top of your traps, with your hands as close as is comfortable.",
+    "Unrack the bar, step back and set your feet about shoulder width apart with your toes turned out slightly.",
+    "Sit back and down, leaning your torso forward a little more than in a high-bar squat, until your thighs are at least parallel to the floor.",
+    "Drive up through your whole foot and repeat. Re-rack the bar carefully."
+   ]
+  },
+  {
+   "id": "Pause_Barbell_Squat",
+   "name": "Pause Barbell Squat",
+   "force": "push",
+   "level": "intermediate",
+   "mechanic": "compound",
+   "equipment": "barbell",
+   "primary": [
+    "quadriceps"
+   ],
+   "secondary": [
+    "calves",
+    "glutes",
+    "hamstrings",
+    "lower back"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Set up as for a normal back squat: bar across your upper back, feet about shoulder width apart, toes turned out slightly.",
+    "Squat down under control until your thighs are at least parallel to the floor.",
+    "Hold the bottom position for a moment (such as one to three seconds) without letting your torso collapse.",
+    "Drive up through your whole foot and repeat."
+   ]
+  },
+  {
+   "id": "Single-Leg_Press",
+   "name": "Single-Leg Press",
+   "force": "push",
+   "level": "intermediate",
+   "mechanic": "compound",
+   "equipment": "machine",
+   "primary": [
+    "quadriceps"
+   ],
+   "secondary": [
+    "calves",
+    "glutes",
+    "hamstrings"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Sit in the leg press machine and put one foot in the middle of the platform. Keep your other foot on the floor or the side rest.",
+    "Release the safety handles and lower the platform until your knee is bent to about 90 degrees, keeping your hips and lower back on the seat.",
+    "Press through your whole foot until your leg is almost straight, without locking your knee.",
+    "Finish all the reps on one leg, then switch."
+   ]
+  },
+  {
+   "id": "Lateral_Lunge",
+   "name": "Lateral Lunge",
+   "force": "push",
+   "level": "beginner",
+   "mechanic": "compound",
+   "equipment": "body only",
+   "primary": [
+    "quadriceps"
+   ],
+   "secondary": [
+    "adductors",
+    "calves",
+    "glutes",
+    "hamstrings"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Stand tall with your feet together and your hands in front of your chest.",
+    "Take a big step to the side with one foot. Bend that knee and push your hips back, keeping the other leg straight and both feet flat and pointing forward.",
+    "Lower until your thigh is about parallel to the floor, if you can do that comfortably.",
+    "Push through the bent leg to return to standing. Finish all the reps on one side or alternate sides."
+   ]
+  },
+  {
+   "id": "Curtsy_Lunge",
+   "name": "Curtsy Lunge",
+   "force": "push",
+   "level": "intermediate",
+   "mechanic": "compound",
+   "equipment": "body only",
+   "primary": [
+    "quadriceps"
+   ],
+   "secondary": [
+    "glutes",
+    "adductors",
+    "hamstrings",
+    "calves"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Stand tall with your feet hip width apart and your hands in front of your chest, or hold a weight at your chest.",
+    "Step one foot back and across behind the other leg, as if you were curtsying, and bend both knees.",
+    "Lower until your front thigh is about parallel to the floor, keeping your hips and chest facing forward.",
+    "Push through the front foot to stand up and bring the back foot to the start. Repeat, finishing all the reps on one side or alternating."
+   ]
+  },
+  {
+   "id": "Cossack_Squat",
+   "name": "Cossack Squat",
+   "force": "push",
+   "level": "intermediate",
+   "mechanic": "compound",
+   "equipment": "body only",
+   "primary": [
+    "quadriceps"
+   ],
+   "secondary": [
+    "adductors",
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Stand with your feet about twice shoulder width apart and your toes turned out slightly. Hold your hands in front of your chest.",
+    "Shift your weight onto one leg, bend that knee and sit your hips back and down. Keep the other leg straight with its toes pointing up.",
+    "Lower as far as you comfortably can, keeping the heel of the bent leg on the floor.",
+    "Push back to the middle and go to the other side. Repeat, alternating."
+   ]
+  },
+  {
+   "id": "Bulgarian_Split_Squat",
+   "name": "Bulgarian Split Squat",
+   "force": "push",
+   "level": "intermediate",
+   "mechanic": "compound",
+   "equipment": "dumbbell",
+   "primary": [
+    "quadriceps"
+   ],
+   "secondary": [
+    "calves",
+    "glutes",
+    "hamstrings"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Stand about one long step in front of a bench, facing away from it, with a dumbbell in each hand at your sides. Rest the top of one foot on the bench behind you.",
+    "Lower your hips straight down by bending your front knee until your front thigh is about parallel to the floor. Keep your chest up.",
+    "Push through your whole front foot to stand back up.",
+    "Finish all the reps on one leg, then switch."
+   ]
+  },
+  {
+   "id": "Neutral-Grip_Dumbbell_Shoulder_Press",
+   "name": "Neutral-Grip Dumbbell Shoulder Press",
+   "force": "push",
+   "level": "intermediate",
+   "mechanic": "compound",
+   "equipment": "dumbbell",
+   "primary": [
+    "shoulders"
+   ],
+   "secondary": [
+    "triceps"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Sit on a bench with back support and hold a dumbbell in each hand at shoulder height, with your palms facing each other.",
+    "Press the dumbbells straight up until your arms are almost straight, without letting them touch.",
+    "Lower them slowly back to shoulder height.",
+    "Repeat for the planned reps."
+   ]
+  },
+  {
+   "id": "Cable_High-to-Low_Fly",
+   "name": "Cable High-to-Low Fly",
+   "force": "push",
+   "level": "beginner",
+   "mechanic": "isolation",
+   "equipment": "cable",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "shoulders"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Set both pulleys of a cable station near the top and clip a single handle to each. Stand in the middle with one foot a little ahead of the other.",
+    "Take a handle in each hand, step forward so the cables pull from behind you, and lean slightly forward from the hips. Keep a soft bend in your elbows.",
+    "Bring your hands down and together in a wide arc until they meet in front of your hips or lower chest, squeezing your chest as they come in.",
+    "Let the handles travel back up and out along the same arc until you feel a stretch across your chest, then repeat. Keep the same elbow bend all the way."
+   ]
+  },
+  {
+   "id": "Single-Arm_Cable_High-to-Low_Fly",
+   "name": "Single-Arm Cable High-to-Low Fly",
+   "force": "push",
+   "level": "intermediate",
+   "mechanic": "isolation",
+   "equipment": "cable",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "shoulders"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Set one pulley near the top with a single handle. Stand side-on to the stack, take the handle with the hand nearest the stack and step out so the cable is taut.",
+    "Stand tall with your feet staggered and your free hand on your hip. Keep a soft bend in the working elbow.",
+    "Sweep the handle down and across your body in a wide arc until it passes in front of your opposite hip, squeezing your chest.",
+    "Let it travel back up and out along the same arc until your chest is stretched, without letting your torso twist toward the cable. Do all reps, then switch sides."
+   ]
+  },
+  {
+   "id": "Standing_Cable_Fly",
+   "name": "Standing Cable Fly",
+   "force": "push",
+   "level": "beginner",
+   "mechanic": "isolation",
+   "equipment": "cable",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "shoulders"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Set both pulleys at about chest height and clip a single handle to each. Stand in the middle, one foot ahead, and take a handle in each hand.",
+    "Step forward so the cables pull your arms back and out to the sides, with your elbows slightly bent and your chest tall.",
+    "Bring your hands together in front of your chest in a wide hugging arc, squeezing your chest for a moment.",
+    "Open your arms back out under control until you feel a stretch across the chest, and repeat."
+   ]
+  },
+  {
+   "id": "Single-Arm_Cable_Low-to-High_Fly",
+   "name": "Single-Arm Cable Low-to-High Fly",
+   "force": "push",
+   "level": "intermediate",
+   "mechanic": "isolation",
+   "equipment": "cable",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "shoulders"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Set one pulley at the bottom with a single handle. Stand side-on to the stack, take the handle with the hand nearest it and step out until the cable is tight.",
+    "Stagger your feet, keep your chest up and let the working arm start low by your hip with a soft elbow bend.",
+    "Raise the hand up and across your body in a wide arc until it is in front of your face or upper chest, squeezing the chest.",
+    "Lower along the same arc under control, without twisting your torso, and finish all reps before switching sides."
+   ]
+  },
+  {
+   "id": "Single-Arm_Cable_Chest_Press",
+   "name": "Single-Arm Cable Chest Press",
+   "force": "push",
+   "level": "beginner",
+   "mechanic": "compound",
+   "equipment": "cable",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "shoulders",
+    "triceps"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Set a single handle on a cable at about chest height. Stand with your back to the stack in a split stance, with the foot opposite your working arm in front, and hold the handle at your chest.",
+    "Brace your stomach and keep your hips and shoulders square to the front, as if something is trying to turn you.",
+    "Press the handle straight forward until your arm is nearly straight, then bring your hand slowly back to your chest.",
+    "Do all reps on one side, then switch arms and stance."
+   ]
+  },
+  {
+   "id": "One-Arm_Incline_Dumbbell_Press",
+   "name": "One-Arm Incline Dumbbell Press",
+   "force": "push",
+   "level": "intermediate",
+   "mechanic": "compound",
+   "equipment": "dumbbell",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "shoulders",
+    "triceps"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Set a bench to a low incline and sit back with a dumbbell held at your shoulder in one hand. Place your free hand on your stomach or hold the bench.",
+    "Plant your feet and keep your shoulder blades pulled back and down against the bench.",
+    "Press the dumbbell up until your arm is nearly straight, keeping the dumbbell over your shoulder rather than drifting toward your face.",
+    "Lower it slowly to the side of your upper chest without letting your body twist, finish your reps, then switch arms."
+   ]
+  },
+  {
+   "id": "One-Arm_Incline_Dumbbell_Flye",
+   "name": "One-Arm Incline Dumbbell Flye",
+   "force": "push",
+   "level": "intermediate",
+   "mechanic": "isolation",
+   "equipment": "dumbbell",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "shoulders"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Set a bench to a low incline and lie back with one dumbbell held over your chest, palm facing in, with a soft bend in your elbow.",
+    "Hold the bench with your free hand and keep your feet flat on the floor.",
+    "Open your arm out in a wide arc until your upper arm is about level with your chest and you feel a stretch.",
+    "Bring the dumbbell back up in the same arc, squeezing your chest, finish all reps, then switch arms."
+   ]
+  },
+  {
+   "id": "Single-Arm_Machine_Chest_Press",
+   "name": "Single-Arm Machine Chest Press",
+   "force": "push",
+   "level": "beginner",
+   "mechanic": "compound",
+   "equipment": "machine",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "shoulders",
+    "triceps"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Sit at a chest press machine with the seat set so the handles are level with your mid-chest. Take only one handle and keep your back against the pad.",
+    "Pull your shoulder blades back and down, and keep your other hand on your lap or the grip.",
+    "Press the handle forward until your arm is nearly straight, without leaning toward the working side.",
+    "Return slowly until you feel a stretch in the chest, finish your reps, then switch arms."
+   ]
+  },
+  {
+   "id": "Single-Arm_Pec_Deck_Fly",
+   "name": "Single-Arm Pec Deck Fly",
+   "force": "push",
+   "level": "beginner",
+   "mechanic": "isolation",
+   "equipment": "machine",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "shoulders"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Sit at a pec deck (butterfly) machine with your back flat on the pad and the seat set so your hand is at about chest height.",
+    "Take one handle or pad with that arm, keeping a slight bend in your elbow, and rest your other hand on your lap.",
+    "Bring your arm across in a wide arc until it is in front of your chest, squeezing the chest.",
+    "Let it open back slowly until you feel a stretch but your shoulder stays comfortable, finish your reps, then switch arms."
+   ]
+  },
+  {
+   "id": "Single-Arm_Cable_Lateral_Raise",
+   "name": "Single-Arm Cable Lateral Raise",
+   "force": "pull",
+   "level": "beginner",
+   "mechanic": "isolation",
+   "equipment": "cable",
+   "primary": [
+    "shoulders"
+   ],
+   "secondary": [
+    "traps"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Set a pulley at the bottom with a single handle. Stand side-on to the stack, a step away, and take the handle with the hand farthest from it, so the cable runs across the front of your body.",
+    "Stand tall with your feet about hip width and hold the stack or a support with your free hand if you like. Keep a slight bend in your working elbow.",
+    "Raise your arm out to the side until your hand is about shoulder height, leading with the elbow and keeping your shoulder down away from your ear.",
+    "Lower slowly back across the front of your body until the weight is almost resting, and repeat. Finish all reps, then switch sides."
+   ]
+  },
+  {
+   "id": "Single-Arm_Cable_Front_Raise",
+   "name": "Single-Arm Cable Front Raise",
+   "force": "push",
+   "level": "beginner",
+   "mechanic": "isolation",
+   "equipment": "cable",
+   "primary": [
+    "shoulders"
+   ],
+   "secondary": [
+    "chest"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Set a pulley at the bottom with a single handle. Face away from the stack, take the handle in one hand and step forward so the cable runs behind your leg.",
+    "Stand tall with a staggered stance and your free hand on your hip or a support.",
+    "Raise your arm straight in front of you to about shoulder height, with your elbow slightly bent and your wrist straight.",
+    "Lower it slowly until the weight almost rests, repeat, then switch arms."
+   ]
+  },
+  {
+   "id": "Single-Arm_Cable_Rear_Delt_Fly",
+   "name": "Single-Arm Cable Rear Delt Fly",
+   "force": "pull",
+   "level": "beginner",
+   "mechanic": "isolation",
+   "equipment": "cable",
+   "primary": [
+    "shoulders"
+   ],
+   "secondary": [
+    "middle back",
+    "traps"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Set a pulley at shoulder height with a single handle. Stand side-on to the stack and take the handle with the hand farthest from it, so the cable runs across your body.",
+    "Stand tall with your feet hip width and your working arm reaching across your body with a soft elbow bend.",
+    "Pull the handle out and back in a wide arc, leading with your elbow, until your hand is in line with your shoulder.",
+    "Let it return slowly across your body without letting your shoulder roll forward, repeat, then switch arms."
+   ]
+  },
+  {
+   "id": "Single-Arm_Cable_Shoulder_Press",
+   "name": "Single-Arm Cable Shoulder Press",
+   "force": "push",
+   "level": "intermediate",
+   "mechanic": "compound",
+   "equipment": "cable",
+   "primary": [
+    "shoulders"
+   ],
+   "secondary": [
+    "triceps"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Set a pulley at about shoulder height or lower with a single handle. Stand in a split stance, side-on to the stack, and hold the handle at your shoulder.",
+    "Brace your stomach and keep your ribs down so your lower back does not arch.",
+    "Press the handle up until your arm is nearly straight, finishing with your hand over your shoulder.",
+    "Lower it back to your shoulder under control, repeat, then switch arms."
+   ]
+  },
+  {
+   "id": "Single-Arm_Cable_Upright_Row",
+   "name": "Single-Arm Cable Upright Row",
+   "force": "pull",
+   "level": "intermediate",
+   "mechanic": "compound",
+   "equipment": "cable",
+   "primary": [
+    "shoulders"
+   ],
+   "secondary": [
+    "traps",
+    "biceps"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Set a pulley at the bottom with a single handle. Stand facing the stack, a step back, with the handle in one hand in front of your thigh.",
+    "Stand tall with your free hand on your hip.",
+    "Pull your hand up along your body, leading with the elbow, until your upper arm is about level with your shoulder.",
+    "Lower slowly, repeat, then switch arms. Stop at shoulder height if you feel pinching in the shoulder."
+   ]
+  },
+  {
+   "id": "Single-Arm_Machine_Shoulder_Press",
+   "name": "Single-Arm Machine Shoulder Press",
+   "force": "push",
+   "level": "beginner",
+   "mechanic": "compound",
+   "equipment": "machine",
+   "primary": [
+    "shoulders"
+   ],
+   "secondary": [
+    "triceps"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Sit at a shoulder press machine with your back against the pad and the seat set so the handle starts at about shoulder height.",
+    "Take one handle only, keeping your other hand on your lap, and brace your stomach.",
+    "Press up until your arm is nearly straight, without leaning to the other side.",
+    "Lower slowly to the start, repeat, then switch arms."
+   ]
+  },
+  {
+   "id": "Single-Arm_Reverse_Machine_Fly",
+   "name": "Single-Arm Reverse Machine Fly",
+   "force": "pull",
+   "level": "beginner",
+   "mechanic": "isolation",
+   "equipment": "machine",
+   "primary": [
+    "shoulders"
+   ],
+   "secondary": [
+    "middle back",
+    "traps"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Sit facing the pad of a reverse fly (rear delt) machine with your chest on the pad and the handles at about shoulder height.",
+    "Take one handle with a soft elbow bend and rest your other hand on the pad or your lap.",
+    "Move the handle out and back in a wide arc until your arm is in line with your shoulder.",
+    "Return slowly without letting the weight pull your shoulder forward, repeat, then switch arms."
+   ]
+  },
+  {
+   "id": "One-Arm_Arnold_Press",
+   "name": "One-Arm Arnold Press",
+   "force": "push",
+   "level": "intermediate",
+   "mechanic": "compound",
+   "equipment": "dumbbell",
+   "primary": [
+    "shoulders"
+   ],
+   "secondary": [
+    "triceps"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Sit or stand tall with one dumbbell held in front of your shoulder, palm facing you, elbow in front.",
+    "Brace your stomach and keep your other arm on your hip.",
+    "Press up while turning your palm to face forward, finishing with your arm nearly straight over your shoulder.",
+    "Lower while turning your palm back toward you, repeat, then switch arms."
+   ]
+  },
+  {
+   "id": "Single-Arm_Landmine_Press",
+   "name": "Single-Arm Landmine Press",
+   "force": "push",
+   "level": "intermediate",
+   "mechanic": "compound",
+   "equipment": "barbell",
+   "primary": [
+    "shoulders"
+   ],
+   "secondary": [
+    "chest",
+    "triceps"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Wedge one end of a barbell into a corner or a landmine holder. Stand facing the free end in a split stance and hold the end of the bar at your shoulder with one hand.",
+    "Keep your ribs down, your chest tall and your free hand on your hip.",
+    "Press the bar up and forward along its natural arc until your arm is nearly straight.",
+    "Lower it back to your shoulder under control, repeat, then switch arms."
+   ]
+  },
+  {
+   "id": "Single-Arm_Cable_Face_Pull",
+   "name": "Single-Arm Cable Face Pull",
+   "force": "pull",
+   "level": "beginner",
+   "mechanic": "isolation",
+   "equipment": "cable",
+   "primary": [
+    "shoulders"
+   ],
+   "secondary": [
+    "middle back",
+    "traps"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Set a pulley at about face height with a single handle. Stand facing the stack, a few steps back, and hold the handle with one hand.",
+    "Stand tall with your feet hip width and your arm out in front with a soft elbow bend.",
+    "Pull the handle toward the side of your face, with your elbow high and out, until your hand is beside your ear.",
+    "Return slowly until your arm is straight, repeat, then switch arms."
+   ]
+  },
+  {
+   "id": "Single-Arm_Cable_Triceps_Pushdown",
+   "name": "Single-Arm Cable Triceps Pushdown",
+   "force": "push",
+   "level": "beginner",
+   "mechanic": "isolation",
+   "equipment": "cable",
+   "primary": [
+    "triceps"
+   ],
+   "secondary": [],
+   "category": "strength",
+   "instructions": [
+    "Set a pulley at the top and clip on a single handle. Face the stack, a step back, and hold the handle with one hand at about chest height, upper arm tucked at your side.",
+    "Keep your free hand on the stack or your hip and your chest tall.",
+    "Push the handle straight down until your elbow is fully straight, keeping your upper arm still.",
+    "Let your hand come back up slowly until your forearm is just above level, repeat, then switch arms."
+   ]
+  },
+  {
+   "id": "Single-Arm_Reverse-Grip_Cable_Pushdown",
+   "name": "Single-Arm Reverse-Grip Cable Pushdown",
+   "force": "push",
+   "level": "intermediate",
+   "mechanic": "isolation",
+   "equipment": "cable",
+   "primary": [
+    "triceps"
+   ],
+   "secondary": [
+    "forearms"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Set a pulley at the top with a single handle. Face the stack and hold the handle with one hand, palm facing up, upper arm tucked at your side.",
+    "Stand tall with your chest up and your free hand on the stack.",
+    "Push the handle down until your elbow is straight, keeping your wrist straight and your upper arm still.",
+    "Let it return slowly, repeat, then switch arms."
+   ]
+  },
+  {
+   "id": "Single-Arm_Cable_Triceps_Kickback",
+   "name": "Single-Arm Cable Triceps Kickback",
+   "force": "push",
+   "level": "beginner",
+   "mechanic": "isolation",
+   "equipment": "cable",
+   "primary": [
+    "triceps"
+   ],
+   "secondary": [],
+   "category": "strength",
+   "instructions": [
+    "Set a pulley low with a single handle. Stand facing the stack, hinge forward at the hips with a flat back and support your free hand on a bench or the stack.",
+    "Hold the handle with your upper arm tucked against your side and parallel to the floor, elbow bent to 90 degrees.",
+    "Straighten your elbow and push your hand back until your arm is in line with your body, squeezing your triceps.",
+    "Bend the elbow slowly back to 90 degrees without letting your upper arm drop, repeat, then switch arms."
+   ]
+  },
+  {
+   "id": "One-Arm_Dumbbell_Skullcrusher",
+   "name": "One-Arm Dumbbell Skullcrusher",
+   "force": "push",
+   "level": "intermediate",
+   "mechanic": "isolation",
+   "equipment": "dumbbell",
+   "primary": [
+    "triceps"
+   ],
+   "secondary": [],
+   "category": "strength",
+   "instructions": [
+    "Lie on a flat bench with a dumbbell held over your chest in one hand, palm facing in, and your other hand on your stomach.",
+    "Keep your upper arm pointing straight up or tilted slightly back toward your head.",
+    "Bend only your elbow and lower the dumbbell toward the side of your head or just past your ear.",
+    "Straighten your elbow to push it back up, repeat, then switch arms."
+   ]
+  },
+  {
+   "id": "Cross-Body_Cable_Triceps_Extension",
+   "name": "Cross-Body Cable Triceps Extension",
+   "force": "push",
+   "level": "intermediate",
+   "mechanic": "isolation",
+   "equipment": "cable",
+   "primary": [
+    "triceps"
+   ],
+   "secondary": [],
+   "category": "strength",
+   "instructions": [
+    "Set a pulley at about head height with a single handle. Stand side-on to the stack and hold the handle with the hand farthest from it, so your arm is across your chest.",
+    "Bend your elbow and hold your upper arm close to your body, with your hand near your opposite shoulder.",
+    "Push the handle out and down across and away from your body until your elbow is straight.",
+    "Return slowly to the start without moving your upper arm, repeat, then switch sides."
+   ]
+  },
+  {
+   "id": "Single-Arm_Cable_Hammer_Curl",
+   "name": "Single-Arm Cable Hammer Curl",
+   "force": "pull",
+   "level": "beginner",
+   "mechanic": "isolation",
+   "equipment": "cable",
+   "primary": [
+    "biceps"
+   ],
+   "secondary": [
+    "forearms"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Set a pulley at the bottom with a single handle. Face the stack, a step back, and hold the handle with one hand, thumb pointing up, arm straight by your side.",
+    "Keep your elbow tucked at your side and your chest tall.",
+    "Curl the handle up toward your shoulder with your thumb leading, keeping your wrist straight.",
+    "Lower slowly until your arm is straight, repeat, then switch arms."
+   ]
+  },
+  {
+   "id": "Single-Arm_High_Cable_Curl",
+   "name": "Single-Arm High Cable Curl",
+   "force": "pull",
+   "level": "intermediate",
+   "mechanic": "isolation",
+   "equipment": "cable",
+   "primary": [
+    "biceps"
+   ],
+   "secondary": [
+    "forearms"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Set a pulley at about head height with a single handle. Stand side-on to the stack and take the handle with the nearest hand, arm held out to the side at shoulder height.",
+    "Keep your upper arm level with the floor and in line with your shoulder.",
+    "Curl the handle toward the side of your head by bending only your elbow.",
+    "Straighten your arm under control, repeat, then switch arms."
+   ]
+  },
+  {
+   "id": "One-Arm_Cable_Preacher_Curl",
+   "name": "One-Arm Cable Preacher Curl",
+   "force": "pull",
+   "level": "beginner",
+   "mechanic": "isolation",
+   "equipment": "cable",
+   "primary": [
+    "biceps"
+   ],
+   "secondary": [],
+   "category": "strength",
+   "instructions": [
+    "Set a pulley at the bottom with a single handle and place a preacher bench in front of it. Sit with your upper arm resting on the pad.",
+    "Hold the handle with your palm facing up and your arm nearly straight.",
+    "Curl the handle up toward your shoulder without lifting your arm off the pad.",
+    "Lower slowly until your arm is almost straight, repeat, then switch arms."
+   ]
+  },
+  {
+   "id": "One-Arm_Machine_Preacher_Curl",
+   "name": "One-Arm Machine Preacher Curl",
+   "force": "pull",
+   "level": "beginner",
+   "mechanic": "isolation",
+   "equipment": "machine",
+   "primary": [
+    "biceps"
+   ],
+   "secondary": [],
+   "category": "strength",
+   "instructions": [
+    "Sit at a preacher curl machine and adjust the seat so your upper arm rests flat on the pad with your armpit at the top.",
+    "Take one handle with your palm facing up and keep your other hand on your lap.",
+    "Curl the handle up toward your shoulder without lifting your elbow off the pad.",
+    "Lower slowly until your arm is almost straight, repeat, then switch arms."
+   ]
+  },
+  {
+   "id": "One-Arm_Cable_Reverse_Curl",
+   "name": "One-Arm Cable Reverse Curl",
+   "force": "pull",
+   "level": "beginner",
+   "mechanic": "isolation",
+   "equipment": "cable",
+   "primary": [
+    "forearms"
+   ],
+   "secondary": [
+    "biceps"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Set a pulley at the bottom with a single handle. Face the stack, a step back, and hold the handle with one hand, palm facing down, arm straight.",
+    "Keep your elbow tucked at your side.",
+    "Curl the handle up toward your shoulder, keeping your wrist straight and not letting it bend back.",
+    "Lower slowly, repeat, then switch arms."
+   ]
+  },
+  {
+   "id": "Single-Arm_Bayesian_Cable_Curl",
+   "name": "Single-Arm Bayesian Cable Curl",
+   "force": "pull",
+   "level": "intermediate",
+   "mechanic": "isolation",
+   "equipment": "cable",
+   "primary": [
+    "biceps"
+   ],
+   "secondary": [],
+   "category": "strength",
+   "instructions": [
+    "Set a pulley at the bottom with a single handle. Stand with your back to the stack, a few steps out, and hold the handle in one hand with your arm behind you.",
+    "Stagger your feet and lean very slightly forward. Your arm starts straight and slightly behind your body.",
+    "Curl the handle up toward your shoulder, keeping your elbow behind or beside your body rather than moving it forward.",
+    "Lower slowly until your arm is straight again, repeat, then switch arms."
+   ]
+  },
+  {
+   "id": "Single-Arm_Standing_Cable_Row",
+   "name": "Single-Arm Standing Cable Row",
+   "force": "pull",
+   "level": "beginner",
+   "mechanic": "compound",
+   "equipment": "cable",
+   "primary": [
+    "middle back"
+   ],
+   "secondary": [
+    "lats",
+    "biceps",
+    "shoulders"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Set a pulley at about waist height with a single handle. Face the stack and take the handle in one hand, step back and stand in a staggered stance.",
+    "Hinge slightly at the hips and let your arm reach forward with a straight back.",
+    "Pull your elbow back along your side until your hand is beside your ribs, squeezing your shoulder blade toward your spine.",
+    "Let your arm reach forward again under control without twisting your torso, repeat, then switch arms."
+   ]
+  },
+  {
+   "id": "Single-Arm_Straight-Arm_Pulldown",
+   "name": "Single-Arm Straight-Arm Pulldown",
+   "force": "pull",
+   "level": "intermediate",
+   "mechanic": "isolation",
+   "equipment": "cable",
+   "primary": [
+    "lats"
+   ],
+   "secondary": [
+    "triceps"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Set a pulley at the top with a single handle. Face the stack, step back and hold the handle in one hand with your arm straight out in front at shoulder height.",
+    "Hinge slightly forward at the hips and keep your chest tall.",
+    "Pull your arm down in an arc, keeping it nearly straight, until your hand reaches your hip.",
+    "Let it travel back up slowly under control until you feel a stretch in your lat, repeat, then switch arms."
+   ]
+  },
+  {
+   "id": "Single-Arm_Machine_Row",
+   "name": "Single-Arm Machine Row",
+   "force": "pull",
+   "level": "beginner",
+   "mechanic": "compound",
+   "equipment": "machine",
+   "primary": [
+    "middle back"
+   ],
+   "secondary": [
+    "lats",
+    "biceps"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Sit at a chest-supported row machine with your chest against the pad and the handle at about mid-chest height.",
+    "Take one handle only, reaching your arm forward with your shoulder blade relaxed.",
+    "Pull your elbow back until your hand is beside your ribs, squeezing your shoulder blade toward your spine.",
+    "Return slowly until your arm is straight again, repeat, then switch arms."
+   ]
+  },
+  {
+   "id": "One-Arm_Chest-Supported_Dumbbell_Row",
+   "name": "One-Arm Chest-Supported Dumbbell Row",
+   "force": "pull",
+   "level": "beginner",
+   "mechanic": "compound",
+   "equipment": "dumbbell",
+   "primary": [
+    "middle back"
+   ],
+   "secondary": [
+    "lats",
+    "biceps",
+    "shoulders"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Set a bench to a low incline and lie face down on it with your chest on the pad and a dumbbell hanging from one hand.",
+    "Let your arm hang straight below you and your feet rest on the floor.",
+    "Pull the dumbbell up toward your hip, driving your elbow back until it passes the line of your body.",
+    "Lower it slowly until your arm is straight again, repeat, then switch arms."
+   ]
+  },
+  {
+   "id": "Single-Arm_Landmine_Row",
+   "name": "Single-Arm Landmine Row",
+   "force": "pull",
+   "level": "intermediate",
+   "mechanic": "compound",
+   "equipment": "barbell",
+   "primary": [
+    "middle back"
+   ],
+   "secondary": [
+    "lats",
+    "biceps",
+    "shoulders"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Wedge one end of a barbell into a corner or a landmine holder. Stand beside the bar facing along its length, feet wider than your hips, and hold the end of the bar or a handle with one hand.",
+    "Hinge at the hips with a flat back and let your arm hang with the bar end just off the floor.",
+    "Pull the bar toward your hip, driving your elbow back close to your body.",
+    "Lower it slowly until your arm is straight, repeat, then switch sides."
+   ]
+  },
+  {
+   "id": "One-Arm_Inverted_Row",
+   "name": "One-Arm Inverted Row",
+   "force": "pull",
+   "level": "expert",
+   "mechanic": "compound",
+   "equipment": "body only",
+   "primary": [
+    "middle back"
+   ],
+   "secondary": [
+    "lats",
+    "biceps",
+    "shoulders"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Set a bar in a rack or Smith machine at about waist height. Lie under it and take a firm hold with one hand, with your other arm across your stomach or out to the side.",
+    "Walk your feet forward until your body is in one straight line from head to heels, with your arm straight.",
+    "Pull your chest toward your hand, driving the elbow back, and let your body turn a little toward the free side.",
+    "Lower under control until your arm is straight, repeat, then switch arms."
+   ]
+  },
+  {
+   "id": "Single-Leg_Lying_Leg_Curl",
+   "name": "Single-Leg Lying Leg Curl",
+   "force": "pull",
+   "level": "beginner",
+   "mechanic": "isolation",
+   "equipment": "machine",
+   "primary": [
+    "hamstrings"
+   ],
+   "secondary": [
+    "calves"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Lie face down on a leg curl machine with the pad just above your heels and your knees just past the edge of the bench.",
+    "Hold the handles and keep your hips pressed down. Hook one leg under the pad and keep the other leg resting or off the pad.",
+    "Curl your working heel toward your glutes as far as you can without your hips lifting.",
+    "Lower slowly until your leg is nearly straight, repeat, then switch legs."
+   ]
+  },
+  {
+   "id": "Single-Leg_Seated_Leg_Curl",
+   "name": "Single-Leg Seated Leg Curl",
+   "force": "pull",
+   "level": "beginner",
+   "mechanic": "isolation",
+   "equipment": "machine",
+   "primary": [
+    "hamstrings"
+   ],
+   "secondary": [
+    "calves"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Sit in a seated leg curl machine with your back against the pad and the thigh pad snug on your legs; the pad rests on the back of your lower leg.",
+    "Hold the handles and sit tall. Hook one leg under the roller and let the other rest.",
+    "Pull your working heel down and back as far as you can.",
+    "Let it come up slowly until your leg is nearly straight, repeat, then switch legs."
+   ]
+  },
+  {
+   "id": "Single-Leg_Standing_Calf_Raise",
+   "name": "Single-Leg Standing Calf Raise",
+   "force": "push",
+   "level": "beginner",
+   "mechanic": "isolation",
+   "equipment": "body only",
+   "primary": [
+    "calves"
+   ],
+   "secondary": [],
+   "category": "strength",
+   "instructions": [
+    "Stand on the edge of a step or a block on one foot, holding a wall or rail for balance, with your other foot lifted behind you.",
+    "Lower your heel as far below the step as you comfortably can to stretch your calf.",
+    "Push up onto the ball of your foot as high as you can, pausing for a second at the top.",
+    "Lower slowly to the stretched position, repeat, then switch legs."
+   ]
+  },
+  {
+   "id": "Single-Leg_Seated_Calf_Raise",
+   "name": "Single-Leg Seated Calf Raise",
+   "force": "push",
+   "level": "beginner",
+   "mechanic": "isolation",
+   "equipment": "machine",
+   "primary": [
+    "calves"
+   ],
+   "secondary": [],
+   "category": "strength",
+   "instructions": [
+    "Sit at a seated calf raise machine and set the pad over the lower part of one thigh, with the ball of that foot on the platform and the other foot resting on the floor.",
+    "Release the safety and lower your heel as far as you comfortably can for a stretch.",
+    "Push through the ball of your foot to lift your heel as high as you can, pausing for a second.",
+    "Lower slowly, repeat, then switch legs."
+   ]
+  },
+  {
+   "id": "Single-Leg_Dumbbell_Calf_Raise",
+   "name": "Single-Leg Dumbbell Calf Raise",
+   "force": "push",
+   "level": "beginner",
+   "mechanic": "isolation",
+   "equipment": "dumbbell",
+   "primary": [
+    "calves"
+   ],
+   "secondary": [],
+   "category": "strength",
+   "instructions": [
+    "Stand on the edge of a step on one foot with a dumbbell in the hand on that same side, and hold a wall with your other hand.",
+    "Lift your other foot behind you and lower your heel below the step for a stretch.",
+    "Push up onto the ball of your foot as high as you can and pause.",
+    "Lower slowly, repeat, then switch legs and hands."
+   ]
+  },
+  {
+   "id": "Single-Leg_Romanian_Deadlift",
+   "name": "Single-Leg Romanian Deadlift",
+   "force": "pull",
+   "level": "intermediate",
+   "mechanic": "compound",
+   "equipment": "dumbbell",
+   "primary": [
+    "hamstrings"
+   ],
+   "secondary": [
+    "glutes",
+    "lower back"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Stand on one foot with a dumbbell in the hand on the opposite side, or in both hands, and a soft bend in the standing knee.",
+    "Hinge at the hip, pushing your free leg straight back for balance and lowering the dumbbell down your standing leg.",
+    "Lower until your torso is close to parallel with the floor or until you feel a stretch in the standing hamstring, keeping your back flat.",
+    "Push your hips forward to stand back up, repeat, then switch legs."
+   ]
+  },
+  {
+   "id": "Single-Leg_Hip_Thrust",
+   "name": "Single-Leg Hip Thrust",
+   "force": "push",
+   "level": "intermediate",
+   "mechanic": "compound",
+   "equipment": "body only",
+   "primary": [
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Sit on the floor with your upper back against the edge of a bench and one foot flat on the floor, the other leg lifted with the knee bent or straight.",
+    "Roll your hips down toward the floor with your chin tucked.",
+    "Drive through the heel of your working foot to lift your hips until your body is in a straight line from shoulders to knee.",
+    "Squeeze your glute at the top, lower slowly, repeat, then switch legs."
+   ]
+  },
+  {
+   "id": "Single-Leg_Back_Extension",
+   "name": "Single-Leg Back Extension",
+   "force": "pull",
+   "level": "intermediate",
+   "mechanic": "isolation",
+   "equipment": "body only",
+   "primary": [
+    "lower back"
+   ],
+   "secondary": [
+    "glutes",
+    "hamstrings"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Set up on a back extension bench with the pad against your upper thighs and cross one foot behind the other heel, or lift one leg free.",
+    "Keep your back flat and your arms crossed on your chest.",
+    "Lower your torso toward the floor by bending at the hips until you feel a stretch in the hamstring of the working leg.",
+    "Lift back up until your body is in a straight line, without arching your lower back at the top, then repeat and switch legs."
+   ]
+  },
+  {
+   "id": "Dumbbell_Bulgarian_Split_Squat",
+   "name": "Dumbbell Bulgarian Split Squat",
+   "force": "push",
+   "level": "intermediate",
+   "mechanic": "compound",
+   "equipment": "dumbbell",
+   "primary": [
+    "quadriceps"
+   ],
+   "secondary": [
+    "glutes",
+    "hamstrings"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Hold a dumbbell in each hand and stand about two feet in front of a bench, facing away from it. Place the top of one foot on the bench behind you.",
+    "Keep your chest tall and your front foot flat, with your weight on the front heel and midfoot.",
+    "Bend both knees and lower until your front thigh is about parallel with the floor, keeping your front knee in line with your toes.",
+    "Push through your front foot to stand, repeat, then switch legs."
+   ]
+  },
+  {
+   "id": "Dumbbell_Walking_Lunge",
+   "name": "Dumbbell Walking Lunge",
+   "force": "push",
+   "level": "beginner",
+   "mechanic": "compound",
+   "equipment": "dumbbell",
+   "primary": [
+    "quadriceps"
+   ],
+   "secondary": [
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Stand tall with a dumbbell in each hand at your sides and your feet together, with room to walk forward.",
+    "Step forward with one foot and lower until both knees are bent to about 90 degrees, with your back knee just off the floor.",
+    "Push through your front foot to bring your back foot forward and step into the next lunge with the other leg.",
+    "Keep your torso upright and keep stepping, alternating legs, for the number of steps or reps you want."
+   ]
+  },
+  {
+   "id": "Pistol_Squat",
+   "name": "Pistol Squat",
+   "force": "push",
+   "level": "expert",
+   "mechanic": "compound",
+   "equipment": "body only",
+   "primary": [
+    "quadriceps"
+   ],
+   "secondary": [
+    "glutes",
+    "hamstrings",
+    "calves"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Stand on one leg with the other leg held out straight in front of you and your arms reaching forward for balance.",
+    "Sit back and down on the standing leg, keeping your heel flat and your free leg off the floor.",
+    "Lower as far as you can control, ideally until your hamstring touches your calf.",
+    "Drive through your whole foot to stand back up, repeat, then switch legs."
+   ]
+  },
+  {
+   "id": "Shrimp_Squat",
+   "name": "Shrimp Squat",
+   "force": "push",
+   "level": "expert",
+   "mechanic": "compound",
+   "equipment": "body only",
+   "primary": [
+    "quadriceps"
+   ],
+   "secondary": [
+    "glutes",
+    "hamstrings"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Stand on one leg and hold the other foot behind you with your hand on the same side, with your standing knee slightly bent.",
+    "Lower yourself straight down until the back knee lightly touches the floor behind the standing foot.",
+    "Keep your chest up and your standing heel flat.",
+    "Push through the standing foot to rise, repeat, then switch legs."
+   ]
+  },
+  {
+   "id": "Standing_Cable_Hip_Abduction",
+   "name": "Standing Cable Hip Abduction",
+   "force": "pull",
+   "level": "beginner",
+   "mechanic": "isolation",
+   "equipment": "cable",
+   "primary": [
+    "abductors"
+   ],
+   "secondary": [
+    "glutes"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Clip an ankle cuff to the ankle farthest from the stack and attach it to a low pulley. Stand side-on to the stack and hold a support.",
+    "Stand tall on the leg nearest the stack with a soft knee bend, and let the working leg cross in front of the standing leg.",
+    "Lift the working leg out to the side, keeping your toes pointing forward and your hips square.",
+    "Lower slowly across the front of the standing leg, repeat, then switch sides."
+   ]
+  },
+  {
+   "id": "Staggered-Hand_Push-Up",
+   "name": "Staggered-Hand Push-Up",
+   "force": "push",
+   "level": "intermediate",
+   "mechanic": "compound",
+   "equipment": "body only",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "shoulders",
+    "triceps"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Start in a high plank with one hand under your chest and the other hand about a hand-length further forward, feet a little wider than hip width.",
+    "Keep your body in one straight line and your elbows about 45 degrees from your body.",
+    "Lower your chest toward the floor until your chest is about a fist from it.",
+    "Push back up to straight arms. Do half the reps, then swap which hand is forward and do the rest."
+   ]
+  },
+  {
+   "id": "Spiderman_Push-Up",
+   "name": "Spiderman Push-Up",
+   "force": "push",
+   "level": "intermediate",
+   "mechanic": "compound",
+   "equipment": "body only",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "shoulders",
+    "triceps",
+    "abdominals"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Start in a high plank with your hands slightly wider than your shoulders and your body in one straight line.",
+    "As you lower your chest toward the floor, lift one foot off the floor and bring that knee up toward the elbow on the same side.",
+    "Hold your hips level and do not let your knee touch the floor.",
+    "Push back up while your leg returns, then repeat on the other side."
+   ]
+  },
+  {
+   "id": "Pseudo_Planche_Push-Up",
+   "name": "Pseudo Planche Push-Up",
+   "force": "push",
+   "level": "expert",
+   "mechanic": "compound",
+   "equipment": "body only",
+   "primary": [
+    "shoulders"
+   ],
+   "secondary": [
+    "chest",
+    "triceps",
+    "abdominals"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Start in a high plank with your hands turned out slightly and placed lower, beside your hips or lower chest, rather than under your shoulders.",
+    "Lean your body forward so your shoulders are well in front of your hands and your toes are light on the floor.",
+    "Keep your body in one hard straight line and lower your chest toward the floor with your elbows close to your sides.",
+    "Push back up while keeping the forward lean, and repeat."
+   ]
+  },
+  {
+   "id": "One-Arm_Incline_Push-Up",
+   "name": "One-Arm Incline Push-Up",
+   "force": "push",
+   "level": "intermediate",
+   "mechanic": "compound",
+   "equipment": "body only",
+   "primary": [
+    "chest"
+   ],
+   "secondary": [
+    "shoulders",
+    "triceps",
+    "abdominals"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Place one hand on a bench, rail or table edge and walk your feet back until your body is in a straight line. Spread your feet wide for balance and keep your other hand behind your back or on your hip.",
+    "Brace your stomach and squeeze your glutes so your hips do not drop or twist.",
+    "Bend your elbow and lower your chest toward the bench until your chest is about a hand from it.",
+    "Push back up to a straight arm, repeat, then switch arms."
+   ]
+  },
+  {
+   "id": "Commando_Pull-Up",
+   "name": "Commando Pull-Up",
+   "force": "pull",
+   "level": "intermediate",
+   "mechanic": "compound",
+   "equipment": "body only",
+   "primary": [
+    "lats"
+   ],
+   "secondary": [
+    "biceps",
+    "middle back",
+    "forearms"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Hang from a bar with one hand in front of the other, both palms facing you or one palm facing toward you and one away, with the bar running along the side of your body.",
+    "Pull yourself up until your head passes the bar on one side of it, with your chest toward the bar.",
+    "Lower under control to a full hang.",
+    "On the next rep pass your head to the other side, or switch hands halfway through the set."
+   ]
+  },
+  {
+   "id": "Archer_Pull-Up",
+   "name": "Archer Pull-Up",
+   "force": "pull",
+   "level": "expert",
+   "mechanic": "compound",
+   "equipment": "body only",
+   "primary": [
+    "lats"
+   ],
+   "secondary": [
+    "biceps",
+    "middle back",
+    "forearms"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Hang from a bar with a wide grip, palms facing away, and your body straight.",
+    "Pull yourself up toward one hand, bending that elbow and keeping the other arm straight out to the side.",
+    "Pull until your chin is level with that hand, then lower under control to the start.",
+    "Repeat toward the other hand. Do equal reps to each side."
+   ]
+  },
+  {
+   "id": "Typewriter_Pull-Up",
+   "name": "Typewriter Pull-Up",
+   "force": "pull",
+   "level": "expert",
+   "mechanic": "compound",
+   "equipment": "body only",
+   "primary": [
+    "lats"
+   ],
+   "secondary": [
+    "biceps",
+    "middle back",
+    "forearms"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Hang from a bar with a wide grip, palms facing away, and pull yourself up until your chin is above the bar.",
+    "Staying at the top, shift your body sideways toward one hand by bending that elbow and straightening the other.",
+    "Slide across to the other hand, keeping your chin over the bar.",
+    "Return to the middle and lower under control to a full hang."
+   ]
+  },
+  {
+   "id": "Towel_Pull-Up",
+   "name": "Towel Pull-Up",
+   "force": "pull",
+   "level": "intermediate",
+   "mechanic": "compound",
+   "equipment": "body only",
+   "primary": [
+    "lats"
+   ],
+   "secondary": [
+    "forearms",
+    "biceps",
+    "middle back"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Drape a long towel or two towels over a pull-up bar and hold one end in each hand, with your hands at about shoulder width.",
+    "Hang with your arms straight and your body still.",
+    "Pull yourself up until your chin is above your hands, leading with your elbows.",
+    "Lower under control to a full hang, repeat."
+   ]
+  },
+  {
+   "id": "L-Sit_Pull-Up",
+   "name": "L-Sit Pull-Up",
+   "force": "pull",
+   "level": "expert",
+   "mechanic": "compound",
+   "equipment": "body only",
+   "primary": [
+    "lats"
+   ],
+   "secondary": [
+    "abdominals",
+    "biceps",
+    "middle back"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Hang from a bar with your palms facing away, then lift your straight legs in front of you until they are about parallel to the floor.",
+    "Keep your legs together and straight, toes pointed.",
+    "Pull yourself up until your chin is above the bar, without letting your legs drop.",
+    "Lower under control to a full hang with your legs still up, repeat."
+   ]
+  },
+  {
+   "id": "Hollow_Body_Hold",
+   "name": "Hollow Body Hold",
+   "force": "static",
+   "level": "intermediate",
+   "mechanic": "isolation",
+   "equipment": "body only",
+   "primary": [
+    "abdominals"
+   ],
+   "secondary": [],
+   "category": "strength",
+   "instructions": [
+    "Lie on your back with your arms by your ears and your legs straight together.",
+    "Press your lower back into the floor, then lift your shoulders and your straight legs a few inches off the floor.",
+    "Keep your lower back pressed down and your body in a shallow banana shape.",
+    "Hold the position for the time you planned, breathing steadily, then lower with control."
+   ]
+  },
+  {
+   "id": "L-Sit",
+   "name": "L-Sit",
+   "force": "static",
+   "level": "expert",
+   "mechanic": "isolation",
+   "equipment": "body only",
+   "primary": [
+    "abdominals"
+   ],
+   "secondary": [
+    "triceps",
+    "shoulders",
+    "quadriceps"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Sit between two parallel bars, dip bars or on two sturdy blocks, with your hands beside your hips and your arms straight.",
+    "Press down hard through your hands, lifting your hips and legs off the floor so your shoulders push away from your ears.",
+    "Hold your legs straight out in front of you, about parallel to the floor, with your toes pointed.",
+    "Hold the position for the time you planned, then lower with control."
+   ]
+  },
+  {
+   "id": "Dragon_Flag",
+   "name": "Dragon Flag",
+   "force": "pull",
+   "level": "expert",
+   "mechanic": "compound",
+   "equipment": "body only",
+   "primary": [
+    "abdominals"
+   ],
+   "secondary": [
+    "lower back",
+    "shoulders"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Lie on your back on a bench and reach behind your head to grip the bench edge, with your upper back and shoulders on the bench.",
+    "Lift your legs and hips up so your body is straight and your weight sits on your upper back.",
+    "Keep your body straight like a plank and lower it slowly toward the bench, without letting your hips bend.",
+    "Stop just before your back touches, then raise your body back up, or bend your knees if you must."
+   ]
+  },
+  {
+   "id": "Bird_Dog",
+   "name": "Bird Dog",
+   "force": "static",
+   "level": "beginner",
+   "mechanic": "isolation",
+   "equipment": "body only",
+   "primary": [
+    "lower back"
+   ],
+   "secondary": [
+    "glutes",
+    "abdominals",
+    "shoulders"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Start on your hands and knees with your hands under your shoulders and your knees under your hips, and your back flat.",
+    "Brace your stomach, then reach one arm forward and the opposite leg straight back until both are in line with your body.",
+    "Keep your hips and shoulders level and do not let your lower back sag.",
+    "Hold for a moment, return under control, then switch to the other arm and leg."
+   ]
+  },
+  {
+   "id": "Hanging_Single-Leg_Raise",
+   "name": "Hanging Single-Leg Raise",
+   "force": "pull",
+   "level": "intermediate",
+   "mechanic": "isolation",
+   "equipment": "body only",
+   "primary": [
+    "abdominals"
+   ],
+   "secondary": [
+    "quadriceps",
+    "forearms"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Hang from a pull-up bar with your arms straight and your body still.",
+    "Brace your stomach and tuck your pelvis slightly, then raise one straight leg in front of you as high as you can.",
+    "Keep the other leg hanging and do not swing.",
+    "Lower the leg slowly, then raise the other. One leg each counts as one rep."
+   ]
+  },
+  {
+   "id": "Handstand_Hold_(Wall)",
+   "name": "Handstand Hold (Wall)",
+   "force": "static",
+   "level": "expert",
+   "mechanic": "compound",
+   "equipment": "body only",
+   "primary": [
+    "shoulders"
+   ],
+   "secondary": [
+    "triceps",
+    "abdominals",
+    "traps"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Place your hands on the floor about shoulder width apart, about a foot from a wall, with your fingers spread and pointing at the wall.",
+    "Kick up one leg at a time until your heels rest on the wall, with your arms straight and your head between your arms.",
+    "Push the floor away, pushing your shoulders up toward your ears, and squeeze your stomach and glutes so your body is in a straight line.",
+    "Hold for the time you planned, then come down one leg at a time with control."
+   ]
+  },
+  {
+   "id": "Tuck_Front_Lever_Hold",
+   "name": "Tuck Front Lever Hold",
+   "force": "static",
+   "level": "expert",
+   "mechanic": "compound",
+   "equipment": "body only",
+   "primary": [
+    "lats"
+   ],
+   "secondary": [
+    "abdominals",
+    "middle back",
+    "shoulders"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Hang from a bar with your arms straight and your hands shoulder width apart, palms facing away.",
+    "Pull your shoulders down, lift your knees to your chest and lean back, raising your hips until your back is flat and level with the floor.",
+    "Keep your arms straight and your knees tucked tight to your chest.",
+    "Hold for the time you planned, then lower with control."
+   ]
+  },
+  {
+   "id": "Suitcase_Carry",
+   "name": "Suitcase Carry",
+   "force": "pull",
+   "level": "beginner",
+   "mechanic": "compound",
+   "equipment": "dumbbell",
+   "primary": [
+    "abdominals"
+   ],
+   "secondary": [
+    "forearms",
+    "traps",
+    "glutes"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Stand tall with a heavy dumbbell or kettlebell in one hand beside your thigh, as if carrying a suitcase.",
+    "Brace your stomach and keep your shoulders level; do not lean away from the weight.",
+    "Walk forward in a straight line with short, steady steps for the distance or time you planned.",
+    "Set the weight down, switch hands and walk back."
+   ]
+  },
+  {
+   "id": "Single-Arm_Overhead_Carry",
+   "name": "Single-Arm Overhead Carry",
+   "force": "pull",
+   "level": "intermediate",
+   "mechanic": "compound",
+   "equipment": "kettlebells",
+   "primary": [
+    "shoulders"
+   ],
+   "secondary": [
+    "abdominals",
+    "triceps",
+    "traps"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Press a kettlebell or dumbbell overhead with one arm until your elbow is locked and the weight is over your shoulder, with your other arm out for balance.",
+    "Keep your ribs down and your shoulder pulled down away from your ear.",
+    "Walk forward in a straight line with short, steady steps for the distance or time you planned.",
+    "Lower the weight with control, switch arms and walk back."
+   ]
+  },
+  {
+   "id": "Toes-Out_Calf_Raise",
+   "name": "Toes-Out Calf Raise",
+   "force": "push",
+   "level": "beginner",
+   "mechanic": "isolation",
+   "equipment": "body only",
+   "primary": [
+    "calves"
+   ],
+   "secondary": [],
+   "category": "strength",
+   "instructions": [
+    "Stand on the edge of a step with the balls of your feet on it and your heels hanging off, with your toes turned out about 30 degrees. Hold a rail for balance.",
+    "Lower your heels as far as you comfortably can for a stretch.",
+    "Push up onto the balls of your feet as high as you can and pause.",
+    "Lower slowly back to the stretched position and repeat for your reps."
+   ]
+  },
+  {
+   "id": "Toes-In_Calf_Raise",
+   "name": "Toes-In Calf Raise",
+   "force": "push",
+   "level": "beginner",
+   "mechanic": "isolation",
+   "equipment": "body only",
+   "primary": [
+    "calves"
+   ],
+   "secondary": [],
+   "category": "strength",
+   "instructions": [
+    "Stand on the edge of a step with the balls of your feet on it and your heels hanging off, with your toes turned slightly inward. Hold a rail for balance.",
+    "Lower your heels as far as you comfortably can for a stretch.",
+    "Push up onto the balls of your feet as high as you can and pause.",
+    "Lower slowly back to the stretched position and repeat for your reps."
+   ]
+  },
+  {
+   "id": "High-Foot_Leg_Press",
+   "name": "High-Foot Leg Press",
+   "force": "push",
+   "level": "beginner",
+   "mechanic": "compound",
+   "equipment": "machine",
+   "primary": [
+    "glutes"
+   ],
+   "secondary": [
+    "hamstrings",
+    "quadriceps"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Sit in a leg press with your back and hips flat against the pad and place your feet high on the platform, about shoulder width apart.",
+    "Release the safety and lower the platform until your knees are bent to about 90 degrees or until your hips are about to lift.",
+    "Push through your whole foot, especially your heels, until your legs are nearly straight, without locking your knees.",
+    "Lower under control and repeat."
+   ]
+  },
+  {
+   "id": "Low-Foot_Leg_Press",
+   "name": "Low-Foot Leg Press",
+   "force": "push",
+   "level": "beginner",
+   "mechanic": "compound",
+   "equipment": "machine",
+   "primary": [
+    "quadriceps"
+   ],
+   "secondary": [
+    "glutes",
+    "hamstrings"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Sit in a leg press with your back and hips flat against the pad and place your feet low on the platform, about shoulder width apart, with your heels still on it.",
+    "Release the safety and lower the platform until your knees are bent to about 90 degrees.",
+    "Push through your whole foot until your legs are nearly straight, without locking your knees.",
+    "Lower under control and repeat."
+   ]
+  },
+  {
+   "id": "Wide-Stance_Leg_Press",
+   "name": "Wide-Stance Leg Press",
+   "force": "push",
+   "level": "beginner",
+   "mechanic": "compound",
+   "equipment": "machine",
+   "primary": [
+    "quadriceps"
+   ],
+   "secondary": [
+    "glutes",
+    "adductors"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Sit in a leg press with your back and hips flat against the pad and place your feet wide on the platform, with your toes turned out slightly.",
+    "Release the safety and lower the platform under control, with your knees tracking over your toes.",
+    "Push through your whole foot until your legs are nearly straight, without locking your knees.",
+    "Lower under control and repeat."
+   ]
+  },
+  {
+   "id": "Single-Arm_Machine_High_Row",
+   "name": "Single-Arm Machine High Row",
+   "force": "pull",
+   "level": "beginner",
+   "mechanic": "compound",
+   "equipment": "machine",
+   "primary": [
+    "lats"
+   ],
+   "secondary": [
+    "middle back",
+    "biceps"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Sit at a high row machine with your chest on the pad and the seat set so the handle starts level with or above your shoulder.",
+    "Take one handle only, reach forward with your shoulder blade relaxed, and keep your other hand on the pad.",
+    "Pull your elbow down and back toward your hip until your hand is beside your ribs.",
+    "Return slowly until your arm is straight, repeat, then switch arms."
+   ]
+  },
+  {
+   "id": "Single-Arm_Machine_Lat_Pulldown",
+   "name": "Single-Arm Machine Lat Pulldown",
+   "force": "pull",
+   "level": "beginner",
+   "mechanic": "compound",
+   "equipment": "machine",
+   "primary": [
+    "lats"
+   ],
+   "secondary": [
+    "biceps",
+    "middle back"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Sit at a pulldown machine or a plate-loaded pulldown with your thighs held under the pad and the handle in one hand, with your arm reaching up.",
+    "Keep your chest tall and your other hand on your thigh or the frame.",
+    "Pull your elbow down and in toward your side until your hand is beside your shoulder.",
+    "Let your arm rise slowly until it is straight and your lat is stretched, repeat, then switch arms."
+   ]
+  },
+  {
+   "id": "One-Arm_Machine_Triceps_Extension",
+   "name": "One-Arm Machine Triceps Extension",
+   "force": "push",
+   "level": "beginner",
+   "mechanic": "isolation",
+   "equipment": "machine",
+   "primary": [
+    "triceps"
+   ],
+   "secondary": [],
+   "category": "strength",
+   "instructions": [
+    "Sit at a triceps extension machine and adjust the seat so your upper arm rests on the pad with your elbow in line with the machine's pivot.",
+    "Take one handle with that hand and rest your other hand on your lap.",
+    "Straighten your elbow until your arm is nearly straight, squeezing your triceps.",
+    "Return slowly until your elbow is bent to about 90 degrees, repeat, then switch arms."
+   ]
+  },
+  {
+   "id": "One-Arm_Machine_Biceps_Curl",
+   "name": "One-Arm Machine Biceps Curl",
+   "force": "pull",
+   "level": "beginner",
+   "mechanic": "isolation",
+   "equipment": "machine",
+   "primary": [
+    "biceps"
+   ],
+   "secondary": [],
+   "category": "strength",
+   "instructions": [
+    "Sit at a biceps curl machine and adjust the seat so your upper arm rests on the pad with your elbow in line with the machine's pivot.",
+    "Take one handle with your palm facing up and rest your other hand on your lap.",
+    "Curl the handle up toward your shoulder without lifting your elbow off the pad.",
+    "Lower slowly until your arm is nearly straight, repeat, then switch arms."
+   ]
+  },
+  {
+   "id": "Single-Arm_Band_Row",
+   "name": "Single-Arm Band Row",
+   "force": "pull",
+   "level": "beginner",
+   "mechanic": "compound",
+   "equipment": "bands",
+   "primary": [
+    "middle back"
+   ],
+   "secondary": [
+    "lats",
+    "biceps"
+   ],
+   "category": "strength",
+   "instructions": [
+    "Anchor a resistance band around a sturdy post or door anchor at about chest height and hold one end in one hand, standing back until the band is taut.",
+    "Stand tall with a staggered stance and your free hand on your hip.",
+    "Pull your elbow back along your side until your hand is beside your ribs, squeezing your shoulder blade toward your spine.",
+    "Let your arm reach forward again under control, repeat, then switch arms."
+   ]
+  }
+ ],
+ "extras": {
+  "Archer_Push-Up": {
+   "tips": [
+    "Keep your hips level and do not twist. If it is too hard, keep a slight bend in the straight arm or put your hands on a bench."
+   ],
+   "variationOf": [
+    "Pushups"
+   ],
+   "desc": "Wide push-up where one arm stays straight.",
+   "aliases": [
+    "Archer pushup"
+   ]
+  },
+  "Pike_Push-Up": {
+   "tips": [
+    "The closer your feet are to your hands, the more your shoulders work. Raise your feet on a bench to make it harder."
+   ],
+   "variationOf": [
+    "Pushups"
+   ],
+   "desc": "Push-up with the hips high, like an overhead press.",
+   "aliases": [
+    "Pike press"
+   ]
+  },
+  "Wide-Grip_Pull-Up": {
+   "tips": [
+    "Pull to the front of your body, not behind your neck. A band or an assisted machine makes it easier."
+   ],
+   "variationOf": [
+    "Pullups"
+   ],
+   "desc": "Pull-up with the hands wider than the shoulders.",
+   "aliases": [
+    "Wide pull-up",
+    "Wide overhand pull-up"
+   ]
+  },
+  "Wide-Grip_Seated_Cable_Row": {
+   "tips": [
+    "Keep your torso still. If you have to lean back to move the weight, use less."
+   ],
+   "variationOf": [
+    "Seated Cable Rows"
+   ],
+   "desc": "Seated cable row with a wide, palms-down grip.",
+   "aliases": [
+    "Wide cable row"
+   ]
+  },
+  "Wide-Grip_Bent-Over_Barbell_Row": {
+   "tips": [
+    "Keep your back flat throughout. Use less weight than with a shoulder-width row."
+   ],
+   "variationOf": [
+    "Bent Over Barbell Row"
+   ],
+   "desc": "Barbell row with the hands wide and the elbows out.",
+   "aliases": [
+    "Wide barbell row",
+    "Wide overhand row"
+   ]
+  },
+  "Pendlay_Row": {
+   "tips": [
+    "Every rep starts from a dead stop on the floor, so you cannot bounce the bar off your legs. Do not let your hips rise as you pull."
+   ],
+   "variationOf": [
+    "Bent Over Barbell Row"
+   ],
+   "desc": "Barbell row where each rep starts from the floor.",
+   "aliases": [
+    "Dead-stop row",
+    "Barbell row from the floor"
+   ]
+  },
+  "Heel-Elevated_Goblet_Squat": {
+   "tips": [
+    "Raising your heels lets your knees travel further forward while you stay upright. Use a firm surface that will not slide."
+   ],
+   "variationOf": [
+    "Goblet Squat"
+   ],
+   "desc": "Goblet squat with the heels raised on small plates.",
+   "aliases": [
+    "Heels-up squat",
+    "Elevated-heel squat"
+   ]
+  },
+  "Low-Bar_Barbell_Squat": {
+   "tips": [
+    "Use the safety bars in the rack. A low bar needs good shoulder and wrist flexibility. If it hurts, use a high-bar squat."
+   ],
+   "variationOf": [
+    "Barbell Full Squat"
+   ],
+   "desc": "Back squat with the bar low on the shoulders.",
+   "aliases": [
+    "Low-bar back squat",
+    "Powerlifting squat"
+   ]
+  },
+  "Pause_Barbell_Squat": {
+   "tips": [
+    "Use less weight than in a normal squat. Keep your chest up during the pause."
+   ],
+   "variationOf": [
+    "Barbell Squat"
+   ],
+   "desc": "Back squat with a pause at the bottom.",
+   "aliases": [
+    "Paused squat",
+    "Pause squat"
+   ]
+  },
+  "Single-Leg_Press": {
+   "tips": [
+    "Use much less weight than with two legs. Do the same number of reps on each side."
+   ],
+   "variationOf": [
+    "Leg Press"
+   ],
+   "desc": "Leg press with one leg at a time.",
+   "aliases": [
+    "One-leg press"
+   ]
+  },
+  "Lateral_Lunge": {
+   "tips": [
+    "Keep your chest up and your bent knee in line with your toes. Hold a dumbbell or kettlebell at your chest to make it harder."
+   ],
+   "variationOf": [
+    "Dumbbell Lunges"
+   ],
+   "desc": "Lunge to the side instead of forward.",
+   "aliases": [
+    "Side lunge"
+   ]
+  },
+  "Curtsy_Lunge": {
+   "tips": [
+    "Keep your front knee in line with your toes. Take a smaller step if your balance wobbles."
+   ],
+   "variationOf": [
+    "Dumbbell Rear Lunge"
+   ],
+   "desc": "Reverse lunge where the foot crosses behind the other leg.",
+   "aliases": [
+    "Curtsey lunge"
+   ]
+  },
+  "Cossack_Squat": {
+   "tips": [
+    "This needs good hip flexibility. Hold on to something at first, or only go as deep as is comfortable."
+   ],
+   "variationOf": [
+    "Barbell Side Split Squat"
+   ],
+   "desc": "A deep sideways squat on one leg at a time.",
+   "aliases": [
+    "Side-to-side squat",
+    "Lateral squat"
+   ]
+  },
+  "Bulgarian_Split_Squat": {
+   "tips": [
+    "Find your distance without weight first. If your front knee goes far past your toes, move your front foot further forward."
+   ],
+   "variationOf": [
+    "Dumbbell Lunges"
+   ],
+   "desc": "Split squat with the back foot raised on a bench.",
+   "aliases": [
+    "Rear-foot-elevated split squat",
+    "RFESS"
+   ]
+  },
+  "Neutral-Grip_Dumbbell_Shoulder_Press": {
+   "tips": [
+    "Keep your ribs down and do not arch your lower back. If your shoulders feel better with your palms facing each other than facing forward, this is a useful swap."
+   ],
+   "variationOf": [
+    "Dumbbell Shoulder Press"
+   ],
+   "desc": "Dumbbell shoulder press with the palms facing each other.",
+   "aliases": [
+    "Hammer-grip shoulder press",
+    "Palms-facing dumbbell press"
+   ]
+  },
+  "Cable_High-to-Low_Fly": {
+   "tips": [
+    "Think of hugging a big barrel downward. If your shoulders roll forward at the end, stop the hands a little sooner and keep your chest tall."
+   ],
+   "variationOf": [
+    "Cable Crossover"
+   ],
+   "desc": "Cable fly with the pulleys set high, so the hands travel down and in; a common way to put more work on the lower chest.",
+   "aliases": [
+    "high to low cable fly",
+    "high to low cable flye",
+    "high to low cable flyes",
+    "high cable fly",
+    "high pulley cable fly",
+    "downward cable fly",
+    "cable fly high to low",
+    "cable crossover high to low"
+   ]
+  },
+  "Single-Arm_Cable_High-to-Low_Fly": {
+   "tips": [
+    "Keep your ribs still. If your body turns with the cable, the weight is too heavy for this exercise."
+   ],
+   "variationOf": [
+    "Cable High-to-Low Fly"
+   ],
+   "desc": "One arm at a time, high pulley, hand sweeping down and across the body.",
+   "aliases": [
+    "single hand high to low cable fly",
+    "one arm high to low cable fly",
+    "one hand high to low cable fly",
+    "single arm cable fly high to low",
+    "unilateral cable fly"
+   ]
+  },
+  "Standing_Cable_Fly": {
+   "tips": [
+    "The pulleys are level with your chest, so the hands meet straight in front of you. Keep the elbow bend fixed; it is a fly, not a press."
+   ],
+   "variationOf": [
+    "Flat Bench Cable Flyes"
+   ],
+   "desc": "Cable fly with the pulleys at chest height, so the hands travel straight across.",
+   "aliases": [
+    "mid cable fly",
+    "mid pulley cable fly",
+    "straight cable fly",
+    "cable fly chest height",
+    "standing cable flye",
+    "cable chest fly standing"
+   ]
+  },
+  "Single-Arm_Cable_Low-to-High_Fly": {
+   "tips": [
+    "Stop when your hand is about eye level. Going higher shifts the work onto your shoulder and upper back."
+   ],
+   "variationOf": [
+    "Low Cable Crossover"
+   ],
+   "desc": "One arm at a time, low pulley, hand sweeping up and across the body.",
+   "aliases": [
+    "single hand low to high cable fly",
+    "one arm low to high cable fly",
+    "one hand low to high cable fly",
+    "single arm cable fly low to high",
+    "low to high single arm cable crossover"
+   ]
+  },
+  "Single-Arm_Cable_Chest_Press": {
+   "tips": [
+    "The hard part is not turning: the cable tries to rotate you. Keep your ribs down and your hips still."
+   ],
+   "variationOf": [
+    "Standing Cable Chest Press"
+   ],
+   "desc": "One-arm standing press on a cable; the core works to stop the body twisting.",
+   "aliases": [
+    "single hand cable chest press",
+    "one arm cable chest press",
+    "one hand cable press",
+    "unilateral cable press",
+    "single arm cable press"
+   ]
+  },
+  "One-Arm_Incline_Dumbbell_Press": {
+   "tips": [
+    "Use a lighter weight than your two-arm incline press. Your core has to keep you from rolling toward the free side."
+   ],
+   "variationOf": [
+    "Incline Dumbbell Press"
+   ],
+   "desc": "Incline press with one dumbbell at a time.",
+   "aliases": [
+    "single arm incline dumbbell press",
+    "one hand incline dumbbell press",
+    "single hand incline press",
+    "unilateral incline press",
+    "incline one arm dumbbell bench"
+   ]
+  },
+  "One-Arm_Incline_Dumbbell_Flye": {
+   "tips": [
+    "Keep the elbow bend the same on the way down and up. If it straightens, the weight is too heavy for your shoulder."
+   ],
+   "variationOf": [
+    "Incline Dumbbell Flyes"
+   ],
+   "desc": "Incline dumbbell fly with one arm at a time.",
+   "aliases": [
+    "single arm incline dumbbell fly",
+    "one hand incline fly",
+    "single hand incline flye",
+    "one arm incline fly"
+   ]
+  },
+  "Single-Arm_Machine_Chest_Press": {
+   "tips": [
+    "Use the same seat height for both arms so the two sides can be compared fairly."
+   ],
+   "variationOf": [
+    "Machine Bench Press"
+   ],
+   "desc": "Machine chest press with one arm at a time, to see and fix differences between sides.",
+   "aliases": [
+    "one arm chest press machine",
+    "single hand chest press machine",
+    "unilateral chest press",
+    "one arm machine press",
+    "single arm hammer strength press"
+   ]
+  },
+  "Single-Arm_Pec_Deck_Fly": {
+   "tips": [
+    "Do not let the weight stack pull your shoulder forward at the open position. Stop when your upper arm is in line with your body."
+   ],
+   "variationOf": [
+    "Butterfly"
+   ],
+   "desc": "Pec deck fly with one arm at a time.",
+   "aliases": [
+    "one arm pec deck",
+    "single arm butterfly",
+    "one arm machine fly",
+    "single hand pec deck",
+    "unilateral pec deck",
+    "one arm chest fly machine"
+   ]
+  },
+  "Single-Arm_Cable_Lateral_Raise": {
+   "tips": [
+    "Stand far enough from the stack that the cable already pulls a little at the bottom; that constant pull is the reason to use a cable here. Stop at shoulder height and do not shrug."
+   ],
+   "variationOf": [
+    "Cable Seated Lateral Raise"
+   ],
+   "desc": "Lateral raise with one arm on a low cable, so there is tension from the first inch.",
+   "aliases": [
+    "single hand cable lateral raise",
+    "single hand cable lateral raises",
+    "one arm cable lateral raise",
+    "one hand cable lateral raise",
+    "one arm cable side raise",
+    "single arm cable side raise",
+    "unilateral cable lateral raise",
+    "cable lateral raise one arm"
+   ]
+  },
+  "Single-Arm_Cable_Front_Raise": {
+   "tips": [
+    "Do not lean back to swing it up. If you must, the weight is too heavy."
+   ],
+   "variationOf": [
+    "Front Cable Raise"
+   ],
+   "desc": "Front raise with one arm on a low cable.",
+   "aliases": [
+    "single hand cable front raise",
+    "one arm cable front raise",
+    "one hand cable front raise",
+    "single arm front raise cable"
+   ]
+  },
+  "Single-Arm_Cable_Rear_Delt_Fly": {
+   "tips": [
+    "Keep your chest facing forward and your ribs down. The movement ends when the arm is in line with the shoulder, not behind the back."
+   ],
+   "variationOf": [
+    "Cable Rear Delt Fly"
+   ],
+   "desc": "Rear delt fly with one arm on a cable, working the back of the shoulder.",
+   "aliases": [
+    "single hand cable rear delt fly",
+    "one arm cable rear delt fly",
+    "one hand cable reverse fly",
+    "single arm cable reverse fly",
+    "unilateral cable rear delt fly",
+    "one arm cable reverse flye"
+   ]
+  },
+  "Single-Arm_Cable_Shoulder_Press": {
+   "tips": [
+    "Keep your ribs down as the arm goes overhead. If your lower back arches, lower the weight."
+   ],
+   "variationOf": [
+    "Alternating Cable Shoulder Press"
+   ],
+   "desc": "Overhead press with one arm on a cable.",
+   "aliases": [
+    "single hand cable shoulder press",
+    "one arm cable overhead press",
+    "one arm cable press overhead",
+    "single arm cable overhead press",
+    "unilateral cable shoulder press"
+   ]
+  },
+  "Single-Arm_Cable_Upright_Row": {
+   "tips": [
+    "Stop when your elbow reaches shoulder height. Going higher adds little and bothers some shoulders."
+   ],
+   "variationOf": [
+    "Upright Cable Row"
+   ],
+   "desc": "Upright row with one arm on a cable.",
+   "aliases": [
+    "single hand cable upright row",
+    "one arm cable upright row",
+    "one hand upright row cable",
+    "single arm upright row cable"
+   ]
+  },
+  "Single-Arm_Machine_Shoulder_Press": {
+   "tips": [
+    "If the machine twists you, use a lighter load and keep both feet planted."
+   ],
+   "variationOf": [
+    "Machine Shoulder (Military) Press"
+   ],
+   "desc": "Shoulder press machine with one arm at a time.",
+   "aliases": [
+    "one arm shoulder press machine",
+    "single hand shoulder press machine",
+    "unilateral shoulder press machine",
+    "one arm machine overhead press"
+   ]
+  },
+  "Single-Arm_Reverse_Machine_Fly": {
+   "tips": [
+    "Think of pushing the handle away with your elbow, not squeezing your shoulder blades together hard."
+   ],
+   "variationOf": [
+    "Reverse Machine Flyes"
+   ],
+   "desc": "Rear delt machine fly with one arm at a time.",
+   "aliases": [
+    "one arm reverse pec deck",
+    "single arm rear delt machine",
+    "one arm rear delt fly machine",
+    "single hand reverse fly machine"
+   ]
+  },
+  "One-Arm_Arnold_Press": {
+   "tips": [
+    "Make the turn smooth rather than fast. Sitting with a back support makes it easier to keep your lower back quiet."
+   ],
+   "variationOf": [
+    "Arnold Dumbbell Press"
+   ],
+   "desc": "Arnold press, one dumbbell and one arm at a time.",
+   "aliases": [
+    "single arm arnold press",
+    "one hand arnold press",
+    "single hand arnold press",
+    "unilateral arnold press"
+   ]
+  },
+  "Single-Arm_Landmine_Press": {
+   "tips": [
+    "The bar moves in an arc that is often kinder to the shoulder than a straight overhead press. Do not lean back to finish the rep."
+   ],
+   "variationOf": [
+    "Dumbbell Shoulder Press"
+   ],
+   "desc": "Press with one hand on the end of an angled barbell.",
+   "aliases": [
+    "landmine press",
+    "one arm landmine press",
+    "single hand landmine press",
+    "landmine shoulder press",
+    "one arm landmine shoulder press"
+   ]
+  },
+  "Single-Arm_Cable_Face_Pull": {
+   "tips": [
+    "Pull to your ear rather than your chest, and keep your shoulder down. Light weight and a slow pace work best."
+   ],
+   "variationOf": [
+    "Face Pull"
+   ],
+   "desc": "Face pull with one arm, for the back of the shoulder and upper back.",
+   "aliases": [
+    "single hand face pull",
+    "one arm face pull",
+    "one hand face pull",
+    "unilateral face pull",
+    "single arm cable face pull"
+   ]
+  },
+  "Single-Arm_Cable_Triceps_Pushdown": {
+   "tips": [
+    "Only your forearm should move. If your shoulder helps, drop the weight and keep your elbow glued to your side."
+   ],
+   "variationOf": [
+    "Triceps Pushdown"
+   ],
+   "desc": "Triceps pushdown with one hand at a time, so each arm does its own work.",
+   "aliases": [
+    "single hand triceps pushdown",
+    "single hand tricep pushdown",
+    "one hand tricep pushdown",
+    "one arm triceps pushdown",
+    "one arm tricep pushdown",
+    "single arm tricep pushdown",
+    "single arm pushdown",
+    "unilateral triceps pushdown",
+    "one hand pushdown"
+   ]
+  },
+  "Single-Arm_Reverse-Grip_Cable_Pushdown": {
+   "tips": [
+    "The underhand grip is harder on the wrist, so start light. Stop if your wrist or elbow complains."
+   ],
+   "variationOf": [
+    "Reverse Grip Triceps Pushdown"
+   ],
+   "desc": "Underhand grip pushdown, one arm at a time.",
+   "aliases": [
+    "single hand reverse grip pushdown",
+    "one arm reverse grip pushdown",
+    "underhand single arm pushdown",
+    "single arm supinated pushdown"
+   ]
+  },
+  "Single-Arm_Cable_Triceps_Kickback": {
+   "tips": [
+    "The upper arm stays still, only the forearm swings. The cable keeps the pull constant, unlike a dumbbell where the load fades at the bottom."
+   ],
+   "variationOf": [
+    "Tricep Dumbbell Kickback"
+   ],
+   "desc": "Triceps kickback on a low cable.",
+   "aliases": [
+    "single hand cable kickback",
+    "one arm cable triceps kickback",
+    "one hand tricep kickback cable",
+    "cable tricep kickback",
+    "single arm cable kickback triceps"
+   ]
+  },
+  "One-Arm_Dumbbell_Skullcrusher": {
+   "tips": [
+    "Keep your upper arm still. If the dumbbell drifts toward your face, move your hand wider or use a lighter weight."
+   ],
+   "variationOf": [
+    "Lying Dumbbell Tricep Extension"
+   ],
+   "desc": "Lying triceps extension with one dumbbell and one arm at a time.",
+   "aliases": [
+    "single arm dumbbell skull crusher",
+    "one hand skullcrusher",
+    "single hand lying triceps extension",
+    "unilateral skullcrusher",
+    "one arm lying triceps extension"
+   ]
+  },
+  "Cross-Body_Cable_Triceps_Extension": {
+   "tips": [
+    "Keep your upper arm still and the movement slow. It trains the triceps from a different arm position than the usual pushdown."
+   ],
+   "variationOf": [
+    "Cable One Arm Tricep Extension"
+   ],
+   "desc": "One-arm triceps extension with the arm across the body.",
+   "aliases": [
+    "cross body triceps extension",
+    "cross body cable pushdown",
+    "across body tricep extension",
+    "one arm cross body pushdown"
+   ]
+  },
+  "Single-Arm_Cable_Hammer_Curl": {
+   "tips": [
+    "Keep your elbow still at your side. The cable keeps the pull on the muscle at the bottom of the rep."
+   ],
+   "variationOf": [
+    "Cable Hammer Curls (Rope Attachment)"
+   ],
+   "desc": "Neutral-grip curl on a low cable, one arm at a time.",
+   "aliases": [
+    "one arm cable hammer curl",
+    "single hand cable hammer curl",
+    "one hand hammer curl cable",
+    "unilateral cable hammer curl"
+   ]
+  },
+  "Single-Arm_High_Cable_Curl": {
+   "tips": [
+    "Keep your upper arm still and level. This trains the biceps with the arm out to the side rather than at your side."
+   ],
+   "variationOf": [
+    "High Cable Curls"
+   ],
+   "desc": "Curl with the arm held out to the side on a high cable.",
+   "aliases": [
+    "single hand high cable curl",
+    "one arm high cable curl",
+    "one hand cable curl high",
+    "single arm overhead cable curl",
+    "one arm double biceps cable curl"
+   ]
+  },
+  "One-Arm_Cable_Preacher_Curl": {
+   "tips": [
+    "Stop just short of fully locking out at the bottom if you feel a pull in the front of your elbow."
+   ],
+   "variationOf": [
+    "Cable Preacher Curl"
+   ],
+   "desc": "Preacher curl on a cable with one arm at a time.",
+   "aliases": [
+    "single arm cable preacher curl",
+    "single hand cable preacher curl",
+    "one hand preacher curl cable",
+    "unilateral cable preacher curl"
+   ]
+  },
+  "One-Arm_Machine_Preacher_Curl": {
+   "tips": [
+    "Use the same seat height for both arms. Many people find one arm is weaker, so start with that arm."
+   ],
+   "variationOf": [
+    "Machine Preacher Curls"
+   ],
+   "desc": "Machine preacher curl, one arm at a time.",
+   "aliases": [
+    "single arm preacher curl machine",
+    "one hand machine curl",
+    "single hand preacher machine",
+    "unilateral machine curl"
+   ]
+  },
+  "One-Arm_Cable_Reverse_Curl": {
+   "tips": [
+    "Use a lighter weight than for a normal curl. Your forearm is the limiting muscle."
+   ],
+   "variationOf": [
+    "Reverse Cable Curl"
+   ],
+   "desc": "Overhand curl on a cable, one arm at a time, for the forearms and the muscle under the biceps.",
+   "aliases": [
+    "single arm reverse curl cable",
+    "one hand reverse curl",
+    "single hand cable reverse curl",
+    "unilateral reverse curl"
+   ]
+  },
+  "Single-Arm_Bayesian_Cable_Curl": {
+   "tips": [
+    "The cable pulls your arm backward, so the biceps is stretched at the bottom. Start light because that stretched position is demanding."
+   ],
+   "variationOf": [
+    "Standing Biceps Cable Curl"
+   ],
+   "desc": "Curl with the arm behind the body, which stretches the biceps at the start.",
+   "aliases": [
+    "bayesian curl",
+    "bayesian cable curl",
+    "behind the body cable curl",
+    "one arm bayesian curl",
+    "cable curl arm behind body"
+   ]
+  },
+  "Single-Arm_Standing_Cable_Row": {
+   "tips": [
+    "Keep your torso facing the cable. If your shoulders turn, your lower back is doing the work."
+   ],
+   "variationOf": [
+    "Seated Cable Rows"
+   ],
+   "desc": "Row with one arm on a cable while standing.",
+   "aliases": [
+    "single hand cable row",
+    "one arm cable row",
+    "one hand cable row standing",
+    "unilateral cable row",
+    "single arm cable row"
+   ]
+  },
+  "Single-Arm_Straight-Arm_Pulldown": {
+   "tips": [
+    "Keep the arm nearly straight the whole time. If your elbow bends a lot, you are turning it into a triceps pushdown."
+   ],
+   "variationOf": [
+    "Straight-Arm Pulldown"
+   ],
+   "desc": "Straight-arm pulldown with one arm at a time, for the lat.",
+   "aliases": [
+    "single hand straight arm pulldown",
+    "one arm straight arm pulldown",
+    "single arm lat pushdown",
+    "one arm lat prayer",
+    "unilateral straight arm pulldown"
+   ]
+  },
+  "Single-Arm_Machine_Row": {
+   "tips": [
+    "Keep your chest on the pad. If your body twists toward the working arm, lower the weight."
+   ],
+   "variationOf": [
+    "Leverage Iso Row"
+   ],
+   "desc": "Machine row with one arm at a time.",
+   "aliases": [
+    "one arm machine row",
+    "single hand row machine",
+    "single arm hammer strength row",
+    "unilateral machine row",
+    "one arm iso row"
+   ]
+  },
+  "One-Arm_Chest-Supported_Dumbbell_Row": {
+   "tips": [
+    "The bench holds your body still, so your lower back stays out of it. Use it when you want pure back work."
+   ],
+   "variationOf": [
+    "One-Arm Dumbbell Row"
+   ],
+   "desc": "Row for one arm at a time with your chest on a bench.",
+   "aliases": [
+    "single arm chest supported row",
+    "one hand incline bench row",
+    "single hand chest supported dumbbell row",
+    "incline bench one arm row",
+    "seal row one arm"
+   ]
+  },
+  "Single-Arm_Landmine_Row": {
+   "tips": [
+    "You can load it heavily and stand in a stable stance. Keep your back flat and do not twist."
+   ],
+   "variationOf": [
+    "One-Arm Long Bar Row"
+   ],
+   "desc": "One-arm row with one end of a barbell anchored; also called the Meadows row.",
+   "aliases": [
+    "meadows row",
+    "landmine row",
+    "one arm landmine row",
+    "single hand landmine row",
+    "t bar row single arm"
+   ]
+  },
+  "One-Arm_Inverted_Row": {
+   "tips": [
+    "It is hard. Start with the bar higher or your feet closer, and let your free hand hold your wrist or a second bar for help."
+   ],
+   "variationOf": [
+    "Inverted Row"
+   ],
+   "desc": "Bodyweight row with one arm, as a step toward the one-arm pull-up.",
+   "aliases": [
+    "single arm inverted row",
+    "single hand inverted row",
+    "one arm australian pull up",
+    "single arm bodyweight row",
+    "one hand bodyweight row"
+   ]
+  },
+  "Single-Leg_Lying_Leg_Curl": {
+   "tips": [
+    "Use about half the weight you use with two legs. Your hips will lift if the weight is too heavy."
+   ],
+   "variationOf": [
+    "Lying Leg Curls"
+   ],
+   "desc": "Lying leg curl with one leg at a time.",
+   "aliases": [
+    "one leg leg curl",
+    "single leg hamstring curl",
+    "one leg lying hamstring curl",
+    "unilateral leg curl",
+    "single leg curl machine"
+   ]
+  },
+  "Single-Leg_Seated_Leg_Curl": {
+   "tips": [
+    "Use the same seat position for both legs, so that you can compare them fairly."
+   ],
+   "variationOf": [
+    "Seated Leg Curl"
+   ],
+   "desc": "Seated leg curl with one leg at a time.",
+   "aliases": [
+    "one leg seated hamstring curl",
+    "single leg seated curl",
+    "unilateral seated leg curl",
+    "one leg seated leg curl"
+   ]
+  },
+  "Single-Leg_Standing_Calf_Raise": {
+   "tips": [
+    "Go slowly and use the full range. Hold a dumbbell in your free hand when it becomes easy."
+   ],
+   "variationOf": [
+    "Standing Calf Raises"
+   ],
+   "desc": "Bodyweight calf raise on one leg off a step.",
+   "aliases": [
+    "one leg calf raise",
+    "single leg calf raise",
+    "one leg standing calf raise",
+    "single leg heel raise",
+    "unilateral calf raise"
+   ]
+  },
+  "Single-Leg_Seated_Calf_Raise": {
+   "tips": [
+    "With the knee bent the soleus (the deeper calf muscle) works more, so this version complements the standing one."
+   ],
+   "variationOf": [
+    "Seated Calf Raise"
+   ],
+   "desc": "Seated calf raise with one leg at a time.",
+   "aliases": [
+    "one leg seated calf raise",
+    "single leg seated machine calf raise",
+    "unilateral seated calf raise"
+   ]
+  },
+  "Single-Leg_Dumbbell_Calf_Raise": {
+   "tips": [
+    "Hold the dumbbell on the same side as the working leg so it stays over your foot."
+   ],
+   "variationOf": [
+    "Standing Dumbbell Calf Raise"
+   ],
+   "desc": "Calf raise on one leg with a dumbbell for extra load.",
+   "aliases": [
+    "one leg dumbbell calf raise",
+    "single leg weighted calf raise",
+    "one leg weighted calf raise"
+   ]
+  },
+  "Single-Leg_Romanian_Deadlift": {
+   "tips": [
+    "Keep your hips square to the floor. Slightly less weight than you expect is enough, and a fingertip on a wall helps with balance."
+   ],
+   "variationOf": [
+    "Stiff-Legged Dumbbell Deadlift"
+   ],
+   "desc": "Romanian deadlift on one leg with a dumbbell.",
+   "aliases": [
+    "single leg rdl",
+    "one leg romanian deadlift",
+    "single leg dumbbell rdl",
+    "one leg rdl",
+    "unilateral romanian deadlift",
+    "single leg stiff leg deadlift"
+   ]
+  },
+  "Single-Leg_Hip_Thrust": {
+   "tips": [
+    "Keep your ribs down and do not arch your lower back at the top. If it is too hard, start with both feet and lift one at the end."
+   ],
+   "variationOf": [
+    "Barbell Hip Thrust"
+   ],
+   "desc": "Hip thrust with the weight on one leg at a time.",
+   "aliases": [
+    "one leg hip thrust",
+    "single leg glute thrust",
+    "unilateral hip thrust",
+    "one leg bridge on bench",
+    "single leg bench hip thrust"
+   ]
+  },
+  "Single-Leg_Back_Extension": {
+   "tips": [
+    "Stop at a straight line. Going higher makes your lower back bend instead of your hip."
+   ],
+   "variationOf": [
+    "Hyperextensions (Back Extensions)"
+   ],
+   "desc": "Back extension with one leg doing the lifting.",
+   "aliases": [
+    "one leg back extension",
+    "single leg hyperextension",
+    "one leg hyper",
+    "unilateral back extension"
+   ]
+  },
+  "Dumbbell_Bulgarian_Split_Squat": {
+   "tips": [
+    "Move your front foot out a little further if your knee feels crowded, or a little closer if your hip feels tight."
+   ],
+   "variationOf": [
+    "Bulgarian Split Squat"
+   ],
+   "desc": "Rear-foot-elevated split squat with a dumbbell in each hand.",
+   "aliases": [
+    "db bulgarian split squat",
+    "dumbbell rear foot elevated split squat",
+    "dumbbell rfess",
+    "bulgarian split squat with dumbbells"
+   ]
+  },
+  "Dumbbell_Walking_Lunge": {
+   "tips": [
+    "Take big enough steps that your front shin stays about vertical. Short steps put too much load on your knees."
+   ],
+   "variationOf": [
+    "Bodyweight Walking Lunge"
+   ],
+   "desc": "Walking lunge with a dumbbell in each hand.",
+   "aliases": [
+    "db walking lunge",
+    "walking lunges with dumbbells",
+    "dumbbell walking lunges"
+   ]
+  },
+  "Pistol_Squat": {
+   "tips": [
+    "Hold a rail or a door frame, or sit down to a box until you are strong enough to go all the way. Ankle stiffness is the common limit; a thin plate under the heel helps."
+   ],
+   "variationOf": [
+    "Kettlebell Pistol Squat"
+   ],
+   "desc": "Full squat on one leg with the other leg held out in front.",
+   "aliases": [
+    "single leg squat",
+    "one leg squat",
+    "one legged squat",
+    "bodyweight pistol squat",
+    "pistol"
+   ]
+  },
+  "Shrimp_Squat": {
+   "tips": [
+    "Sit down only as far as you can control. Hold on to a rail at first, or touch your back knee to a folded towel."
+   ],
+   "variationOf": [
+    "Pistol Squat"
+   ],
+   "desc": "One-leg squat with the back foot held behind you, down to a knee touch.",
+   "aliases": [
+    "shrimp squats",
+    "beginner single leg squat",
+    "back foot held squat",
+    "single leg squat knee touch"
+   ]
+  },
+  "Standing_Cable_Hip_Abduction": {
+   "tips": [
+    "Lead with the heel, not the toe, and do not lean away from the cable to lift higher."
+   ],
+   "variationOf": [
+    "Thigh Abductor"
+   ],
+   "desc": "Standing leg lift out to the side against a cable, for the outer hip.",
+   "aliases": [
+    "cable hip abduction",
+    "single leg cable abduction",
+    "standing cable leg abduction",
+    "cable side leg raise",
+    "cable abduction"
+   ]
+  },
+  "Staggered-Hand_Push-Up": {
+   "tips": [
+    "Swap hands halfway so both sides get the same work. The forward arm does less, so the back arm gets more load, which makes this a step toward one-arm push-ups."
+   ],
+   "variationOf": [
+    "Pushups"
+   ],
+   "desc": "Push-up with one hand forward and one back, shifting more load onto the back arm.",
+   "aliases": [
+    "staggered push up",
+    "staggered pushup",
+    "offset push up",
+    "uneven push up",
+    "one hand forward push up",
+    "staggered hands pushup"
+   ]
+  },
+  "Spiderman_Push-Up": {
+   "tips": [
+    "Keep your hips low and level. If the knee drive makes you twist, lift the knee less."
+   ],
+   "variationOf": [
+    "Pushups"
+   ],
+   "desc": "Push-up with a knee brought toward the elbow on each rep, adding core work.",
+   "aliases": [
+    "spider man push up",
+    "spiderman pushup",
+    "spider push up",
+    "knee to elbow push up"
+   ]
+  },
+  "Pseudo_Planche_Push-Up": {
+   "tips": [
+    "The further your shoulders sit in front of your hands, the harder it is. Start with a small lean and increase it over weeks. Your wrists and shoulders will need time to adapt."
+   ],
+   "variationOf": [
+    "Pushups"
+   ],
+   "desc": "Push-up with the hands by the hips and a forward lean; a step toward the planche.",
+   "aliases": [
+    "planche push up",
+    "planche lean push up",
+    "pseudo planche pushup",
+    "psuedo planche push up"
+   ]
+  },
+  "One-Arm_Incline_Push-Up": {
+   "tips": [
+    "The higher the surface, the easier it is. Lower the surface a little each week until you can do it on the floor."
+   ],
+   "variationOf": [
+    "Single-Arm Push-Up"
+   ],
+   "desc": "Push-up with one arm on a raised surface, a step toward the floor one-arm push-up.",
+   "aliases": [
+    "single arm incline push up",
+    "one hand incline push up",
+    "one arm elevated push up",
+    "single hand incline pushup",
+    "one arm push up progression"
+   ]
+  },
+  "Commando_Pull-Up": {
+   "tips": [
+    "Alternate which side your head passes each rep, and switch hands, so that both sides work the same."
+   ],
+   "variationOf": [
+    "Pullups"
+   ],
+   "desc": "Pull-up with a staggered grip on a bar that runs sideways, head passing to one side.",
+   "aliases": [
+    "commando pull up",
+    "commando pullup",
+    "staggered grip pull up",
+    "side to side pull up on bar",
+    "staggered hand pull up"
+   ]
+  },
+  "Archer_Pull-Up": {
+   "tips": [
+    "The straight arm only helps for balance. As you get stronger, let it bend less. It is a step toward the one-arm pull-up."
+   ],
+   "variationOf": [
+    "Wide-Grip Pull-Up"
+   ],
+   "desc": "Wide-grip pull-up that you pull toward one hand at a time, while the other arm stays straight.",
+   "aliases": [
+    "archer pull up",
+    "archer pullup",
+    "archer chin up",
+    "side to side pull up",
+    "one arm assisted pull up",
+    "typewriter archer pull up"
+   ]
+  },
+  "Typewriter_Pull-Up": {
+   "tips": [
+    "Keep your chin above the bar the whole time you slide. One slide to each side counts as one rep."
+   ],
+   "variationOf": [
+    "Archer Pull-Up"
+   ],
+   "desc": "Pull-up where you slide from side to side at the top with your chin over the bar.",
+   "aliases": [
+    "typewriter pull up",
+    "typewriter pullup",
+    "typewriter chin up",
+    "side to side typewriter",
+    "typewriter pull ups"
+   ]
+  },
+  "Towel_Pull-Up": {
+   "tips": [
+    "Your grip is the limit, which makes this a strong forearm exercise too. Start with fewer reps than a normal pull-up."
+   ],
+   "variationOf": [
+    "Pullups"
+   ],
+   "desc": "Pull-up holding towels draped over the bar, to challenge the grip.",
+   "aliases": [
+    "towel pull up",
+    "towel pullup",
+    "towel chin up",
+    "towel grip pull up",
+    "pull up with towels"
+   ]
+  },
+  "L-Sit_Pull-Up": {
+   "tips": [
+    "If it is too hard, bend your knees (a tuck) and straighten them as you get stronger."
+   ],
+   "variationOf": [
+    "Pullups"
+   ],
+   "desc": "Pull-up with the legs held out in front, adding a core demand.",
+   "aliases": [
+    "l sit pull up",
+    "l-sit pullup",
+    "l sit chin up",
+    "straight leg pull up",
+    "pull up with leg raise"
+   ]
+  },
+  "Hollow_Body_Hold": {
+   "tips": [
+    "If your lower back lifts off the floor, bend your knees or raise your legs higher until it stays down."
+   ],
+   "variationOf": [
+    "Plank"
+   ],
+   "desc": "Hold the body in a shallow curve with the lower back pressed into the floor.",
+   "aliases": [
+    "hollow hold",
+    "hollow body",
+    "hollow position",
+    "hollow rock hold",
+    "dish hold",
+    "gymnast hollow hold"
+   ]
+  },
+  "L-Sit": {
+   "tips": [
+    "Start with bent knees (a tuck sit) and straighten the legs as you get stronger. Push the floor away; do not shrug."
+   ],
+   "variationOf": [
+    "Hanging Leg Raise"
+   ],
+   "desc": "Hold your body up on straight arms with your straight legs in front of you.",
+   "aliases": [
+    "l sit hold",
+    "l-sit hold",
+    "parallettes l sit",
+    "floor l sit",
+    "tuck l sit",
+    "tuck sit"
+   ]
+  },
+  "Dragon_Flag": {
+   "tips": [
+    "Start with the tuck version (bent knees) or lower only partway. It puts a lot of load on the upper back, so go slowly."
+   ],
+   "variationOf": [
+    "Hanging Leg Raise"
+   ],
+   "desc": "Lower a straight body toward the bench from a shoulder stand; a demanding core exercise.",
+   "aliases": [
+    "dragon flags",
+    "dragonflag",
+    "dragon flag negative",
+    "tuck dragon flag"
+   ]
+  },
+  "Bird_Dog": {
+   "tips": [
+    "Move slowly and imagine balancing a glass of water on your lower back. Reach farther rather than lifting higher."
+   ],
+   "variationOf": [
+    "Plank"
+   ],
+   "desc": "On hands and knees, reach the opposite arm and leg out together to train balance and spine control.",
+   "aliases": [
+    "bird-dog",
+    "birddog",
+    "opposite arm and leg raise",
+    "quadruped arm leg raise",
+    "bird dog exercise"
+   ]
+  },
+  "Hanging_Single-Leg_Raise": {
+   "tips": [
+    "If your body swings, pause at the bottom of each rep. Bend the knee of the raised leg if you cannot keep it straight."
+   ],
+   "variationOf": [
+    "Hanging Leg Raise"
+   ],
+   "desc": "Hanging leg raise one leg at a time, easier than raising both.",
+   "aliases": [
+    "one leg hanging leg raise",
+    "single leg hanging raise",
+    "alternating hanging leg raise",
+    "hanging alternating leg raise"
+   ]
+  },
+  "Handstand_Hold_(Wall)": {
+   "tips": [
+    "Learn on a wall facing it (chest toward the wall) so your body stays straight. Take breaks if your wrists tire, and clear space for a fall."
+   ],
+   "variationOf": [
+    "Handstand Push-Ups"
+   ],
+   "desc": "Hold an upside-down position with your heels against the wall.",
+   "aliases": [
+    "handstand",
+    "wall handstand",
+    "handstand hold",
+    "wall handstand hold",
+    "handstand against wall",
+    "chest to wall handstand"
+   ]
+  },
+  "Tuck_Front_Lever_Hold": {
+   "tips": [
+    "Pull your shoulder blades down and keep your arms straight. If your hips sag, lift your knees higher or use a lower tuck position."
+   ],
+   "variationOf": [
+    "Pullups"
+   ],
+   "desc": "Hold a flat, tucked body position below a bar with straight arms; a first step toward the front lever.",
+   "aliases": [
+    "front lever",
+    "tuck front lever",
+    "front lever tuck",
+    "front lever progression",
+    "front lever hold"
+   ]
+  },
+  "Suitcase_Carry": {
+   "tips": [
+    "Resist the pull to lean. Keep your ribs over your hips. Do the same distance on each side."
+   ],
+   "variationOf": [
+    "Farmer's Walk"
+   ],
+   "desc": "Walk with a heavy weight in one hand; the trunk works to stay upright.",
+   "aliases": [
+    "suitcase walk",
+    "one arm farmer's walk",
+    "single arm farmer carry",
+    "single hand farmer walk",
+    "unilateral carry",
+    "single arm carry"
+   ]
+  },
+  "Single-Arm_Overhead_Carry": {
+   "tips": [
+    "Keep your wrist straight and your arm locked. If your lower back arches, use a lighter weight."
+   ],
+   "variationOf": [
+    "Farmer's Walk"
+   ],
+   "desc": "Walk with a weight locked out overhead in one hand.",
+   "aliases": [
+    "waiter walk",
+    "waiters walk",
+    "waiter's carry",
+    "overhead kettlebell carry",
+    "one arm overhead carry"
+   ]
+  },
+  "Toes-Out_Calf_Raise": {
+   "tips": [
+    "Keep your knees pointing the same way as your toes. Turn your toes out only as far as is comfortable for your ankles."
+   ],
+   "variationOf": [
+    "Standing Calf Raises"
+   ],
+   "desc": "Calf raise with the toes pointing out, to change which part of the calf takes the load.",
+   "aliases": [
+    "calf raise toes out",
+    "toes out calf raises",
+    "external rotation calf raise",
+    "duck foot calf raise",
+    "calf raise toes outward"
+   ]
+  },
+  "Toes-In_Calf_Raise": {
+   "tips": [
+    "Turn your toes in only a little; too much twists the knees. If your ankles complain, use the neutral foot position instead."
+   ],
+   "variationOf": [
+    "Standing Calf Raises"
+   ],
+   "desc": "Calf raise with the toes pointing slightly in.",
+   "aliases": [
+    "calf raise toes in",
+    "toes in calf raises",
+    "internal rotation calf raise",
+    "pigeon toe calf raise",
+    "calf raise toes inward"
+   ]
+  },
+  "High-Foot_Leg_Press": {
+   "tips": [
+    "The higher your feet, the more your hips bend. Stop lowering before your lower back rounds off the pad."
+   ],
+   "variationOf": [
+    "Leg Press"
+   ],
+   "desc": "Leg press with the feet high on the platform, which bends the hips more and the knees less.",
+   "aliases": [
+    "leg press feet high",
+    "high foot placement leg press",
+    "glute leg press",
+    "high stance leg press",
+    "leg press high feet"
+   ]
+  },
+  "Low-Foot_Leg_Press": {
+   "tips": [
+    "Keep your heels flat on the platform. If they lift, move your feet up a little."
+   ],
+   "variationOf": [
+    "Leg Press"
+   ],
+   "desc": "Leg press with the feet low on the platform, which bends the knees more.",
+   "aliases": [
+    "leg press feet low",
+    "low foot placement leg press",
+    "quad leg press",
+    "low stance leg press",
+    "leg press low feet"
+   ]
+  },
+  "Wide-Stance_Leg_Press": {
+   "tips": [
+    "Let your knees follow the direction of your toes. Do not let them cave in."
+   ],
+   "variationOf": [
+    "Leg Press"
+   ],
+   "desc": "Leg press with the feet wide and turned slightly out, to involve the inner thighs more.",
+   "aliases": [
+    "wide leg press",
+    "sumo leg press",
+    "leg press wide feet",
+    "wide foot leg press",
+    "wide stance leg press"
+   ]
+  },
+  "Single-Arm_Machine_High_Row": {
+   "tips": [
+    "Drive the elbow down toward your hip rather than pulling with your hand. Keep your chest on the pad so your body does not twist."
+   ],
+   "variationOf": [
+    "Leverage High Row"
+   ],
+   "desc": "High row machine with one arm at a time.",
+   "aliases": [
+    "one arm high row machine",
+    "single hand high row",
+    "unilateral high row",
+    "single arm hammer strength high row"
+   ]
+  },
+  "Single-Arm_Machine_Lat_Pulldown": {
+   "tips": [
+    "Lean back only slightly. The movement is an elbow driving down, not a hand pulling in."
+   ],
+   "variationOf": [
+    "Wide-Grip Lat Pulldown"
+   ],
+   "desc": "Pulldown on a machine with one arm at a time.",
+   "aliases": [
+    "one arm lat pulldown machine",
+    "single hand pulldown machine",
+    "unilateral lat pulldown machine",
+    "single arm machine pulldown"
+   ]
+  },
+  "One-Arm_Machine_Triceps_Extension": {
+   "tips": [
+    "Keep your upper arm against the pad and your shoulder down. Use the same seat setting for both arms."
+   ],
+   "variationOf": [
+    "Machine Triceps Extension"
+   ],
+   "desc": "Machine triceps extension with one arm at a time.",
+   "aliases": [
+    "single arm triceps machine",
+    "one hand tricep extension machine",
+    "single hand triceps extension machine",
+    "unilateral triceps machine"
+   ]
+  },
+  "One-Arm_Machine_Biceps_Curl": {
+   "tips": [
+    "Start with the weaker arm and match the reps on the other side."
+   ],
+   "variationOf": [
+    "Machine Bicep Curl"
+   ],
+   "desc": "Machine biceps curl with one arm at a time.",
+   "aliases": [
+    "single arm bicep curl machine",
+    "one hand curl machine",
+    "unilateral bicep machine",
+    "single hand machine curl"
+   ]
+  },
+  "Single-Arm_Band_Row": {
+   "tips": [
+    "The band gets harder toward the end, so step further back for more resistance. Keep your torso facing forward."
+   ],
+   "variationOf": [
+    "Seated Cable Rows"
+   ],
+   "desc": "Row with one arm against a resistance band, easy to do at home.",
+   "aliases": [
+    "one arm band row",
+    "single hand band row",
+    "resistance band single arm row",
+    "band row one arm",
+    "home one arm row"
+   ]
+  }
+ }
 }

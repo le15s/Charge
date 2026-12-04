@@ -11,6 +11,8 @@ import { useRouter } from "next/navigation";
 import { useMemo, useRef, useState, useTransition } from "react";
 import { MuscleMap, Strength } from "./BodyTraining";
 import ProgressChart from "./ProgressChart";
+import WeightFood from "./WeightFood";
+import { MorningCheck, WeighTips } from "./WeighTips";
 import type { TrainingStats } from "@/app/actions/training-stats";
 
 type Tab = "overview" | "muscles" | "strength" | "log" | "photos";
@@ -64,6 +66,7 @@ function Overview({ data, onLog }: { data: BodyData; onLog: () => void }) {
   }
   return (
     <div className="space-y-5">
+      <WeightFood weights={weights} link={data.link} units={units} />
       <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
         <Stat label="Now" value={last ? `${toDisplay(last.kg, units)} ${units}` : "—"} sub={last ? fmtDay(last.day) : ""} />
         <Stat label="Since the start" value={change == null ? "—" : `${sign(change)} ${units}`} sub={first ? `from ${toDisplay(first.kg, units)} ${units}` : ""} />
@@ -103,6 +106,7 @@ function Log({ data, units }: { data: BodyData; units: "kg" | "lb" }) {
   const existingW = data.weights.find((w) => w.day === day);
   const existingM = data.measures.find((m) => m.day === day);
   const [w, setW] = useState("");
+  const [morning, setMorning] = useState(true);
   const [vals, setVals] = useState<Record<string, string>>({});
   const [msg, setMsg] = useState<{ ok: boolean; text: string } | null>(null);
   const [pending, start] = useTransition();
@@ -112,13 +116,14 @@ function Log({ data, units }: { data: BodyData; units: "kg" | "lb" }) {
   if (seen !== key) {
     setSeen(key);
     setW(existingW ? String(toDisplay(existingW.kg, units)) : "");
+    setMorning(existingW ? existingW.morning : day !== todayStr() || new Date().getHours() < 11);
     setVals(Object.fromEntries(MEASURES.map((k) => [k, existingM?.[k] != null ? String(k === "bodyFat" ? existingM[k] : lenDisplay(existingM[k] as number, units)) : ""])));
   }
-  const flash = (ok: boolean, text: string) => { setMsg({ ok, text }); window.setTimeout(() => setMsg(null), 3000); };
+  const flash = (ok: boolean, text: string) => { setMsg({ ok, text }); window.setTimeout(() => setMsg(null), ok ? 3000 : 7000); };
 
   const saveW = () => start(async () => {
     const n = parseNum(w); if (n == null) return flash(false, "Enter your weight first.");
-    const r = await saveWeight(day, n, units); if (!r.ok) return flash(false, r.error);
+    const r = await saveWeight(day, n, units, morning); if (!r.ok) return flash(false, r.error);
     flash(true, `Weight saved for ${fmtDay(day)}`); router.refresh();
   });
   const saveM = () => start(async () => {
@@ -127,7 +132,7 @@ function Log({ data, units }: { data: BodyData; units: "kg" | "lb" }) {
     flash(true, `Measurements saved for ${fmtDay(day)}`); router.refresh();
   });
   const recent = useMemo(() => [
-    ...data.weights.map((x) => ({ kind: "w" as const, id: x.id, day: x.day, text: `${toDisplay(x.kg, units)} ${units}` })),
+    ...data.weights.map((x) => ({ kind: "w" as const, id: x.id, day: x.day, text: `${toDisplay(x.kg, units)} ${units}${x.morning ? "" : " (not morning)"}` })),
     ...data.measures.map((x) => ({ kind: "m" as const, id: x.id, day: x.day, text: MEASURES.filter((k) => x[k] != null).map((k) => `${MEASURE_LABEL[k]} ${k === "bodyFat" ? x[k] : lenDisplay(x[k] as number, units)}${unitOf(k, units)}`).join(" · ") })),
   ].sort((a, b) => b.day.localeCompare(a.day)).slice(0, 14), [data, units]);
 
@@ -144,6 +149,8 @@ function Log({ data, units }: { data: BodyData; units: "kg" | "lb" }) {
           <span className="flex items-center font-semibold">{units}</span>
           <button className="btn btn-primary" disabled={pending} onClick={saveW}>{existingW ? "Update" : "Save"}</button>
         </div>
+        <MorningCheck id="b-morning" checked={morning} onChange={setMorning} />
+        <WeighTips id="b-tips" />
       </section>
       <section className="card p-4 sm:p-5" aria-label="Measurements form">
         <h2 className="h6 mb-1">Tape measure</h2>

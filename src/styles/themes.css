@@ -1,0 +1,38 @@
+/* =====================================================================
+   Colour themes: Ocean, Forest, Ember, Violet.
+   They keep the flat Minimal shapes (square edges, thin lines, no shadows, grey for state) and only change the colours:
+   an accent for buttons and marks, and a lightly tinted page, card and line. Each has a light and a dark version.
+   To add one: copy a pair of blocks below, change the values, add its id to THEME_IDS and THEMES in src/lib/appearance.ts.
+   Every text/background pair was picked to reach at least 4.5:1 contrast (checked again by the automatic accessibility test).
+   ===================================================================== */
+
+/* ocean */
+:root[data-theme="ocean"] { --sk-accent: #1d4ed8; --sk-accent-strong: #1e3a8a; --sk-accent-text: #1d4ed8; --sk-ink: #ffffff; --sk-bg: #f3f7fc; --sk-card: #ffffff; --sk-light: #e8eef8; --sk-line: #c5d3e8; --sk-mute: #566176; --btn-hover: #1e40af; --sk-text: #2b3544; --sk-text-dark: #0b1220; }
+:root[data-theme="ocean"].dark { --sk-accent: #7aa2ff; --sk-accent-strong: #3d63b8; --sk-accent-text: #7aa2ff; --sk-ink: #0a1020; --sk-bg: #0a1020; --sk-card: #0f1730; --sk-light: #17213f; --sk-line: #27345a; --sk-mute: #9aa8c4; --btn-hover: #a3bdff; --sk-text: #cbd5e8; --sk-text-dark: #f1f5fc; }
+
+/* forest */
+:root[data-theme="forest"] { --sk-accent: #166534; --sk-accent-strong: #0f4a25; --sk-accent-text: #166534; --sk-ink: #ffffff; --sk-bg: #f3f8f4; --sk-card: #ffffff; --sk-light: #e6efe8; --sk-line: #c6d8cb; --sk-mute: #53625a; --btn-hover: #14532d; --sk-text: #2a3a30; --sk-text-dark: #0b1a10; }
+:root[data-theme="forest"].dark { --sk-accent: #4ade80; --sk-accent-strong: #22a55b; --sk-accent-text: #4ade80; --sk-ink: #052e16; --sk-bg: #09120c; --sk-card: #0e1a12; --sk-light: #16251b; --sk-line: #264232; --sk-mute: #9db8a6; --btn-hover: #86efac; --sk-text: #cfe3d5; --sk-text-dark: #f0f8f2; }
+
+/* ember */
+:root[data-theme="ember"] { --sk-accent: #b03a0a; --sk-accent-strong: #7c2d0a; --sk-accent-text: #b03a0a; --sk-ink: #ffffff; --sk-bg: #fcf6f1; --sk-card: #ffffff; --sk-light: #f4e8de; --sk-line: #e3d0c0; --sk-mute: #6b5a4e; --btn-hover: #8a300a; --sk-text: #3a2d24; --sk-text-dark: #1c0f08; }
+:root[data-theme="ember"].dark { --sk-accent: #fb923c; --sk-accent-strong: #c2631a; --sk-accent-text: #fb923c; --sk-ink: #1c0a02; --sk-bg: #140d08; --sk-card: #1c130d; --sk-light: #281c14; --sk-line: #46311f; --sk-mute: #c4a994; --btn-hover: #fdba74; --sk-text: #e6d6c8; --sk-text-dark: #fbf3ec; }
+
+/* violet */
+:root[data-theme="violet"] { --sk-accent: #6d28d9; --sk-accent-strong: #4c1d95; --sk-accent-text: #6d28d9; --sk-ink: #ffffff; --sk-bg: #f7f5fd; --sk-card: #ffffff; --sk-light: #ece8f8; --sk-line: #d3cbea; --sk-mute: #5f5a75; --btn-hover: #5b21b6; --sk-text: #332e47; --sk-text-dark: #150f2b; }
+:root[data-theme="violet"].dark { --sk-accent: #a78bfa; --sk-accent-strong: #7c5fd6; --sk-accent-text: #a78bfa; --sk-ink: #12082b; --sk-bg: #0e0b18; --sk-card: #151122; --sk-light: #1e1832; --sk-line: #382f58; --sk-mute: #aaa0c8; --btn-hover: #c4b5fd; --sk-text: #d6d0ea; --sk-text-dark: #f5f2fc; }
+
+/* the rest of the app reads these variables, so they follow the colours above */
+:root[data-theme="ocean"],
+:root[data-theme="forest"],
+:root[data-theme="ember"],
+:root[data-theme="violet"] {
+  --color-primary: var(--sk-accent); --color-darkmode-primary: var(--sk-accent);
+  --color-body: var(--sk-bg); --color-darkmode-body: var(--sk-bg);
+  --color-card: var(--sk-card); --color-darkmode-card: var(--sk-card);
+  --color-light: var(--sk-light); --color-darkmode-light: var(--sk-light);
+  --color-border: var(--sk-line); --color-darkmode-border: var(--sk-line);
+  --color-text: var(--sk-text); --color-darkmode-text: var(--sk-text);
+  --color-text-dark: var(--sk-text-dark); --color-darkmode-text-dark: var(--sk-text-dark);
+  --color-text-light: var(--sk-mute); --color-darkmode-text-light: var(--sk-mute);
+}

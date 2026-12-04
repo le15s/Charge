@@ -3,6 +3,7 @@
 import { getExerciseSheet } from "@/app/actions/library";
 import { addRoutineExercise } from "@/app/actions/routines";
 import { MUSCLE_LABEL, videoSearchUrl } from "@/lib/labels";
+import { KIND_LABEL, KIND_ORDER, showValue } from "@/lib/records";
 import { sayRest } from "@/lib/rest";
 import { sidesOf } from "@/lib/sides";
 import { toDisplay } from "@/lib/units";
@@ -225,6 +226,12 @@ export default function ExerciseSheet({ exerciseId, onClose, routines, onOpen }:
                       {data.extras.variationOf.length > 0 && <p className="flex flex-wrap items-center gap-1.5"><span className="font-semibold">A variation of:</span>{data.extras.variationOf.map((v) => v.id ? <button key={v.name} type="button" className="rounded-full bg-primary/15 px-2.5 py-0.5 font-medium underline-offset-2 hover:underline dark:bg-darkmode-primary/20" onClick={() => onOpen?.(v.id!)}>{v.name}</button> : <span key={v.name} className="rounded-full border border-border px-2.5 py-0.5 dark:border-darkmode-border">{v.name}</span>)}</p>}
                     </div>
                   )}
+                  {(data.sides.oneSide.length > 0 || data.sides.bothSides.length > 0) && (
+                    <div className="space-y-2 text-sm" data-testid="ex-sides">
+                      {data.sides.oneSide.length > 0 && <p className="flex flex-wrap items-center gap-1.5"><span className="font-semibold">One arm or leg at a time:</span>{data.sides.oneSide.map((v) => <button key={v.id} type="button" className="rounded-full bg-primary/15 px-2.5 py-0.5 font-medium underline-offset-2 hover:underline dark:bg-darkmode-primary/20" onClick={() => onOpen?.(v.id)}>{v.name}</button>)}</p>}
+                      {data.sides.bothSides.length > 0 && <p className="flex flex-wrap items-center gap-1.5"><span className="font-semibold">Both sides together:</span>{data.sides.bothSides.map((v) => <button key={v.id} type="button" className="rounded-full bg-primary/15 px-2.5 py-0.5 font-medium underline-offset-2 hover:underline dark:bg-darkmode-primary/20" onClick={() => onOpen?.(v.id)}>{v.name}</button>)}</p>}
+                    </div>
+                  )}
                   {(data.goal || data.restAdvice) && (
                     <section aria-labelledby="goal-h" className="rounded-xl border border-border p-4 dark:border-darkmode-border" data-testid="ex-goal">
                       <h3 id="goal-h" className="h6 mb-1">For your goal: {data.goalTitle}</h3>
@@ -263,6 +270,31 @@ export default function ExerciseSheet({ exerciseId, onClose, routines, onOpen }:
                     </div>
                   ) : (
                     <>
+                      {KIND_ORDER.some((k) => data.best[k] != null) && (
+                        <section aria-labelledby="best-h">
+                          <h3 id="best-h" className="h6 mb-2">Your best</h3>
+                          <dl className="best-grid" data-testid="sheet-best">
+                            {KIND_ORDER.filter((k) => data.best[k] != null).map((k) => (
+                              <div key={k}><dt>{KIND_LABEL[k]}</dt><dd>{showValue(k, data.best[k]!, (kg) => toDisplay(kg, data.units), data.units)}</dd></div>
+                            ))}
+                          </dl>
+                        </section>
+                      )}
+                      {data.standing && (
+                        <section aria-labelledby="level-h" data-testid="sheet-level">
+                          <h3 id="level-h" className="h6 mb-2">Strength level</h3>
+                          {data.standing.standings.map((st) => (
+                            <div key={st.table} className="mb-3" data-testid={`level-${st.table}`}>
+                              <p className="text-text-dark dark:text-darkmode-text-dark"><b>{st.levelName}</b>{data.standing!.standings.length > 1 ? ` (${st.table === "male" ? "men's" : "women's"} table)` : ""}: your best {data.standing!.liftName} is about {Math.round(st.ratio * 100) / 100} times your bodyweight.</p>
+                              <div className="mt-2 flex" aria-hidden>{st.marks.map((m, i) => <span key={m.name} className={`mr-1 h-2 flex-1 ${i <= st.level ? "bg-primary dark:bg-darkmode-primary" : "bg-border dark:bg-darkmode-border"}`} />)}</div>
+                              <div className="mt-1 flex justify-between text-[11px] text-text-light dark:text-darkmode-text-light" aria-hidden>{st.marks.map((m) => <span key={m.name}>{m.name.slice(0, 3)}</span>)}</div>
+                              <p className="mt-2 text-sm">{st.next ? <>Next level, <b>{st.next.name}</b>: an estimated 1 rep max of about {Math.round(toDisplay(st.next.kg, data.units) ?? 0)} {data.units} at your bodyweight.</> : "That is the top level of this table."}</p>
+                              {st.rough && <p className="mt-1 text-xs text-text-light dark:text-darkmode-text-light">Your bodyweight is outside the range these numbers fit best, so this is rougher still.</p>}
+                            </div>
+                          ))}
+                          <p className="text-xs text-text-light dark:text-darkmode-text-light">A rough guide only. The levels compare you with people who log their lifts in the Strength Level app (Beginner beats about 5% of them, Novice 20%, Intermediate 50%, Advanced 80%, Elite 95%), not with everybody. It uses your best estimated 1 rep max and your latest bodyweight, and ignores age. Lift with good form; a number is never worth an injury.</p>
+                        </section>
+                      )}
                       <div>
                         {hasWeight && (
                           <div role="group" aria-label="Chart metric" className="mb-3 inline-flex rounded-full bg-light p-1 text-sm dark:bg-darkmode-light">

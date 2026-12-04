@@ -52,3 +52,6 @@ next-env.d.ts
 
 .env.production
 .vercel
+
+# database backups (they hold private data)
+/backups

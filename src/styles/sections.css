@@ -134,6 +134,11 @@
 .chip-done { display: inline-flex; align-items: center; gap: 0.3rem; padding: 0.1rem 0.6rem; background: var(--sk-accent); color: var(--sk-ink); font-size: 0.75rem; font-weight: 600; }
 .soft-btn { padding: 0.5rem 1rem; font-weight: 600; background: transparent; border: 1px solid var(--sk-line); transition: border-color 0.15s, background-color 0.15s; }
 @media (hover: hover) { .soft-btn:hover { border-color: var(--sk-accent); } }
+/* One kind of small button for everything you can do to an exercise: rest time, swap, other equipment, each side, plates, warm-up */
+.tool-chip { display: inline-flex; align-items: center; min-height: 36px; padding: 0.3rem 0.8rem; border: 1px solid var(--sk-line); background: transparent; font-size: 0.85rem; font-weight: 600; line-height: 1.2; white-space: nowrap; transition: border-color 0.15s ease, background-color 0.15s ease; }
+@media (hover: hover) { .tool-chip:hover { border-color: var(--sk-accent); } }
+.tool-chip[aria-pressed="true"] { background: var(--sk-accent); border-color: var(--sk-accent); color: var(--sk-ink); }
+.tool-chip[aria-expanded="true"] { border-color: var(--sk-accent); border-width: 2px; }
 .add-set { width: calc(100% - 1rem); margin: 0 0.5rem 0.9rem; padding: 0.55rem; border: 1px solid var(--sk-line); font-weight: 600; transition: border-color 0.15s; }
 @media (hover: hover) { .add-set:hover { border-color: var(--sk-accent); } }
 
@@ -363,3 +368,48 @@
 .bm-badge[data-warn] { border-style: dashed; }
 /* a close-up is a crop of the body: its edges fade out instead of ending in a hard cut */
 .bm-crop .bm-svg { -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent); -webkit-mask-composite: source-in; mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent), linear-gradient(to bottom, transparent, #000 8%, #000 92%, transparent); mask-composite: intersect; }
+
+/* ---------- History views, records, calendar, weekly totals ---------- */
+.atlas-chip[aria-current="page"] { background: var(--sk-accent); border-color: var(--sk-accent); color: var(--sk-ink); }
+.hist-nav { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: -0.75rem 0 1.75rem; }
+.pr-mark { display: block; width: fit-content; margin: 0.15rem auto 0; padding: 0 0.3rem; border: 1px solid currentColor; font-size: 0.625rem; font-weight: 700; letter-spacing: 0.08em; line-height: 1.4; }
+.pr-line { margin: 0; padding: 0 0.75rem; font-size: 0.8125rem; font-weight: 600; }
+.pr-line:not(:empty) { padding: 0.45rem 0.75rem 0.55rem; border-top: 1px solid var(--sk-line); }
+.best-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(9.5rem, 1fr)); margin: 0; border-top: 1px solid var(--sk-line); border-left: 1px solid var(--sk-line); }
+.best-grid > div { padding: 0.6rem 0.8rem; border-right: 1px solid var(--sk-line); border-bottom: 1px solid var(--sk-line); }
+.best-grid dt, .rec-kinds dt { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sk-mute); }
+.best-grid dd, .rec-kinds dd { margin: 0; font-weight: 600; font-variant-numeric: tabular-nums; }
+.rec-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--sk-line); }
+.rec-list > li { padding: 0.9rem 0; border-bottom: 1px solid var(--sk-line); }
+.rec-kinds { display: flex; flex-wrap: wrap; gap: 0.35rem 1.75rem; margin: 0.4rem 0 0; }
+.rec-kinds small, .rec-was { font-weight: 400; color: var(--sk-mute); font-size: 0.8125rem; }
+.cal { width: 100%; table-layout: fixed; border-collapse: collapse; }
+.cal th { padding: 0.4rem 0; text-align: center; font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: var(--sk-mute); }
+.cal td { height: 3.2rem; padding: 0.3rem 0.4rem; border: 1px solid var(--sk-line); vertical-align: top; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.cal td.is-out { border-color: transparent; }
+.cal td.is-trained { background: var(--sk-accent); border-color: var(--sk-accent); color: var(--sk-ink); font-weight: 700; }
+.cal td.is-today .cal-num { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.cal td.is-today:not(.is-trained) { outline: 2px solid var(--sk-accent); outline-offset: -3px; }
+.cal-n { display: block; margin-top: 0.15rem; font-size: 0.6875rem; font-weight: 600; }
+.cal-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.75rem; margin-bottom: 0.75rem; }
+.cal-step { min-width: 2.75rem; padding: 0.35rem 0.8rem; border: 1px solid var(--sk-line); background: transparent; color: inherit; font-size: 0.875rem; font-weight: 600; }
+.cal-step:disabled { opacity: 0.45; cursor: not-allowed; }
+@media (hover: hover) { .cal-step:not(:disabled):hover { border-color: var(--sk-accent); } }
+.trend-list { display: grid; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+.trend-list li { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr) 6.5rem; align-items: center; gap: 0.75rem; font-size: 0.875rem; font-variant-numeric: tabular-nums; }
+.trend-bar { height: 0.95rem; border: 1px solid var(--sk-line); }
+.trend-bar i { display: block; height: 100%; background: var(--sk-accent); }
+.trend-value { text-align: right; font-weight: 600; }
+@media (max-width: 480px) { .trend-list li { grid-template-columns: 4.4rem minmax(0, 1fr) 5.4rem; gap: 0.5rem; } .cal td { height: 2.9rem; padding: 0.25rem 0.3rem; } }
+
+/* Plan tab: the calendar reuses .cal; each day is a button holding the number and up to two short chips. State is never colour alone: every chip starts with a mark (✓ ○ • × ~ –). */
+.plan-cal td { padding: 0; height: 4.6rem; }
+.plan-cell { display: flex; width: 100%; height: 100%; min-height: 4.4rem; flex-direction: column; align-items: stretch; gap: 0.15rem; padding: 0.3rem 0.3rem; background: transparent; border: 0; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.plan-cal td.is-sel { outline: 2px solid var(--sk-ink); outline-offset: -2px; }
+.plan-cell:focus-visible { outline: 2px solid var(--sk-accent); outline-offset: -2px; }
+.plan-chip { display: block; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 0.625rem; line-height: 1.25; font-weight: 600; padding: 0.05rem 0.2rem; border: 1px solid var(--sk-line); }
+.plan-chip[data-state="done"] { background: var(--sk-accent); border-color: var(--sk-accent); color: var(--sk-ink); }
+.plan-chip[data-state="missed"] { text-decoration: line-through; }
+.plan-chip[data-state="today"] { border-color: var(--sk-ink); }
+@media (max-width: 480px) { .plan-cal td { height: 4.2rem; } .plan-chip { font-size: 0.56rem; padding: 0 0.1rem; } }
+@media (hover: hover) { .plan-cell:hover { background: var(--sk-soft, rgba(127,127,127,0.08)); } }

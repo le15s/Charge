@@ -44,8 +44,8 @@ function Tag({ x, y, label }: { x: number; y: number; label: string }) {
 
 const ratio = (r: number) => ({ "--r": r.toFixed(4) }) as CSSProperties;
 
-/** The whole body from one side. `lit` is the id of the muscle that is lit (a muscle seen from the front and the back lights on both); its name shows on the side where it was tapped. */
-export function BodyFigure({ side, lit, showTag, onTap, onBlank }: { side: BodySide; lit: string | null; showTag: boolean; onTap: (r: Region) => void; onBlank: () => void }) {
+/** The whole body from one side. `picked` (optional) is a list of muscle groups that are selected, all of their drawings are filled. `lit` is the id of the muscle that is lit (a muscle seen from the front and the back lights on both); its name shows on the side where it was tapped. */
+export function BodyFigure({ side, lit, showTag, onTap, onBlank, picked }: { side: BodySide; lit: string | null; showTag: boolean; onTap: (r: Region) => void; onBlank: () => void; picked?: Group[] }) {
   const f = FIGURES[side];
   const clip = useSvgId();
   const tagged = showTag && lit ? f.regions.find((r) => r.id === lit) : undefined;
@@ -61,7 +61,7 @@ export function BodyFigure({ side, lit, showTag, onTap, onBlank }: { side: BodyS
           {f.regions.map((r) => r.d.map((d, i) => <Both key={`${r.id}${i}`} d={d} className="bm-hit" onClick={(e) => { e.stopPropagation(); onTap(r); }} />))}
         </g>
         {f.regions.map((r) => (
-          <Spot key={r.id} label={r.label} lit={lit === r.id} pressed={lit === r.id} onTap={() => onTap(r)}>
+          <Spot key={r.id} label={r.label} lit={lit === r.id} picked={picked?.includes(r.group)} pressed={picked ? picked.includes(r.group) : lit === r.id} onTap={() => onTap(r)}>
             <g clipPath={`url(#${clip})`}>
               {r.d.map((d, i) => <Both key={`f${i}`} d={d} className="bm-fill" />)}
               {r.d.map((d, i) => <Both key={`e${i}`} d={d} className="bm-edge" />)}

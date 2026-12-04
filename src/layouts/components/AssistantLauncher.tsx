@@ -8,8 +8,8 @@ import AssistantChat from "./AssistantChat";
 export default function AssistantLauncher() {
   const pathname = usePathname();
   const inWorkout = pathname.startsWith("/workout/");
-  // chat screens have their own send button in that corner
-  const hide = /^\/(community\/.+|gyms)/.test(pathname);
+  // chat screens have their own send button in that corner; during a workout the bubble covered the set buttons, so it stays out of the way there
+  const hide = /^\/(community\/.+|gyms|workout\/.+)/.test(pathname);
   const [open, setOpen] = useState(false);
   const [mounted, setMounted] = useState(false);
 

@@ -15,5 +15,5 @@ export default async function Page({ params }: { params: Promise<{ step: string 
     units: p.units, heightUnit: p.heightUnit, trainingTime: p.trainingTime, trainingSince: p.trainingSince, goal: p.goal, experience: p.experience, location: p.location, equipment: p.equipment ?? [],
     activity: p.activity, diet: p.diet, injuries: p.injuries, limits: cleanLimits(p.limits), onboarded: p.onboarded,
   };
-  return <OnboardingStep step={step as Step} initial={initial} />;
+  return <OnboardingStep key={step} step={step as Step} initial={initial} />;
 }
