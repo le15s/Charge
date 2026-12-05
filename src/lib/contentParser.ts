@@ -75,7 +75,9 @@ export const getSinglePage = (folder: string) => {
     (page) => (buildDrafts || !page.frontmatter.draft) && page,
   );
   const filterByDate = publishedPages.filter(
-    (page) => buildFuture || new Date(page.frontmatter.date || new Date()) <= now,
+    // A page without a date counts as dated "now". (It used to be compared with a NEW Date(), a few milliseconds later than `now`, so such a page
+    // disappeared at random, about once in a hundred loads: a real page answered 404.)
+    (page) => buildFuture || new Date(page.frontmatter.date || now) <= now,
   );
 
   return filterByDate;

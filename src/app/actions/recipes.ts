@@ -68,6 +68,21 @@ async function safeUrl(raw: string) {
   return u;
 }
 
+/** Reads at most `max` characters of a page, then stops downloading (a page without a size header cannot fill the server's memory). */
+async function readCapped(res: Response, max: number): Promise<string> {
+  const reader = res.body?.getReader();
+  if (!reader) return (await res.text()).slice(0, max);
+  const dec = new TextDecoder();
+  let out = "";
+  for (;;) {
+    const { done, value } = await reader.read();
+    if (done) break;
+    out += dec.decode(value, { stream: true });
+    if (out.length >= max) { await reader.cancel().catch(() => {}); break; }
+  }
+  return out.slice(0, max);
+}
+
 export async function importRecipe(rawUrl: string): Promise<{ ok: true; draft: NonNullable<ReturnType<typeof draftFromHtml>> } | { ok: false; error: string }> {
   await requireUser();
   let url: URL;
@@ -81,7 +96,7 @@ export async function importRecipe(rawUrl: string): Promise<{ ok: true; draft: N
       if (!res.ok) return { ok: false, error: `The site answered with an error (${res.status}). Try another link.` };
       const len = Number(res.headers.get("content-length") ?? 0);
       if (len > 3_000_000) return { ok: false, error: "That page is too big to read." };
-      html = (await res.text()).slice(0, 3_000_000);
+      html = await readCapped(res, 3_000_000);
       break;
     }
     if (!html) return { ok: false, error: "Couldn't open that page." };

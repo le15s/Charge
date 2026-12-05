@@ -135,7 +135,7 @@ export async function deleteShare(id: string): Promise<{ ok: true } | Fail> {
   if (!SHARE_ID_RE.test(id)) return fail("Not found.");
   const [r] = await db.select({ userId: sharedItem.userId }).from(sharedItem).where(eq(sharedItem.id, id));
   if (!r) return { ok: true };
-  if (r.userId !== user.id && !isAdmin(user.email)) return fail("That isn't yours.");
+  if (r.userId !== user.id && !isAdmin(user)) return fail("That isn't yours.");
   await db.batch([
     db.delete(shareRating).where(eq(shareRating.sharedId, id)),
     db.delete(shareReport).where(eq(shareReport.sharedId, id)),
@@ -186,7 +186,7 @@ export async function reportShare(id: string): Promise<{ ok: true } | Fail> {
 export async function clearReports(id: string): Promise<{ ok: true } | Fail> {
   const { user } = await requireOnboarded();
   if (!SHARE_ID_RE.test(id)) return fail("Not found.");
-  if (!isAdmin(user.email)) return fail("That isn't allowed.");
+  if (!isAdmin(user)) return fail("That isn't allowed.");
   await db.batch([
     db.delete(shareReport).where(eq(shareReport.sharedId, id)),
     db.update(sharedItem).set({ reports: 0 }).where(eq(sharedItem.id, id)),

@@ -16,7 +16,7 @@ async function shape(rows: (typeof communityPost.$inferSelect)[], me: { id: stri
   const ids = [...new Set(rows.map((r) => r.replyToId).filter((x): x is string => !!x))];
   const parents = ids.length ? await db.select().from(communityPost).where(inArray(communityPost.id, ids)) : [];
   const pm = new Map(parents.map((p) => [p.id, p]));
-  const admin = isAdmin(me.email);
+  const admin = isAdmin(me);
   return rows.filter((r) => r.reports < HIDE_AT || r.userId === me.id).map((r) => {
     const p = r.replyToId ? pm.get(r.replyToId) : null;
     return { id: r.id, author: r.authorName, body: r.body, at: r.createdAt.getTime(), mine: r.userId === me.id, canDelete: r.userId === me.id || admin, reply: p ? { author: p.authorName, body: p.body.slice(0, 120) } : null };
@@ -54,7 +54,7 @@ export async function deletePost(id: string) {
   const user = await requireUser();
   const [r] = await db.select().from(communityPost).where(eq(communityPost.id, id));
   if (!r) return;
-  if (r.userId === user.id || isAdmin(user.email)) await db.delete(communityPost).where(eq(communityPost.id, id));
+  if (r.userId === user.id || isAdmin(user)) await db.delete(communityPost).where(eq(communityPost.id, id));
 }
 
 export async function reportPost(id: string) {

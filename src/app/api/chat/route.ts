@@ -1,4 +1,5 @@
 import * as actions from "@/app/actions/chats";
+import { trustedOrigins } from "@/lib/origins";
 import { NextResponse } from "next/server";
 
 /**
@@ -17,6 +18,10 @@ const OPS = new Set([
 export const dynamic = "force-dynamic";
 
 export async function POST(req: Request) {
+  // Only this site's own pages may call this: a request from another site's page (a hidden form, say) is refused. A form cannot send JSON, so the content type is checked too.
+  const from = req.headers.get("origin");
+  if (from && !trustedOrigins().includes(from) && from !== new URL(req.url).origin) return NextResponse.json({ error: "forbidden" }, { status: 403 });
+  if (!(req.headers.get("content-type") ?? "").toLowerCase().startsWith("application/json")) return NextResponse.json({ error: "bad request" }, { status: 415 });
   let body: { op?: string; args?: unknown[] };
   try { body = await req.json(); } catch { return NextResponse.json({ error: "bad request" }, { status: 400 }); }
   const { op, args } = body;

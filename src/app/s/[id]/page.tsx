@@ -44,7 +44,7 @@ export default async function SharedPage({ params }: Params) {
   if (!rec) notFound();
   const session = await getSession();
   const own = session?.user.id === rec.authorId;
-  const admin = isAdmin(session?.user.email);
+  const admin = isAdmin(session?.user);
   // something taken down after reports is shown to nobody but the person who made it (and the people who run the site)
   if (rec.hidden && !own && !admin) notFound();
 

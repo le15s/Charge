@@ -14,6 +14,8 @@ for (const f of ["src/content/pages/privacy-policy.md", "src/content/pages/terms
 for (const f of ["public/icons/icon-192.png", "public/icons/icon-512.png", "public/icons/icon-maskable-512.png"]) if (!existsSync(f)) problems.push(`${f} is missing.`);
 if (existsSync("src/content/pages/privacy-policy.md") && /Draft, to be replaced/i.test(readFileSync("src/content/pages/privacy-policy.md", "utf8"))) problems.push("The Privacy Policy is still the draft text.");
 if (!process.env.ANDROID_PACKAGE_NAME || !process.env.ANDROID_SHA256_FINGERPRINTS) notes.push("ANDROID_PACKAGE_NAME / ANDROID_SHA256_FINGERPRINTS are not set in this shell: that is normal until the Android app is packaged (PLAY.md step 3). Check them in Vercel.");
+if (process.env.MAIL_OUTBOX_DIR) problems.push("MAIL_OUTBOX_DIR is set: it writes every email to a file instead of sending it, and is for tests only. Remove it from the live settings.");
+if (!process.env.ADMIN_EMAILS) notes.push("ADMIN_EMAILS is not set: nobody can delete other people's posts or shared items. If you set it, create and confirm your own account first (an unconfirmed address is not an admin once mail is set up).");
 if (!process.env.RESEND_API_KEY && !process.env.SMTP_HOST) notes.push("No mail settings in this shell: set them in Vercel (DEPLOY.md section 6) so password reset and email confirmation work.");
 
 for (const n of notes) console.log("note     " + n);

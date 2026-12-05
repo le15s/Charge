@@ -3,7 +3,8 @@ import { siteOrigin, trustedOrigins } from "@/lib/origins";
 import { betterAuth } from "better-auth";
 import { drizzleAdapter } from "better-auth/adapters/drizzle";
 import { nextCookies } from "better-auth/next-js";
-import { APIError, createAuthMiddleware } from "better-auth/api";
+import { APIError, createAuthMiddleware, isAPIError } from "better-auth/api";
+import { signinFailed, signinLocked, signinSucceeded } from "@/lib/signin-guard";
 import { emailProblem, passwordProblem, usernameProblem } from "@/lib/credentials";
 import { mailConfigured, resetEmail, sendMail, verifyEmailMail } from "@/lib/mail";
 import { sql } from "drizzle-orm";
@@ -64,6 +65,10 @@ export const auth = betterAuth({
     before: createAuthMiddleware(async (ctx) => {
       const body = (ctx.body ?? {}) as { name?: unknown; email?: unknown; password?: unknown; newPassword?: unknown };
       const fail = (message: string) => { throw new APIError("BAD_REQUEST", { message }); };
+      if (ctx.path === "/sign-in/email") {
+        const e = typeof body.email === "string" ? body.email : "";
+        if (e && (await signinLocked(e))) throw new APIError("TOO_MANY_REQUESTS", { message: "Too many wrong passwords for this account. Wait 15 minutes, or use \"Forgot your password?\"." });
+      }
       if (ctx.path === "/sign-up/email") {
         const name = typeof body.name === "string" ? body.name : "", email = typeof body.email === "string" ? body.email : "", pw = typeof body.password === "string" ? body.password : "";
         const p = usernameProblem(name) || emailProblem(email) || passwordProblem(pw, { email, username: name });
@@ -84,6 +89,14 @@ export const auth = betterAuth({
         const p = passwordProblem(pw);
         if (p) fail(p);
       }
+    }),
+    // counts the wrong passwords of an account (see src/lib/signin-guard.ts); a right password starts the count again
+    after: createAuthMiddleware(async (ctx) => {
+      if (ctx.path !== "/sign-in/email") return;
+      const e = (ctx.body as { email?: unknown } | undefined)?.email;
+      if (typeof e !== "string" || !e) return;
+      if (isAPIError(ctx.context.returned)) { if ((ctx.context.returned as { status?: unknown }).status !== "TOO_MANY_REQUESTS" && !(await signinLocked(e))) await signinFailed(e); }
+      else await signinSucceeded(e);
     }),
   },
   plugins: [nextCookies()],

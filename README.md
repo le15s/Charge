@@ -208,10 +208,42 @@ Update steps: copy the **contents** of the zip into your project folder (keep yo
 - **Honest limits of the Play part.** I cannot build the `.aab` here (the sandbox cannot reach the tools' servers), I cannot create your Google account, and **I have not run PWABuilder or the Play Console myself**: the steps follow Google's help pages and PWABuilder's documentation as I read them, and may differ slightly on your screen. Personal Play accounts created after 13 November 2023 must run a **closed test with at least 12 testers for 14 days in a row** before they can publish, so start this early. The $25 fee, ID check and the forms are yours to do.
 - **Open question for you:** Play asks for the audience age. Sign-up admits 14 and up, and Play's age groups are 13 to 15 / 16 to 17 / 18+. The simplest honest option is to raise the minimum to 16; say so and it is a small change.
 
-**Tested** (final run on the finished build, real Chromium, fresh database; the older suites rerun too).
-- New: a 32-check test: `/privacy-policy`, `/terms` and `/delete-account` open with their real text, no "Draft" left, no sideways scrolling, the footer links, the sign-up agreement line (and not on the login page); `/.well-known/assetlinks.json` is valid JSON and empty when unset, and on a second copy of the site with the two settings it gives the format Android needs (lower case fixed, a malformed fingerprint dropped); the manifest and its three icons; the strength level for a man (100 kg x 1 at 80 kg: Intermediate, 1.29 times, next level about 124 kg), for "other" (both tables), in pounds (273 lb), and no card for a lift the tables do not cover. `npm run check:strength` (in `npm test`, now 26 of 26 files) checks the tables are rising and the maths.
-- The 1.5.1 and older suites again, all passing (45, 34, 26 and the others in the first group; email 42, goal explanations 36, devices 26, sign-up rules 31, and so on, the reset-email test through a local mail server 16), and the look at every route in light and dark, desktop and phone: 128 pages, the same 4 theme-swatch flags as before, nothing new. The three new public pages are in it.
-- Not tested: a real phone, the Play Console, PWABuilder, the live Vercel and Turso setup, real Gmail or Resend. The Play screenshots are real screens of the finished build with sample data.
+### Security and reliability pass (you asked me to attack the site)
+
+**What I did.** I attacked a copy of the finished build the way an outsider or a second user would:
+- A tool replayed **every action the browser tests perform (about 2,000 calls) as a different signed-in person and as a logged-out visitor**, and checked after each call whether anyone else's rows had changed. Result: **no way to read, change or delete another person's data was found** (the only changes were by design: rating, saving and reporting a shared item, starting a chat, and the admin deleting posts).
+- Hostile text (`<script>`, `<img onerror>`, template tricks) was stored in names, posts, shared items and chats and 20 pages were opened: nothing ran, it shows as plain text.
+- Forged requests from another site, a plain-form post, a 6 MB body, odd operation names, redirect tricks after sign-in (`//evil`, `javascript:`, a backslash), cookie flags (HttpOnly, SameSite), the security headers, what a logged-out visitor can reach, and password guessing.
+- I also read the code of every web endpoint and action for missing sign-in or ownership checks, raw SQL, and the recipe-from-URL feature (it already refuses internal addresses and checks every redirect).
+
+**Found and fixed (none of these exposed anyone's data):**
+1. **A real bug that returned a blank "404" about once in a hundred loads of the privacy policy, terms and delete-account pages.** It came from the original template (a page without a date was compared with "now" a few milliseconds late). Google's reviewer opening your policy link could have been unlucky. Fixed; 4,500 loads in a row now work, and `npm run check:content` fails on the old code.
+2. **Admin rights now need a confirmed email** (when the site can send mail). Before, anyone could register your admin address before you did. Without a mail service the list alone decides, so create your own account first. (`npm run check:admin`.)
+3. **A lock per account against password guessing:** after 10 wrong passwords for one email in 15 minutes, signing in to that email is refused for the rest of the 15 minutes ("Forgot your password?" still works). The answer is the same for emails that have no account.
+4. **The chat endpoint refuses other sites' pages and plain-form posts** (it answers only to this site's own pages sending JSON).
+5. **Recipe import stops downloading after 3 MB** (a page with no size header could fill the server's memory).
+6. **At most 150 progress photos per person** (photos are large; one account could fill the database).
+7. `robots.txt` still named `example.com` and a sitemap that does not exist; now it only keeps search engines out of `/api/`.
+8. `npm run check:launch` now also warns if `MAIL_OUTBOX_DIR` (a test setting that writes emails to files) is set on the live site, and reminds you about `ADMIN_EMAILS`.
+9. **A tick on a set could be lost about once in ten tries.** Leaving the reps box saved the number and a thin "Sending 1 change…" bar appeared at the top for a moment, pushing the page down between press and release of the tick, so the tap landed on another spot. The bar now floats over the page and never takes taps. (Found by running one test 20 times; now 20 of 20 pass.)
+
+**Known limits (honest):**
+- **Not tested on the live site** (Vercel, Turso, real Google sign-in, real mail): the attacks ran on a local copy of the same build.
+- Anyone can still create many accounts (3 per 10 seconds per visitor, no captcha). A logged-in person can create many small items (recipes, workouts); only photos, recipes and shares have caps.
+- The recipe import checks the address of a site before reading it, but a hostile site that changes its address between the check and the read (DNS rebinding) is not fully closed. Nothing sensitive is reachable from the hosting setup, and only 80/443 are allowed, so the risk is small; I did not rewrite the download code because I cannot test real https sites from here.
+- Someone who signs up with an email they do not own cannot use Google sign-in with that email until it is confirmed (Better Auth's rule, and the right one: it stops "pre-hijacking"). The real owner resets the password by email.
+- Email addresses can be discovered through the sign-up error "already exists" (the usual trade-off).
+- This is a good amateur-level review, **not a professional penetration test**. If the site grows, have one done.
+
+**Legal and publishing checklist:** `LEGAL.md` (what is already in place, what only you can do, privacy law by place, Google Play's rules, claims and names). One recommendation needs your answer: a required tick-box for **health data at sign-up** if you expect EU/UK users.
+
+**Tested** (final run on the finished build, real Chromium, fresh database; every older suite rerun too).
+- New: the 32-check test of the policy, terms and delete-account pages, the Play link file (`/.well-known/assetlinks.json`: empty when unset, correct on a second copy with the two settings, a malformed fingerprint dropped), the manifest and icons, and the strength level (a man at 80 kg with a 100 kg bench: Intermediate, 1.29 times, next level about 124 kg; "other" shows both tables; pounds; no card for lifts the tables do not cover).
+- New: the 44-check attack test (headers, cookies, visitor access, forged posts, script injection on 20 pages, redirect tricks, password-guessing lock, admin without a confirmed email) and the replay of about 2,000 calls described above.
+- New checks in `npm test` (now 28 of 28 files): strength tables, admin rights, and the text pages found on 3,000 loads.
+- The lost-tick bug: the workout test was run 20 times in a row after the fix (20 of 20; it failed about 1 in 10 before). One other test failed once in a full run (a settings test that chose a goal before the page had finished loading); it passed 14 of 14 reruns and now waits for the page.
+- Older suites all passing again (the share and community chain 45/36/40/15/34/26, sign-up and email 31/42/36, devices 26, and so on), the 78-check overview, and the look at 128 pages in light and dark, desktop and phone: the same 4 theme-swatch flags as before, nothing new.
+- Not tested: a real phone, the Play Console, PWABuilder, the live Vercel and Turso setup, real Gmail or Resend, real Google sign-in. The Play screenshots are real screens of the finished build with sample data.
 
 ## 1.5.1: confirm your email, change your email, and a longer explanation of each goal at sign-up
 

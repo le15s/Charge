@@ -48,7 +48,9 @@
     "check:csp": "npx tsx scripts/check-csp.ts",
     "check:goalexplain": "npx tsx scripts/check-goalexplain.ts",
     "check:strength": "npx tsx scripts/check-strength.ts",
-    "check:launch": "npx tsx scripts/launch-check.ts"
+    "check:launch": "npx tsx scripts/launch-check.ts",
+    "check:admin": "npx tsx scripts/check-admin.ts",
+    "check:content": "npx tsx scripts/check-content.ts"
   },
   "dependencies": {
     "@fontsource-variable/bricolage-grotesque": "^5.3.0",

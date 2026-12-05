@@ -5,7 +5,7 @@ import { bodyMeasure, bodyWeight, profile, progressPhoto } from "@/db/schema";
 import { requireUser } from "@/lib/session";
 import { fromDisplay } from "@/lib/units";
 import { weighInProblem, weightProblem } from "@/lib/profile-rules";
-import { and, asc, desc, eq, gte } from "drizzle-orm";
+import { and, asc, count, desc, eq, gte } from "drizzle-orm";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 
@@ -117,6 +117,9 @@ export async function addPhoto(raw: unknown) {
   const user = await requireUser();
   const p = photoSchema.safeParse(raw);
   if (!p.success) return { ok: false as const, error: "That photo couldn't be saved. Try a smaller one." };
+  // photos are large: a cap per person keeps the database from being filled by one account
+  const [{ n }] = await db.select({ n: count() }).from(progressPhoto).where(eq(progressPhoto.userId, user.id));
+  if (n >= 150) return { ok: false as const, error: "That's a lot of photos (150). Delete a few old ones first." };
   const id = crypto.randomUUID();
   await db.insert(progressPhoto).values({ id, userId: user.id, day: p.data.day, pose: p.data.pose, note: p.data.note || null, thumb: p.data.thumb, full: p.data.full });
   revalidatePath("/body");

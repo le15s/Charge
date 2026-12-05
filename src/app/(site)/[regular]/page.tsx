@@ -5,8 +5,8 @@ import PageHeader from "@/partials/PageHeader";
 import SeoMeta from "@/partials/SeoMeta";
 import { RegularPage } from "@/types";
 
-// remove dynamicParams
-export const dynamicParams = false;
+// An address that is not a page of the site is answered with notFound() below. (dynamicParams = false made the production server answer
+// a real page with a blank 404 about once in a hundred loads, so it is not used.)
 
 // generate static params
 export const generateStaticParams = () => {
