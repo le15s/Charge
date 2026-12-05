@@ -1,6 +1,6 @@
 "use client";
 
-import GoalMore from "@/components/GoalMore";
+import GoalPicker from "@/components/GoalPicker";
 import { finishOnboarding, saveOnboardingStep, type SaveResult } from "@/app/actions/onboarding";
 import { ACTIVITY, DIETS, GOALS, LOCATION_LABEL, STEPS, STEP_TITLES, type Step } from "@/lib/onboarding";
 import { usernameProblem } from "@/lib/credentials";
@@ -189,8 +189,8 @@ export default function OnboardingStep({ step, initial }: { step: Step; initial:
         </>)}
 
         {step === "goal" && (<>
-          <div><h1 className="h3 mb-2">What&apos;s your main goal?</h1><p>This shapes your sets, reps and calorie target.</p></div>
-          <div className="space-y-3">{GOALS.map((g) => <div key={g.id}><Choice selected={goal === g.id} onClick={() => setGoal(g.id)} title={g.title} text={g.text} /><GoalMore id={g.id} title={g.title} /></div>)}</div>
+          <div><h1 className="h3 mb-2">What&apos;s your main goal?</h1><p>This shapes your sets, reps and calorie target. Tap a goal to read about it, then choose it at the end.</p></div>
+          <GoalPicker value={goal} onChange={setGoal} />
         </>)}
 
         {step === "experience" && (<>

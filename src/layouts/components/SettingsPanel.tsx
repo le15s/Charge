@@ -17,7 +17,9 @@ import type { Limits } from "@/lib/limits";
 import EarbudRemote from "@/components/EarbudRemote";
 import SessionsCard from "@/components/SessionsCard";
 import EmailCard from "@/components/EmailCard";
-import { GoalExplainBody } from "@/components/GoalMore";
+import GoalPicker from "@/components/GoalPicker";
+import { bodyProblem } from "@/lib/profile-rules";
+import { calcTargets } from "@/lib/nutrition";
 import { passwordProblem } from "@/lib/credentials";
 import { prepareLogout } from "@/lib/offline-queue";
 import { useTheme } from "next-themes";
@@ -159,6 +161,11 @@ export default function SettingsPanel({ email, hasPassword, emailVerified, mailR
       router.refresh();
     });
   }
+  // what a different goal means for this person, from the answers they already gave
+  const goalProblem = goal !== p.goal && p.weightKg && heightCm() ? bodyProblem({ heightCm: heightCm()!, weightKg: p.weightKg, goalWeightKg: num(goalW) == null ? null : fromDisplay(num(goalW)!, units), goal, units }) : "";
+  const age = parseInt(birthYear) ? new Date().getFullYear() - parseInt(birthYear) : null;
+  const change = goal !== p.goal && p.weightKg && heightCm() && age && gender
+    ? { from: calcTargets({ weightKg: p.weightKg, heightCm: heightCm()!, age, gender, activity, goal: p.goal }), to: calcTargets({ weightKg: p.weightKg, heightCm: heightCm()!, age, gender, activity, goal }) } : null;
   const since = trainingTime === p.trainingTime && p.trainingSince != null ? p.trainingSince : trainingTime ? sinceFor(trainingTime as TrainingTimeId) : null;
   const lvl = since != null ? levelFor(since) : null;
   const nxt = since != null ? nextLevel(since) : null;
@@ -237,7 +244,22 @@ export default function SettingsPanel({ email, hasPassword, emailVerified, mailR
 
             <Card title="Goal and experience" text="This shapes the workouts the assistant builds for you.">
               <div className="space-y-5">
-                <div><Label htmlFor="pgoal">Goal</Label><select id="pgoal" className="form-input !py-3" value={goal} onChange={(e) => setGoal(e.target.value)}>{GOALS.map((g) => <option key={g.id} value={g.id}>{g.title}</option>)}</select><p className="mt-1 text-sm"><Link href="/exercises/goals" className="underline decoration-2 underline-offset-4">Not sure? See every kind of goal, with types and pictures</Link></p><details className="mt-2 border border-border p-3 dark:border-darkmode-border" data-testid="goal-details"><summary className="cursor-pointer text-sm font-semibold">What does this goal mean?</summary><div className="mt-3"><GoalExplainBody id={goal} /></div></details></div>
+                <div>
+                  <Label>Goal</Label>
+                  <GoalPicker value={goal} onChange={setGoal} />
+                  <p className="mt-2 text-sm"><Link href="/exercises/goals" className="underline decoration-2 underline-offset-4">Not sure? See every kind of goal, with types and pictures</Link></p>
+                  {goal !== p.goal && (
+                    <div role="status" data-testid="goal-change" className="mt-3 border border-border p-3 text-sm dark:border-darkmode-border">
+                      {goalProblem
+                        ? <p className="text-red-700 dark:text-red-300">{goalProblem}</p>
+                        : <>
+                          <p><b>Goal changed to {GOALS.find((x) => x.id === goal)?.title}.</b> Press "Save personal info" at the bottom of this page to apply it.</p>
+                          {change && <p className="mt-1">Your daily target goes from {change.from.kcal} to {change.to.kcal} kcal, and protein from {change.from.protein} g to {change.to.protein} g.</p>}
+                          <p className="mt-1">It is worked out from your weight, height, age and activity as saved now. New workouts from the assistant use the new goal, and My workouts are checked against it. Your history, records and logged meals stay as they are.</p>
+                        </>}
+                    </div>
+                  )}
+                </div>
                 <div>
                   <Label htmlFor="ptime">How long have you been training?</Label>
                   <select id="ptime" className="form-input !py-3" value={trainingTime} onChange={(e) => setTrainingTime(e.target.value)}>{TRAINING_TIME.map((t) => <option key={t.id} value={t.id}>{t.title}</option>)}</select>

@@ -27,3 +27,20 @@ export const DIETS = [
 
 export { USERNAME_RE } from "./credentials";
 export const LOCATION_LABEL: Record<string, string> = { gym: "At the gym", home: "At home", both: "Gym and home" };
+
+type Saved = { displayName?: string | null; gender?: string | null; birthYear?: number | null; heightCm?: number | null; weightKg?: number | null; goal?: string | null; trainingTime?: string | null; location?: string | null; activity?: number | null; diet?: string | null };
+/** Where a person who did not finish the set-up questions should carry on: the first step whose answers are missing. "Pain and injuries" is optional, so it never holds anyone back. */
+export function firstIncompleteStep(p: Saved | null | undefined): { step: Step; hasProgress: boolean } {
+  const x = p ?? {};
+  const missing: [Step, boolean][] = [
+    ["about", !x.displayName || !x.gender || !x.birthYear],
+    ["body", !x.heightCm || !x.weightKg],
+    ["goal", !x.goal],
+    ["experience", !x.trainingTime],
+    ["where", !x.location],
+    ["lifestyle", x.activity == null || !x.diet],
+  ];
+  const hit = missing.find(([, m]) => m);
+  const done = missing.filter(([, m]) => !m).length;
+  return { step: hit ? hit[0] : "review", hasProgress: done > 0 };
+}
