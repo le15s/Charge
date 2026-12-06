@@ -1,3 +1,4 @@
+[README.md](https://github.com/user-attachments/files/35938185/README.md)
 # Charge: workouts, food, stock and community
 
 A real multi-page website (Next.js 16, React 19, Tailwind v4, Better Auth, Drizzle + SQLite/Turso) that also installs as a phone app.
